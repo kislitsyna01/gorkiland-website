@@ -122,10 +122,10 @@
 .news-card h3{font-size:clamp(19px,1.9vw,27px);line-height:1.13;letter-spacing:-.04em}
 .news-card p,.news-card .text-link,.news-section>.section-wrap>.button{display:none}
 .geography-section{background:#1f1f1f;color:#fff;padding:8vh 0}
-.geography-section .section-heading{align-items:flex-start;margin-bottom:12vh}
+.geography-section .section-heading{align-items:flex-start;margin-bottom:5vh}
 .geography-section .section-heading h2{max-width:590px;font-size:clamp(70px,9.3vw,145px)}
 .geography-section .section-heading>p{color:#d0d0d0;margin-top:1vh}
-.geo-layout{grid-template-columns:1.5fr .72fr;gap:5vw;align-items:center}
+.geo-layout{grid-template-columns:1.5fr .72fr;gap:5vw;align-items:start}
 .map-controls{color:#aaa}
 .russia-map{height:clamp(280px,40vh,520px)}
 .russia-map defs circle{fill:#aaa}
@@ -180,7 +180,7 @@
  .news-grid{grid-template-columns:1fr 1fr;gap:28px 14px}
  .news-1{grid-column:1/-1}.news-1 .news-image{aspect-ratio:1.35}
  .news-card h3{font-size:16px}
- .geography-section .section-heading{margin-bottom:48px}
+ .geography-section .section-heading{margin-bottom:28px}
  .geo-layout{grid-template-columns:1fr;gap:28px}
  .russia-map{height:240px;min-height:220px}
  .production-section{height:84svh;min-height:620px;padding:0 22px 54px;align-items:flex-end}
