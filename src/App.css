@@ -142,8 +142,8 @@
 .partners-section .section-heading h2{font-size:clamp(58px,7.4vw,116px);max-width:790px}
 .partners-section .section-heading>p{font-size:18px;color:#777}
 .partner-grid{grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid #dededb;border-left:1px solid #dededb}
-.partner-tile{min-height:clamp(120px,17vh,220px);border:0;border-right:1px solid #dededb;border-bottom:1px solid #dededb;padding:20px 30px}
-.partner-tile img{height:clamp(65px,9vh,110px);max-width:80%;}
+ .partner-tile{min-height:clamp(140px,17vh,220px);border:0;border-right:1px solid #dededb;border-bottom:1px solid #dededb;padding:12px 20px}
+ .partner-tile img{height:clamp(90px,13vh,144px);max-width:94%;}
 .parks-section{background:#f5f5f3}
 .park-feature{grid-template-columns:1.05fr .9fr;gap:8vw;align-items:center}
 .park-image img{height:min(67vh,720px);min-height:540px;aspect-ratio:auto}
@@ -187,8 +187,8 @@
  .production-content h2{font-size:clamp(48px,13vw,78px)}
  .production-content>p{font-size:14px}
  .partner-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
- .partner-tile{min-height:110px;padding:12px}
- .partner-tile img{height:65px;max-width:90%}
+ .partner-tile{min-height:120px;padding:8px}
+ .partner-tile img{height:clamp(76px,22vw,98px);max-width:94%}
  .park-feature{grid-template-columns:1fr;gap:30px}
  .park-copy h2{font-size:clamp(52px,13vw,82px)}
  .park-caption{margin-top:36px}
@@ -271,9 +271,11 @@
  .partners-section .section-heading h2{white-space:pre-line;max-width:760px}
  .partners-section .section-heading>p{align-self:flex-end;margin:0 0 2px;font-size:clamp(15px,1.4vw,22px);line-height:1.2;color:#777}
  .partner-grid{grid-template-columns:repeat(4,minmax(0,1fr));border-top:0;border-left:1px solid #dededb}
- .partner-tile{min-height:15vh;padding:18px 26px}
- .partner-tile img{height:clamp(65px,9vh,104px);max-width:82%}
+ .partner-tile{min-height:clamp(140px,17vh,220px);padding:12px 20px}
+ .partner-tile img{height:clamp(90px,13vh,144px);max-width:94%}
 }
+.partner-11{background:#1f1f1f}
+.partner-11:hover{background:#303030}
 
 /* Responsive fixes found during cross-viewport QA */
 .park-copy{max-width:none;min-width:0}
