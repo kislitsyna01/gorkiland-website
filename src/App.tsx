@@ -17,14 +17,29 @@ const sections = [
   ['partners', 'Партнёры'], ['parks', 'Парковые проекты'], ['contacts', 'Контакты'],
 ] as const;
 const headerSections = [sections[0], sections[1], sections[4], sections[7]] as const;
+const homeHref = import.meta.env.BASE_URL;
+const usefulHref = `${homeHref}?page=poleznoe`;
+const fiberglassHref = `${homeHref}?page=stekloplastik`;
+const attractionCategories = [
+  { slug: 'attraction-child', title: 'Детские аттракционы', icon: 'child' },
+  { slug: 'attraction-family', title: 'Семейные аттракционы', icon: 'family' },
+  { slug: 'attraction-extreme', title: 'Экстремальные аттракционы', icon: 'extreme' },
+  { slug: 'attraction-sightseeing', title: 'Обзорные аттракционы', icon: 'view' },
+] as const;
 
 const attractions = [
-  { title: 'Колесо обозрения', kind: 'Семейные аттракционы', image: 'колесо-обозрения.jpg', note: 'Архитектурная доминанта и панорамный маршрут для гостей парка.' },
-  { title: 'Гигантские качели 360°', kind: 'Экстремальные аттракционы', image: 'качели-с-переворотом-360.jpg', note: 'Маятниковая конструкция с полным переворотом и выразительным силуэтом.' },
-  { title: 'Обзорная башня', kind: 'Семейные аттракционы', image: 'обзорная-башня.jpg', note: 'Вертикальное путешествие с видом на территорию и окрестности.' },
-  { title: 'Автодром', kind: 'Семейные аттракционы', image: 'автодром.jpg', note: 'Классический формат для совместного отдыха и повторных заездов.' },
-  { title: 'Цепочная карусель', kind: 'Экстремальные аттракционы', image: 'цепочная-карусель.jpg', note: 'Динамика, высота и узнаваемое движение в небе.' },
-  { title: 'Тарелка', kind: 'Семейные аттракционы', image: 'тарелка.jpg', note: 'Энергичный аттракцион с круговым движением и эффектным обзором.' },
+  { title: 'Колесо обозрения', kind: 'Семейные аттракционы', image: 'ride-ferris-wheel.jpg', note: 'Архитектурная доминанта и панорамный маршрут для гостей парка.' },
+  { title: 'Автодром', kind: 'Семейные аттракционы', image: 'ride-autodrom.jpg', note: 'Классический формат для совместного отдыха и повторных заездов.' },
+  { title: 'Качели с переворотом 360', kind: 'Экстремальные аттракционы', image: 'ride-360-swings.jpg', note: 'Аттракцион с полным переворотом и выразительным силуэтом.' },
+  { title: 'Цепочная карусель с подъёмом', kind: 'Экстремальные аттракционы', image: 'ride-chain-lift.jpg', note: 'Высотный формат цепочной карусели.' },
+  { title: 'Обзорная башня', kind: 'Обзорные аттракционы', image: 'ride-observation-tower.jpg', note: 'Вертикальный маршрут с видом на территорию парка.' },
+  { title: 'Тарелка', kind: 'Экстремальные аттракционы', image: 'ride-saucer.jpg', note: 'Аттракцион с круговым движением.' },
+  { title: 'Цепочная карусель с наклоном', kind: 'Экстремальные аттракционы', image: 'ride-tilting-chain-carousel.jpg', note: 'Цепочная карусель с наклоняемой конструкцией.' },
+  { title: 'Катальные горы', kind: 'Экстремальные аттракционы', image: 'ride-roller-coaster.jpg', note: 'Маршрут по рельсовой трассе с подъёмами и спусками.' },
+  { title: 'Космонавт', kind: 'Экстремальные аттракционы', image: 'ride-cosmonaut.jpg', note: 'Аттракцион «Космонавт».' },
+  { title: 'Качели Корабль', kind: 'Семейные аттракционы', image: 'ride-ship-swing.jpg', note: 'Качели с посадочной платформой в форме корабля.' },
+  { title: 'Лавочка', kind: 'Семейные аттракционы', image: 'ride-bench.jpg', note: 'Аттракцион «Лавочка».' },
+  { title: 'Топ Спин', kind: 'Экстремальные аттракционы', image: 'ride-top-spin.jpg', note: 'Аттракцион «Топ Спин».' },
 ];
 
 const news = [
@@ -44,6 +59,22 @@ const projects = [
 
 const partners = ['ParkSeason Expo', 'Парк «Орион», ВДНХ', 'Парк «Сказочный бор»', 'Парк «Минный городок»', 'РАППА', 'САПИР', 'Парки Ижевска', 'Парк «Сказка»', 'Парк Горького', 'Сити Молл', 'Парковая инфраструктура', '«Седьмое небо»'];
 
+const usefulArticles = [
+  { category: 'Выбор и покупка', title: 'Гигантские качели для парков развлечений: как выбрать аттракцион', text: 'Как оценить формат и потенциал зрелищного аттракциона для парка.', image: '', href: 'https://gorkiland.ru/poleznoe/gigantskie-kacheli-dlya-parkov-razvlecheniy-kak-vybrat-attrakcion' },
+  { category: 'Аттракционы', title: 'Семейные и экстремальные аттракционы: в чём разница и почему парку нужны обе категории', text: 'Как категории аттракционов отвечают на запросы разных гостей.', image: '', href: 'https://gorkiland.ru/poleznoe/semeynyye_i_ekstremalnyye_attraktsiony' },
+  { category: 'Выбор и покупка', title: 'Новый или б/у аттракцион: что выгоднее купить для парка', text: 'Сравниваем варианты покупки и расходы, связанные с дальнейшей эксплуатацией.', image: '', href: 'https://gorkiland.ru/poleznoe/chto_vygodnee_kupit' },
+  { category: 'Проекты и индустрия', title: 'Обзорная башня для кластера Губаха', text: 'Проект башни кругового обзора для паркового кластера: от идеи до реализации.', image: 'обзорная-башня.jpg', href: 'https://gorkiland.ru/poleznoe/obzornaya-bashnya-gubaha-proekt' },
+  { category: 'Выбор и покупка', title: 'Колесо обозрения: как выбрать для парка или городской площадки', text: 'Разбираем высоту, тип кабин и вопросы, которые важно обсудить с производителем.', image: 'колесо-обозрения-2.jpg', href: 'https://gorkiland.ru/poleznoe/koleso-obozreniya-kupit-dlya-parka-ili-gorodskoy-ploshchadki' },
+  { category: 'Производство и технологии', title: 'Стеклопластик в производстве аттракционов и арт-объектов', text: 'Как материал помогает создавать выразительный облик парка и сложные декоративные формы.', image: '', href: 'https://gorkiland.ru/poleznoe/proizvodstvo_iz_stekloplastika' },
+  { category: 'Аттракционы', title: 'Космонавт: эмоционально насыщенный аттракцион для парка', text: 'О том, как зрелищные аттракционы становятся магнитом для посетителей.', image: '', href: 'https://gorkiland.ru/poleznoe/attrakcion-kosmonavt-ekstremalnye-vpechatleniya' },
+  { category: 'Аттракционы', title: 'Тарелка: зрелищная карусель для парка', text: 'Принцип движения, особенности выбора и возможности интеграции в парк.', image: '', href: 'https://gorkiland.ru/attraktsion-tarelka-zrelishchnaya-karusel-dlya-parka' },
+  { category: 'Проекты и индустрия', title: 'РАППА ЭКСПО 2026: главные тренды индустрии', text: 'Материал о выставке и направлениях развития индустрии развлечений.', image: '', href: 'https://gorkiland.ru/raapaexpo' },
+  { category: 'Выбор и покупка', title: 'Как купить аттракцион для парка: руководство для владельцев и инвесторов', text: 'Ключевые ориентиры при выборе производителя и подготовке к покупке.', image: '', href: 'https://gorkiland.ru/poleznoe/kak-kupit-attrakcion-dlya-parka' },
+  { category: 'Аттракционы', title: 'Автодром для парка развлечений', text: 'Что учитывать при выборе семейного аттракциона для парка.', image: 'автодром.jpg', href: 'https://gorkiland.ru/avtodrom_pribylnyy_semeynyy_attraktsion' },
+  { category: 'Проекты и индустрия', title: 'Какие аттракционы выбирают для современных парков', text: 'Классические форматы и новые решения для парков развлечений.', image: '', href: 'https://gorkiland.ru/classic_attraction' },
+  { category: 'Выбор и покупка', title: 'Самое большое колесо обозрения в мире', text: 'Рекорды, технологии и перспективы больших обзорных аттракционов.', image: 'колесо-обозрения.jpg', href: 'https://gorkiland.ru/poleznoe/the_largest_ferris_wheel' },
+];
+
 function Icon({ name }: { name: 'arrow' | 'search' | 'menu' | 'close' | 'pin' }) {
   const common = { width: 20, height: 20, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 1.7, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const, 'aria-hidden': true as const };
   if (name === 'arrow') return <svg {...common}><path d="M4 12h15M13 5l7 7-7 7" /></svg>;
@@ -53,16 +84,16 @@ function Icon({ name }: { name: 'arrow' | 'search' | 'menu' | 'close' | 'pin' })
   return <svg {...common}><path d="M4 7h16M4 12h16M4 17h16"/></svg>;
 }
 
-function Header() {
+function Header({ page = 'home' }: { page?: 'home' | 'useful' | 'fiberglass' }) {
   const [open, setOpen] = useState(false);
   const [search, setSearch] = useState(false);
   const [query, setQuery] = useState('');
   const [lang, setLang] = useState<'RU' | 'EN'>('RU');
-  const submitSearch = (e: React.FormEvent) => { e.preventDefault(); const match = sections.find(([, label]) => label.toLowerCase().includes(query.toLowerCase())); if (match) document.getElementById(match[0])?.scrollIntoView({ behavior: 'smooth' }); };
+  const submitSearch = (e: React.FormEvent) => { e.preventDefault(); if (query.toLowerCase().includes('полез')) { window.location.href = usefulHref; return; } if (query.toLowerCase().includes('стеклопласт')) { window.location.href = fiberglassHref; return; } const match = sections.find(([, label]) => label.toLowerCase().includes(query.toLowerCase())); if (match) { if (page !== 'home') window.location.href = `${homeHref}#${match[0]}`; else document.getElementById(match[0])?.scrollIntoView({ behavior: 'smooth' }); } };
   return <header className="site-header"><a className="skip-link" href="#main">Перейти к содержанию</a><nav className="nav-pill" aria-label="Основная навигация">
-    <a className="nav-logo" href="#top" aria-label="ГоркиLand — на главную"><img src={img('gorkiland-logo.svg')} alt="ГоркиLand" /></a>
+    <a className="nav-logo" href={page !== 'home' ? `${homeHref}#top` : '#top'} aria-label="ГоркиLand — на главную"><img src={img('gorkiland-logo.svg')} alt="ГоркиLand" /></a>
     <div className="nav-tools"><button className="icon-button search-button" aria-label="Поиск по сайту" aria-expanded={search} onClick={() => setSearch(current => { if (!current) setOpen(false); return !current; })}><Icon name="search" /></button><button className="icon-button mobile-menu" aria-label={open ? 'Закрыть меню' : 'Открыть меню'} aria-expanded={open} onClick={() => setOpen(current => { if (!current) setSearch(false); return !current; })}><Icon name={open ? 'close' : 'menu'} /></button><span className="nav-divider"/><div className="language-switch" aria-label="Выбор языка"><button className={`lang-button ${lang === 'RU' ? 'active' : ''}`} aria-pressed={lang === 'RU'} onClick={() => setLang('RU')}>RU</button><span aria-hidden="true">/</span><button className={`lang-button ${lang === 'EN' ? 'active' : ''}`} aria-label="English version coming soon" aria-pressed={lang === 'EN'} onClick={() => setLang('EN')}>EN</button></div></div>
-    <div className={`nav-links ${open ? 'is-open' : ''}`} aria-hidden={!open}>{headerSections.map(([id, label]) => <a key={id} href={`#${id}`} onClick={() => setOpen(false)} tabIndex={open ? 0 : -1}>{label}</a>)}</div>
+    <div className={`nav-links ${open ? 'is-open' : ''}`} aria-hidden={!open}>{headerSections.map(([id, label]) => <a key={id} href={page !== 'home' ? `${homeHref}#${id}` : `#${id}`} onClick={() => setOpen(false)} tabIndex={open ? 0 : -1}>{label}</a>)}<a className="useful-nav-link" href={usefulHref} aria-current={page === 'useful' ? 'page' : undefined} onClick={() => setOpen(false)} tabIndex={open ? 0 : -1}>Полезное</a></div>
   </nav>{search && <form className="search-popover" onSubmit={submitSearch}><label htmlFor="site-search">Найти раздел</label><div><input id="site-search" value={query} onChange={e => setQuery(e.target.value)} placeholder="Например, производство" autoFocus/><button aria-label="Искать"><Icon name="search"/></button></div><small>{lang === 'EN' ? 'English version coming soon' : 'Поиск по разделам страницы'}</small></form>}{lang === 'EN' && <div className="language-note" role="status">Английская версия скоро появится</div>}</header>;
 }
 
@@ -83,16 +114,47 @@ function Hero() {
 
 function SectionHeading({ eyebrow, title, description }: { eyebrow?: string; title: ReactNode; description?: ReactNode }) { return <div className="section-heading"><div>{eyebrow && <span className="eyebrow">{eyebrow}</span>}<h2>{title}</h2></div>{description && <p>{description}</p>}</div>; }
 
-function BrandStatement() { return <section className="brand-statement" aria-label="Создаём аттракционы, которые становятся центром парка"><h2>Создаём<br/>аттракционы,<br/>которые<br/>становятся<br/>центром парка</h2></section>; }
+function CategoryIcon({ name }: { name: typeof attractionCategories[number]['icon'] }) {
+  const common = { width: 42, height: 42, viewBox: '0 0 48 48', fill: 'none', stroke: 'currentColor', strokeWidth: 1.7, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const, 'aria-hidden': true as const };
+  if (name === 'child') return <svg {...common}><circle cx="24" cy="10" r="4"/><path d="M24 15v12m-8-7 8 4 8-4m-8 7-7 12m7-12 8 12M9 39h30"/><path d="M6 24h4m28 0h4"/></svg>;
+  if (name === 'family') return <svg {...common}><circle cx="17" cy="13" r="4"/><circle cx="31" cy="13" r="4"/><path d="M17 18v12m-7-7 7 3 7-3m7-5v12m-7-7 7 3 7-3M17 30l-7 9m7-9 5 9m9-9-5 9m5-9 5 9"/></svg>;
+  if (name === 'extreme') return <svg {...common}><path d="M8 39h32M12 39l5-25h14l5 25M17 14l14 25M31 14 17 39"/><circle cx="24" cy="10" r="4"/><path d="M7 8l3 3m31-3-3 3"/></svg>;
+  return <svg {...common}><circle cx="24" cy="24" r="4"/><circle cx="24" cy="24" r="13"/><path d="M24 11V5m0 38v-6M11 24H5m38 0h-6M15 15l-4-4m26 26-4-4m0-18 4-4M11 37l4-4"/><path d="M20 24h8m-4-4v8"/></svg>;
+}
+
+function BrandStatement() { return <section className="brand-statement" aria-label="Создаём аттракционы, которые становятся центром парка"><h2>Создаём<br/>аттракционы,<br/>которые<br/>становятся<br/>центром парка</h2><nav className="attraction-category-links" aria-label="Категории аттракционов">{attractionCategories.map(category => <a key={category.slug} href={`${homeHref}?page=${category.slug}`}><CategoryIcon name={category.icon}/><span>{category.title}</span><Icon name="arrow"/></a>)}</nav></section>; }
+
+function AttractionCategoryPage({ slug }: { slug: string }) {
+  const category = attractionCategories.find(item => item.slug === slug);
+  if (!category) return null;
+  return <div className="attraction-category-page"><div className="attraction-category-wrap"><a className="attraction-category-back" href={`${homeHref}#top`}>ГоркиLand <span>/</span> Аттракционы</a><span className="eyebrow">Каталог решений</span><h1>{category.title}</h1><a className="text-link" href={`${homeHref}#attractions`}>Вернуться к каталогу <Icon name="arrow"/></a></div></div>;
+}
 
 function About() { return <section className="section about-section" id="about"><div className="section-wrap"><div className="about-grid"><div className="about-copy"><p className="large-copy">От первых эскизов<br className="about-and-break"/> и расчётов до монтажа<br className="about-and-break"/> и пусконаладки — команда проходит вместе с заказчиком весь путь.</p><p>Компания «ГоркиLand» развивает производство<br className="about-and-break"/> и инженерную экспертизу, чтобы создавать решения<br className="about-and-break"/> для парков разного масштаба<br className="about-and-break"/> и характера.</p><a className="text-link" href="https://gorkiland.ru/okompanii" target="_blank" rel="noreferrer">Подробнее о компании <Icon name="arrow"/></a><div className="about-fact"><span>01</span><p>Проектирование<br/>и конструкторская проработка</p><span>02</span><p>Изготовление<br/>и контрольная сборка</p><span>03</span><p>Монтаж<br/>и запуск на площадке</p></div></div><figure className="about-photo"><img src={img('производство-3.jpg')} alt="Специалист ГоркиLand работает на производстве" loading="lazy"/><figcaption>Производственная площадка ГоркиLand</figcaption></figure></div></div></section>; }
 
 function Attractions() {
   const [active, setActive] = useState<number | null>(null);
-  return <section className="section attractions-section" id="attractions"><div className="section-wrap"><SectionHeading eyebrow="Каталог решений" title="Аттракционы" description={<>Форматы, которые задают характер парка и работают<br/>на впечатление гостей.</>}/><div className="attraction-grid">{attractions.map((a, i) => <button className={`attraction-card ${active === i ? 'selected' : ''}`} key={a.title} onClick={() => setActive(active === i ? null : i)} aria-expanded={active === i}><span className="attraction-image"><img src={img(a.image)} alt="" loading="lazy"/><span className="card-index">0{i + 1}</span><span className="card-open">{active === i ? <Icon name="close"/> : <Icon name="arrow"/>}</span></span><span className="attraction-meta">{a.kind}</span><span className="attraction-title">{a.title}</span>{active === i && <span className="attraction-note">{a.note}<span className="text-link">Обсудить проект <Icon name="arrow"/></span></span>}</button>)}</div><div className="catalog-foot"><span>Выберите аттракцион, чтобы узнать больше</span><a className="text-link" href="#contacts">Запросить каталог <Icon name="arrow"/></a></div></div></section>;
+  return <section className="section attractions-section" id="attractions"><div className="section-wrap"><SectionHeading eyebrow="Каталог решений" title="Аттракционы" description={<>Форматы, которые задают характер парка и работают<br/>на впечатление гостей.</>}/><div className="attraction-grid">{attractions.map((a, i) => <button className={`attraction-card ${active === i ? 'selected' : ''} ${a.image ? '' : 'attraction-card-no-image'}`} key={a.title} onClick={() => setActive(active === i ? null : i)} aria-expanded={active === i}><span className={`attraction-image ${a.image ? '' : 'attraction-image-empty'}`}>{a.image && <img src={img(a.image)} alt="" loading="lazy"/>}<span className="card-index">{String(i + 1).padStart(2, '0')}</span><span className="card-open">{active === i ? <Icon name="close"/> : <Icon name="arrow"/>}</span></span><span className="attraction-meta">{a.kind}</span><span className="attraction-title">{a.title}</span>{active === i && <span className="attraction-note">{a.note}<span className="text-link">Обсудить проект <Icon name="arrow"/></span></span>}</button>)}</div><div className="catalog-foot"><span>Выберите аттракцион, чтобы узнать больше</span><a className="text-link" href="#contacts">Запросить каталог <Icon name="arrow"/></a></div></div></section>;
 }
 
 function News() { return <section className="section news-section" id="news"><div className="section-wrap"><SectionHeading eyebrow="События и проекты" title={<>Новости производства<br/>и парков</>} description="Что происходит на площадках и в парках, где работают аттракционы ГоркиLand."/><div className="news-grid">{news.map((item, i) => <article className={`news-card news-${i + 1}`} key={item.title}><a href={item.url} target="_blank" rel="noreferrer" className="news-image" aria-label={`Открыть новость: ${item.title}`}><img src={img(item.image)} alt="" loading="lazy"/><span className="card-open"><Icon name="arrow"/></span></a><time>{item.date}</time><h3>{item.title}</h3><p>{item.text}</p><a className="text-link" href={item.url} target="_blank" rel="noreferrer">Читать новость <Icon name="arrow"/></a></article>)}</div><a className="button button-outline" href="https://gorkiland.ru/novosti" target="_blank" rel="noreferrer">Все новости <Icon name="arrow"/></a></div></section>; }
+
+function UsefulPage() {
+  const [category, setCategory] = useState('Все материалы');
+  useEffect(() => {
+    const previousTitle = document.title;
+    document.title = 'Полезное — статьи об аттракционах | ГоркиLand';
+    let description = document.querySelector<HTMLMetaElement>('meta[name="description"]');
+    const createdDescription = !description;
+    if (!description) { description = document.createElement('meta'); description.name = 'description'; document.head.append(description); }
+    const previousDescription = description.content;
+    description.content = 'Статьи ГоркиLand о выборе, покупке и эксплуатации аттракционов, производстве и создании парков.';
+    return () => { document.title = previousTitle; if (description) { if (createdDescription) description.remove(); else description.content = previousDescription; } };
+  }, []);
+  const categories = ['Все материалы', 'Выбор и покупка', 'Аттракционы', 'Производство и технологии', 'Проекты и индустрия'];
+  const filtered = category === 'Все материалы' ? usefulArticles : usefulArticles.filter(article => article.category === category);
+  return <div className="useful-page"><section className="useful-hero"><div className="useful-wrap"><div className="useful-hero-top"><nav className="useful-breadcrumb" aria-label="Хлебные крошки"><a href={`${homeHref}#top`}>Главная</a><span aria-hidden="true">/</span><span>Полезное</span></nav><a className="text-link" href={`${homeHref}#contacts`}>Рассчитать проект <Icon name="arrow"/></a></div><h1>Полезное</h1><p className="useful-lead"><span>Как выбрать и купить аттракционы</span>: полезные статьи от производителя ГоркиLand.</p><p className="useful-summary">Материалы о выборе, покупке и эксплуатации аттракционов, производстве и создании парков.</p><div className="useful-hero-index"><span>Материалы для тех, кто создаёт парки</span><span>01 — 13</span></div></div></section><section className="useful-library" aria-labelledby="useful-library-title"><div className="useful-wrap"><div className="useful-library-heading"><div><h2 id="useful-library-title">Материалы для парка</h2></div></div><div className="useful-filters" role="group" aria-label="Фильтр статей по теме">{categories.map(item => <button key={item} type="button" className={category === item ? 'active' : ''} aria-pressed={category === item} onClick={() => setCategory(item)}>{item}</button>)}</div><div className="useful-grid">{filtered.map((article, index) => <article className={`useful-card useful-card-${index + 1}`} key={article.title}><a href={article.href} target="_blank" rel="noreferrer" aria-label={`Читать статью: ${article.title}`}><span className={`useful-card-image ${article.image ? '' : 'useful-card-cover'}`}>{article.image && <img src={img(article.image)} alt="" loading="lazy"/>}{!article.image && <span className="useful-cover-art" aria-hidden="true"><i/><b>{article.category}</b></span>}<span className="useful-card-number">{String(usefulArticles.indexOf(article) + 1).padStart(2, '0')}</span><span className="card-open"><Icon name="arrow"/></span></span><span className="useful-card-category">{article.category}</span><h3>{article.title}</h3><p>{article.text}</p><span className="text-link">Читать статью <Icon name="arrow"/></span></a></article>)}</div><div className="useful-bottom-cta"><p>Есть вопрос по вашему проекту?</p><a className="button button-orange" href={`${homeHref}#contacts`}>Обсудить задачу <Icon name="arrow"/></a></div><footer className="site-footer useful-footer"><a href={`${homeHref}#top`} className="footer-logo"><img src={img('gorkiland-logo-white.svg')} alt="ГоркиLand"/></a><span>© ГоркиLand · Инженерно-производственная компания</span><div><a href={`${homeHref}#top`}>На главную</a><a href="tel:+78005059980">8 800 505-99-80</a></div></footer></div></section></div>;
+}
 
 type Topology = { objects: { countries: { type: string; geometries: unknown[] } } };
 function Geography() {
@@ -237,9 +299,36 @@ function Geography() {
 
 function Production() { return <section className="production-section" id="production"><div className="production-image"><img src={img('laser-cutting.jpg')} alt="Лазерная резка металлической детали на производстве ГоркиLand" loading="lazy"/></div><div className="production-overlay"/><div className="production-content"><h2>Каждая деталь<br/>работает на<br/>впечатление</h2><p>Покажем, как идея проходит путь<br/>до готовой конструкции.</p><a className="button button-orange" href="#contacts">Записаться на экскурсию <Icon name="arrow"/></a></div></section>; }
 
+function FiberglassPromo() { return <section className="fiberglass-promo" aria-labelledby="fiberglass-promo-title"><img className="fiberglass-promo-image" src={img('fiberglass-production.jpg')} alt="Световые арт-объекты из стеклопластика в парке" loading="lazy"/><div className="fiberglass-promo-overlay"/><div className="fiberglass-promo-content"><h2 id="fiberglass-promo-title">Производство фигур<br/>и арт-объектов<br/>из стеклопластика</h2><p><strong>Производим:</strong> фигуры для аттракционов, ростовые новогодние фигуры, арт-объекты</p><a className="button button-orange" href={fiberglassHref}>Подробнее <Icon name="arrow"/></a></div></section>; }
+
 function Partners() { const images=['parkseason-expo','orion','skazochnyi-bor','minny-gorodok','raappa','sapir','parki-izhevska','skazka','park-gorkogo','city-mall','park-infrastructure','sedmoe-nebo']; return <section className="section partners-section" id="partners"><div className="section-wrap"><SectionHeading title={<>Нас объединяет<br/>индустрия<br/>впечатлений</>} description="Наши партнёры"/><div className="partner-grid">{partners.map((name, i) => <div className={`partner-tile partner-${i + 1}`} key={name}><img src={img(`partner-${images[i]}.jpg`)} alt={name} loading="lazy"/></div>)}</div></div></section>; }
 
 function Parks() { return <section className="section parks-section" id="parks"><div className="section-wrap"><div className="park-feature"><div className="park-image"><img src={img('park-concept.jpg')} alt="Концептуальная визуализация паркового пространства" loading="lazy"/></div><div className="park-copy"><h2>Пространство,<br/>в котором<br/>хочется<br/>остаться</h2><p>Объединяем аттракционы, маршруты и визуальные акценты в целостную идею парка.</p><a className="button button-orange" href="#contacts">Обсудить проект <Icon name="arrow"/></a><span className="park-caption">От идеи — к месту встреч и новых впечатлений</span></div></div></div></section>; }
+
+function FiberglassPage() {
+  useEffect(() => {
+    const previousTitle = document.title;
+    document.title = 'Производство фигур и арт-объектов из стеклопластика | ГоркиLand';
+    let description = document.querySelector<HTMLMetaElement>('meta[name="description"]');
+    const createdDescription = !description;
+    if (!description) { description = document.createElement('meta'); description.name = 'description'; document.head.append(description); }
+    const previousDescription = description.content;
+    description.content = 'Производство фигур для аттракционов, ростовых новогодних фигур и арт-объектов из стеклопластика.';
+    return () => { document.title = previousTitle; if (description) { if (createdDescription) description.remove(); else description.content = previousDescription; } };
+  }, []);
+  const benefits = [
+    { title: 'Лёгкость и прочность', text: 'Изделия из стеклопластика значительно легче металлических аналогов, что упрощает монтаж и снижает нагрузку на конструкции. При этом они обладают высокой прочностью и устойчивы к механическим повреждениям.' },
+    { title: 'Безграничные возможности дизайна и яркие цвета', text: 'Стеклопластик позволяет воплощать самые смелые и детализированные идеи. Мы создаём масштабные фигуры со сложными формами и мелкими элементами, которые будут привлекать внимание посетителей.' },
+    { title: 'Долговечность и всепогодность', text: 'Материал не ржавеет, не гниёт и не боится ни палящего солнца, ни сильных морозов (от -50 до +50 °C). Объекты сохраняют свой первоначальный вид и цвет, не требуя сложного ухода.' },
+  ];
+  const steps = [
+    { title: 'Создание мастер-модели', text: 'Создаём основу будущего изделия из лёгкого пенопласта, затем вручную формируем сложную форму, покрывая её слоями стеклопластика. После затвердевания мы тщательно шлифуем и шпаклюем модель, доводя её до совершенства.' },
+    { title: 'Изготовление матрицы', text: 'С готовой модели снимаем прочную и идеально гладкую форму-матрицу. Именно в ней будут «отливаться» все последующие изделия, гарантируя их полную идентичность и безупречное качество поверхности.' },
+    { title: 'Производство изделий', text: 'В подготовленную матрицу вручную укладывается стеклоткань и пропитывается специальной смолой. Сложные объекты (например, с подсветкой) мы собираем из нескольких частей, а затем тщательно дорабатываем каждый шов и деталь.' },
+    { title: 'Финишная отделка', text: 'В покрасочном цехе изделия проходят тщательную подготовку: шлифовку и грунтовку. После этого наши колористы наносят финишное покрытие стойкими красками, которые защищают изделие и придают ему завершённый, яркий вид.' },
+  ];
+  return <div className="fiberglass-page"><section className="fiberglass-detail-hero"><img src={img('fiberglass-production.jpg')} alt="Световые арт-объекты из стеклопластика в парке"/><div className="fiberglass-detail-shade"/><div className="fiberglass-detail-hero-content"><a className="fiberglass-back" href={`${homeHref}#top`}>ГоркиLand <span>/</span> Стеклопластик</a><h1>Фигуры и арт-объекты<br/>из стеклопластика</h1><p>Производим фигуры для аттракционов, ростовые новогодние фигуры и арт-объекты</p><a className="button button-orange" href={`${homeHref}#contacts`}>Обсудить проект <Icon name="arrow"/></a></div></section><section className="fiberglass-benefits"><div className="fiberglass-content-wrap"><div className="fiberglass-section-title"><span>Материал</span><h2>Почему для декоративных элементов выбирают стеклопластик?</h2></div><div className="fiberglass-benefit-list">{benefits.map((item, index) => <article className="fiberglass-benefit" key={item.title}><span className="fiberglass-index">0{index + 1}</span><h3>{item.title}</h3><p>{item.text}</p></article>)}</div></div></section><section className="fiberglass-gallery" aria-label="Примеры изделий из стеклопластика"><div className="fiberglass-content-wrap"><figure><img src={img('fiberglass-production-seats.jpg')} alt="Формованные элементы сидений аттракциона на производстве" loading="lazy"/><figcaption>Формованные элементы аттракциона</figcaption></figure><figure><img src={img('fiberglass-production-figure.jpg')} alt="Фигура космонавта из стеклопластика" loading="lazy"/><figcaption>Фигура космонавта</figcaption></figure></div></section><section className="fiberglass-process"><div className="fiberglass-content-wrap"><div className="fiberglass-section-title"><span>Производственный процесс</span><h2>Как мы создаём магию</h2></div><div className="fiberglass-step-list">{steps.map((step, index) => <article className="fiberglass-step" key={step.title}><span className="fiberglass-index">0{index + 1}</span><div><h3>{step.title}</h3><p>{step.text}</p></div></article>)}</div></div></section><section className="fiberglass-question"><p>Остались вопросы? Пишите!</p><a href="mailto:sales@gorkiland.ru">sales@gorkiland.ru <Icon name="arrow"/></a></section><footer className="site-footer fiberglass-footer"><a href={`${homeHref}#top`} className="footer-logo"><img src={img('gorkiland-logo-white.svg')} alt="ГоркиLand"/></a><span>© ГоркиLand · Инженерно-производственная компания</span><div><a href={`${homeHref}#contacts`}>Контакты</a><a href="tel:+78005059980">8 800 505-99-80</a></div></footer></div>;
+}
 
 function Contacts() {
   const [submitted, setSubmitted] = useState(false);
@@ -252,12 +341,39 @@ function Contacts() {
 }
 
 export default function App() {
+  const usefulPage = new URLSearchParams(window.location.search).get('page') === 'poleznoe';
+  const fiberglassPage = new URLSearchParams(window.location.search).get('page') === 'stekloplastik';
+  const attractionCategorySlug = new URLSearchParams(window.location.search).get('page');
+  const isAttractionCategoryPage = attractionCategories.some(category => category.slug === attractionCategorySlug);
   useEffect(() => {
+    const root = document.getElementById('root');
+    if (!root) return;
+    const orphanPattern = /(^|[\s([{«])((?:и|а|но|в|к|с|у|о|об|во|со|ко|на|по|из|за|до|от|для|при|без|над|под|или|либо|что))([ \t\r\n]+)(?=[а-яёa-z0-9«„])/giu;
+    const normalizeText = (node: Text) => { const original = node.textContent ?? ''; const fixed = original.replace(orphanPattern, '$1$2\u00a0'); if (fixed !== original) node.textContent = fixed; };
+    const normalizeTree = (node: Node) => {
+      if (node.nodeType === Node.TEXT_NODE) { normalizeText(node as Text); return; }
+      const walker = document.createTreeWalker(node, NodeFilter.SHOW_TEXT);
+      let textNode: Node | null;
+      while ((textNode = walker.nextNode())) normalizeText(textNode as Text);
+    };
+    normalizeTree(root);
+    const observer = new MutationObserver(records => records.forEach(record => {
+      if (record.type === 'characterData' && record.target.nodeType === Node.TEXT_NODE) normalizeText(record.target as Text);
+      record.addedNodes.forEach(normalizeTree);
+    }));
+    observer.observe(root, { subtree: true, childList: true, characterData: true });
+    return () => observer.disconnect();
+  }, []);
+  useEffect(() => {
+    if (usefulPage || fiberglassPage) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const ctx = gsap.context(() => {
       gsap.utils.toArray<HTMLElement>('.section-heading, .about-copy, .about-photo, .news-card, .project-list, .partner-tile, .park-copy').forEach(el => gsap.from(el, { y: 34, opacity: 0, duration: 0.8, ease: 'power2.out', scrollTrigger: { trigger: el, start: 'top 88%', once: true } }));
     });
     return () => ctx.revert();
-  }, []);
-  return <><Header/><main id="main"><Hero/><BrandStatement/><About/><Attractions/><News/><Geography/><Production/><Partners/><Parks/><Contacts/></main></>;
+  }, [usefulPage, fiberglassPage]);
+  if (fiberglassPage) return <><Header page="fiberglass"/><main id="main"><FiberglassPage/></main></>;
+  if (usefulPage) return <><Header page="useful"/><main id="main"><UsefulPage/></main></>;
+  if (isAttractionCategoryPage && attractionCategorySlug) return <><Header/><main id="main"><AttractionCategoryPage slug={attractionCategorySlug}/></main></>;
+  return <><Header/><main id="main"><Hero/><BrandStatement/><About/><Attractions/><News/><Geography/><Production/><Partners/><Parks/><FiberglassPromo/><Contacts/></main></>;
 }
