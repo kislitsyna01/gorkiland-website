@@ -404,6 +404,8 @@
 .news-archive-card>.text-link{margin-top:auto;color:#1f1f1f}
 .news-archive-home{display:flex;width:fit-content;margin:9vh 0 0 auto;color:#1f1f1f}
 .news-archive-footer{margin-top:4vh;color:#999}
+.news-archive-footer .footer-logo{display:block;width:fit-content;padding:8px;background:#1f1f1f}
+.news-archive-footer .footer-logo img{transform:none}
 .news-archive-footer a:hover{color:#fff}
 .useful-page{background:#1f1f1f;color:#fff;min-height:100vh}
 .useful-hero{min-height:80svh;display:flex;align-items:flex-end;padding:150px 0 7vh;background:#1f1f1f}
