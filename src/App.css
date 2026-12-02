@@ -264,6 +264,16 @@
  .production-content .button{min-height:48px;font-size:13px;padding-inline:20px}
 }
 
+/* Keep the mobile hero headline together on one line. */
+@media(max-width:760px){
+ .hero-copy-left{top:25.2%;left:5vw;width:90%;max-width:none}
+ .hero-copy-left .hero-title-line{font-size:clamp(18px,6vw,24px);letter-spacing:-.02em;white-space:nowrap}
+ .hero-copy-left .hero-title-line::after{content:" до запуска"}
+ .hero-copy-right{top:34%;right:5vw;width:auto;max-width:90%;text-align:right}
+ .hero-copy-right .hero-right{display:none}
+ .hero-copy-left p{max-width:50%;margin-top:20px}
+}
+
 /* Partner block matched to Сайт_ГоркиLand_2-08.png */
 @media(min-width:761px){
  .partners-section{padding:8vh 0;min-height:100svh}
