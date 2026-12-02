@@ -20,6 +20,7 @@ const headerSections = [sections[0], sections[1], sections[4], sections[7]] as c
 const homeHref = import.meta.env.BASE_URL;
 const usefulHref = `${homeHref}?page=poleznoe`;
 const fiberglassHref = `${homeHref}?page=stekloplastik`;
+const newsHref = `${homeHref}?page=novosti`;
 const attractionCategories = [
   { slug: 'attraction-child', title: 'Детские аттракционы', icon: 'child' },
   { slug: 'attraction-family', title: 'Семейные аттракционы', icon: 'family' },
@@ -84,7 +85,7 @@ function Icon({ name }: { name: 'arrow' | 'search' | 'menu' | 'close' | 'pin' })
   return <svg {...common}><path d="M4 7h16M4 12h16M4 17h16"/></svg>;
 }
 
-function Header({ page = 'home' }: { page?: 'home' | 'useful' | 'fiberglass' }) {
+function Header({ page = 'home' }: { page?: 'home' | 'useful' | 'fiberglass' | 'news' }) {
   const [open, setOpen] = useState(false);
   const [search, setSearch] = useState(false);
   const [query, setQuery] = useState('');
@@ -137,7 +138,11 @@ function Attractions() {
   return <section className="section attractions-section" id="attractions"><div className="section-wrap"><SectionHeading eyebrow="Каталог решений" title="Аттракционы"/><div className="attraction-grid">{attractions.map((a, i) => <button className={`attraction-card ${active === i ? 'selected' : ''} ${a.image ? '' : 'attraction-card-no-image'}`} key={a.title} onClick={() => setActive(active === i ? null : i)} aria-expanded={active === i}><span className={`attraction-image ${a.image ? '' : 'attraction-image-empty'}`}>{a.image && <img src={img(a.image)} alt="" loading="lazy"/>}<span className="card-index">{String(i + 1).padStart(2, '0')}</span><span className="card-open">{active === i ? <Icon name="close"/> : <Icon name="arrow"/>}</span></span><span className="attraction-meta">{a.kind}</span><span className="attraction-title">{a.title}</span>{active === i && <span className="attraction-note">{a.note}<span className="text-link">Обсудить проект <Icon name="arrow"/></span></span>}</button>)}</div><div className="catalog-foot"><span>Выберите аттракцион, чтобы узнать больше</span><a className="text-link" href="#contacts">Запросить каталог <Icon name="arrow"/></a></div></div></section>;
 }
 
-function News() { return <section className="section news-section" id="news"><div className="section-wrap"><SectionHeading eyebrow="События и проекты" title={<>Новости производства<br/>и парков</>} description="Что происходит на площадках и в парках, где работают аттракционы ГоркиLand."/><div className="news-grid">{news.map((item, i) => <article className={`news-card news-${i + 1}`} key={item.title}><a href={item.url} target="_blank" rel="noreferrer" className="news-image" aria-label={`Открыть новость: ${item.title}`}><img src={img(item.image)} alt="" loading="lazy"/><span className="card-open"><Icon name="arrow"/></span></a><time>{item.date}</time><h3>{item.title}</h3><p>{item.text}</p><a className="text-link" href={item.url} target="_blank" rel="noreferrer">Читать новость <Icon name="arrow"/></a></article>)}</div><a className="button button-outline" href="https://gorkiland.ru/novosti" target="_blank" rel="noreferrer">Все новости <Icon name="arrow"/></a></div></section>; }
+function News() { return <section className="section news-section" id="news"><div className="section-wrap"><SectionHeading eyebrow="События и проекты" title={<>Новости производства<br/>и парков</>} description="Что происходит на площадках и в парках, где работают аттракционы ГоркиLand."/><div className="news-grid">{news.map((item, i) => <article className={`news-card news-${i + 1}`} key={item.title}><a href={item.url} target="_blank" rel="noreferrer" className="news-image" aria-label={`Открыть новость: ${item.title}`}><img src={img(item.image)} alt="" loading="lazy"/><span className="card-open"><Icon name="arrow"/></span></a><time>{item.date}</time><h3>{item.title}</h3><p>{item.text}</p><a className="text-link" href={item.url} target="_blank" rel="noreferrer">Читать новость <Icon name="arrow"/></a></article>)}</div><a className="text-link news-all-link" href={newsHref}>Читать все новости <Icon name="arrow"/></a></div></section>; }
+
+function NewsArchivePage() {
+  return <div className="news-archive-page"><section className="news-archive-hero"><div className="news-archive-wrap"><div className="news-archive-top"><nav className="news-archive-breadcrumb" aria-label="Хлебные крошки"><a href={`${homeHref}#top`}>Главная</a><span aria-hidden="true">/</span><span>Новости</span></nav><a className="text-link" href={`${homeHref}#contacts`}>Обсудить проект <Icon name="arrow"/></a></div><h1>Новости</h1><p>Новости производства и парков ГоркиLand.</p></div></section><section className="news-archive-library" aria-label="Все новости"><div className="news-archive-wrap"><div className="news-archive-grid">{news.map(item => <article className="news-archive-card" key={item.title}><a className="news-archive-image" href={item.url} target="_blank" rel="noreferrer" aria-label={`Открыть новость: ${item.title}`}><img src={img(item.image)} alt="" loading="lazy"/><span className="card-open"><Icon name="arrow"/></span></a><time>{item.date}</time><h2>{item.title}</h2><p>{item.text}</p><a className="text-link" href={item.url} target="_blank" rel="noreferrer">Читать новость <Icon name="arrow"/></a></article>)}</div><a className="text-link news-archive-home" href={`${homeHref}#news`}>Вернуться к новостям на главной <Icon name="arrow"/></a><footer className="site-footer news-archive-footer"><a href={`${homeHref}#top`} className="footer-logo"><img src={img('gorkiland-logo-white.svg')} alt="ГоркиLand"/></a><span>© ГоркиLand · Инженерно-производственная компания</span><div><a href={`${homeHref}#contacts`}>Контакты</a><a href="tel:+78005059980">8 800 505-99-80</a></div></footer></div></section></div>;
+}
 
 function UsefulPage() {
   const [category, setCategory] = useState('Все материалы');
@@ -343,6 +348,7 @@ function Contacts() {
 export default function App() {
   const usefulPage = new URLSearchParams(window.location.search).get('page') === 'poleznoe';
   const fiberglassPage = new URLSearchParams(window.location.search).get('page') === 'stekloplastik';
+  const newsPage = new URLSearchParams(window.location.search).get('page') === 'novosti';
   const attractionCategorySlug = new URLSearchParams(window.location.search).get('page');
   const isAttractionCategoryPage = attractionCategories.some(category => category.slug === attractionCategorySlug);
   useEffect(() => {
@@ -365,15 +371,16 @@ export default function App() {
     return () => observer.disconnect();
   }, []);
   useEffect(() => {
-    if (usefulPage || fiberglassPage) return;
+    if (usefulPage || fiberglassPage || newsPage) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const ctx = gsap.context(() => {
       gsap.utils.toArray<HTMLElement>('.section-heading, .about-copy, .about-photo, .news-card, .project-list, .partner-tile, .park-copy').forEach(el => gsap.from(el, { y: 34, opacity: 0, duration: 0.8, ease: 'power2.out', scrollTrigger: { trigger: el, start: 'top 88%', once: true } }));
     });
     return () => ctx.revert();
-  }, [usefulPage, fiberglassPage]);
+  }, [usefulPage, fiberglassPage, newsPage]);
   if (fiberglassPage) return <><Header page="fiberglass"/><main id="main"><FiberglassPage/></main></>;
   if (usefulPage) return <><Header page="useful"/><main id="main"><UsefulPage/></main></>;
+  if (newsPage) return <><Header page="news"/><main id="main"><NewsArchivePage/></main></>;
   if (isAttractionCategoryPage && attractionCategorySlug) return <><Header/><main id="main"><AttractionCategoryPage slug={attractionCategorySlug}/></main></>;
   return <><Header/><main id="main"><Hero/><BrandStatement/><About/><Attractions/><News/><Geography/><Production/><Partners/><Parks/><FiberglassPromo/><Contacts/></main></>;
 }
