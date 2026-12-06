@@ -530,6 +530,7 @@
 
 /* Company profile page */
 .company-page{background:#fff;color:#1f1f1f;min-height:100vh}
+.company-page h1,.company-page h2,.company-page h3{text-align:left}
 .company-wrap{width:calc(100% - 12.5vw);max-width:1600px;margin:0 auto}
 .company-hero{min-height:78svh;display:flex;align-items:flex-end;padding:150px 0 8vh;background:#1f1f1f;color:#fff}
 .company-top{display:flex;justify-content:space-between;align-items:center;gap:24px;padding-bottom:18px;border-bottom:1px solid #484848;color:#aaa;font-size:12px}
