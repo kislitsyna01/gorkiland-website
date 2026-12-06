@@ -21,6 +21,7 @@ const homeHref = import.meta.env.BASE_URL;
 const usefulHref = `${homeHref}?page=poleznoe`;
 const fiberglassHref = `${homeHref}?page=stekloplastik`;
 const newsHref = `${homeHref}?page=novosti`;
+const companyHref = `${homeHref}?page=about`;
 const attractionCategories = [
   { slug: 'attraction-child', title: 'Детские аттракционы', icon: 'child' },
   { slug: 'attraction-family', title: 'Семейные аттракционы', icon: 'family' },
@@ -85,7 +86,7 @@ function Icon({ name }: { name: 'arrow' | 'search' | 'menu' | 'close' | 'pin' })
   return <svg {...common}><path d="M4 7h16M4 12h16M4 17h16"/></svg>;
 }
 
-function Header({ page = 'home' }: { page?: 'home' | 'useful' | 'fiberglass' | 'news' }) {
+function Header({ page = 'home' }: { page?: 'home' | 'useful' | 'fiberglass' | 'news' | 'company' }) {
   const [open, setOpen] = useState(false);
   const [search, setSearch] = useState(false);
   const [query, setQuery] = useState('');
@@ -131,7 +132,34 @@ function AttractionCategoryPage({ slug }: { slug: string }) {
   return <div className="attraction-category-page"><div className="attraction-category-wrap"><a className="attraction-category-back" href={`${homeHref}#top`}>ГоркиLand <span>/</span> Аттракционы</a><span className="eyebrow">Каталог решений</span><h1>{category.title}</h1><a className="text-link" href={`${homeHref}#attractions`}>Вернуться к каталогу <Icon name="arrow"/></a></div></div>;
 }
 
-function About() { return <section className="section about-section" id="about"><div className="section-wrap"><div className="about-grid"><div className="about-copy"><p className="large-copy">От первых эскизов<br className="about-and-break"/> и расчётов до монтажа<br className="about-and-break"/> и пусконаладки — команда проходит вместе с заказчиком весь путь.</p><p>Компания «ГоркиLand» развивает производство<br className="about-and-break"/> и инженерную экспертизу, чтобы создавать решения<br className="about-and-break"/> для парков разного масштаба<br className="about-and-break"/> и характера.</p><a className="text-link" href="https://gorkiland.ru/okompanii" target="_blank" rel="noreferrer">Подробнее о компании <Icon name="arrow"/></a><div className="about-fact"><span>01</span><p>Проектирование<br/>и конструкторская проработка</p><span>02</span><p>Изготовление<br/>и контрольная сборка</p><span>03</span><p>Монтаж<br/>и запуск на площадке</p></div></div><figure className="about-photo"><img src={img('производство-3.jpg')} alt="Специалист ГоркиLand работает на производстве" loading="lazy"/><figcaption>Производственная площадка ГоркиLand</figcaption></figure></div></div></section>; }
+function About() { return <section className="section about-section" id="about"><div className="section-wrap"><div className="about-grid"><div className="about-copy"><p className="large-copy">От первых эскизов<br className="about-and-break"/> и расчётов до монтажа<br className="about-and-break"/> и пусконаладки — команда проходит вместе с заказчиком весь путь.</p><p>Компания «ГоркиLand» развивает производство<br className="about-and-break"/> и инженерную экспертизу, чтобы создавать решения<br className="about-and-break"/> для парков разного масштаба<br className="about-and-break"/> и характера.</p><a className="text-link" href={companyHref}>Подробнее о компании <Icon name="arrow"/></a><div className="about-fact"><span>01</span><p>Проектирование<br/>и конструкторская проработка</p><span>02</span><p>Изготовление<br/>и контрольная сборка</p><span>03</span><p>Монтаж<br/>и запуск на площадке</p></div></div><figure className="about-photo"><img src={img('производство-3.jpg')} alt="Специалист ГоркиLand работает на производстве" loading="lazy"/><figcaption>Производственная площадка ГоркиLand</figcaption></figure></div></div></section>; }
+
+function CompanyPage() {
+  useEffect(() => { document.title = 'О компании — ГоркиLand'; }, []);
+  const strengths = [
+    { number: '01', title: 'Конструкторское бюро', text: 'Проектирование, инженерные расчёты и промышленный дизайн. Конструкторы сопровождают изготовление и учитывают задачи площадки.' },
+    { number: '02', title: 'Собственное производство', text: 'Производственные площадки и оборудование позволяют выполнять операции от раскроя металла до выпуска готового аттракциона.' },
+    { number: '03', title: 'Контроль качества', text: 'Проверка изделий на этапах производства и обязательная контрольная сборка аттракциона перед отправкой на площадку.' },
+    { number: '04', title: 'Сертификация и документы', text: 'Сопровождение сертификации и эксплуатационная документация на русском языке в соответствии с ТР ЕАЭС 038/2016.' },
+  ];
+  const stages = [
+    ['Проектируем', 'Прорабатываем конструкцию, инженерные решения и внешний вид с учётом задачи заказчика.'],
+    ['Производим', 'Изготавливаем конструкции и декоративные элементы, контролируем качество и выполняем контрольную сборку.'],
+    ['Доставляем', 'Организуем логистику по России и за её пределами; отгружаем готовый комплекс или отдельные элементы.'],
+    ['Запускаем', 'Сопровождаем монтаж и ввод аттракциона в эксплуатацию на площадке заказчика.'],
+  ];
+  return <div className="company-page">
+    <section className="company-hero"><div className="company-wrap"><div className="company-top"><nav aria-label="Хлебные крошки"><a href={`${homeHref}#top`}>Главная</a><span>/</span><span>О компании</span></nav><a className="text-link" href={`${homeHref}#contacts`}>Связаться с нами <Icon name="arrow"/></a></div><span className="company-eyebrow">Инженерно-производственная компания</span><h1>От первых эскизов<br/>до запуска</h1><p>ГоркиLand проектирует и производит аттракционы, разрабатывает инженерные решения и создаёт комплексные проекты для парков, городских пространств и торгово-развлекательных центров.</p></div></section>
+    <section className="company-facts" aria-label="ГоркиLand в цифрах"><div className="company-wrap"><div><strong>25</strong><span>лет опыта команды<br/>в отрасли</span></div><div><strong>70+</strong><span>авторских разработок<br/>главного конструктора</span></div><div><strong>038/2016</strong><span>технический регламент<br/>ЕАЭС для аттракционов</span></div></div></section>
+    <section className="company-videos"><div className="company-wrap"><div className="company-section-heading"><span>Изнутри</span><h2>Люди и процессы<br/>за впечатлениями</h2></div><div className="company-video-grid">{['О компании ГоркиLand', 'Производство и контроль качества'].map((title, index) => <div className="company-video-slot" key={title} aria-label={`Место для видео: ${title}`}><span className="company-video-index">0{index + 1} / ВИДЕО</span><span className="company-video-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="m9 6 9 6-9 6V6Z"/></svg></span><div><span>Видео добавим позже</span><h3>{title}</h3></div></div>)}</div></div></section>
+    <section className="company-mission"><div className="company-wrap"><span className="company-label">Наша миссия</span><div><h2>Создавать безопасные аттракционы с долгим сроком службы</h2><p>Команда ГоркиLand соединяет инженерную экспертизу, современное производство и практический опыт, чтобы создавать надёжные решения для парков и общественных пространств.</p></div></div></section>
+    <section className="company-strengths"><div className="company-wrap"><div className="company-section-heading"><span>Компетенции</span><h2>Ведём проект<br/>от идеи до площадки</h2></div><div className="company-strength-grid">{strengths.map(item => <article key={item.number}><span>{item.number}</span><h3>{item.title}</h3><p>{item.text}</p></article>)}</div></div></section>
+    <section className="company-expertise"><div className="company-wrap"><div className="company-expertise-number">70+</div><div><span className="company-label">Инженерная школа</span><h2>Опыт, который превращается в работающие решения</h2><p>Главный конструктор ГоркиLand Юрий Дворецков — автор более 70 аттракционов, которые работают в России и за её пределами. Разработки применяются в парках и зонах отдыха, где особенно важны надёжность и безопасность.</p></div></div></section>
+    <section className="company-process"><div className="company-wrap"><div className="company-section-heading"><span>Полный цикл</span><h2>Как проект проходит путь</h2></div><div className="company-stage-list">{stages.map(([title, text], index) => <article key={title}><span>0{index + 1}</span><div><h3>{title}</h3><p>{text}</p></div></article>)}</div><p className="company-associations">ГоркиLand участвует в профильных отраслевых выставках РАППА и ParkSeason и состоит в ассоциациях парков и производителей аттракционов.</p></div></section>
+    <section className="company-cta"><div className="company-wrap"><h2>Обсудим ваш<br/>будущий проект?</h2><a className="button button-orange" href={`${homeHref}#contacts`}>Рассчитать проект <Icon name="arrow"/></a></div></section>
+    <footer className="site-footer company-footer"><a href={`${homeHref}#top`} className="footer-logo"><img src={img('gorkiland-logo-white.svg')} alt="ГоркиLand"/></a><span>© ГоркиLand · Инженерно-производственная компания</span><div><a href={`${homeHref}#contacts`}>Контакты</a><a href="tel:+78005059980">8 800 505-99-80</a></div></footer>
+  </div>;
+}
 
 function Attractions() {
   const [active, setActive] = useState<number | null>(null);
@@ -349,6 +377,7 @@ export default function App() {
   const usefulPage = new URLSearchParams(window.location.search).get('page') === 'poleznoe';
   const fiberglassPage = new URLSearchParams(window.location.search).get('page') === 'stekloplastik';
   const newsPage = new URLSearchParams(window.location.search).get('page') === 'novosti';
+  const companyPage = new URLSearchParams(window.location.search).get('page') === 'about';
   const attractionCategorySlug = new URLSearchParams(window.location.search).get('page');
   const isAttractionCategoryPage = attractionCategories.some(category => category.slug === attractionCategorySlug);
   useEffect(() => {
@@ -371,13 +400,14 @@ export default function App() {
     return () => observer.disconnect();
   }, []);
   useEffect(() => {
-    if (usefulPage || fiberglassPage || newsPage) return;
+    if (usefulPage || fiberglassPage || newsPage || companyPage) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const ctx = gsap.context(() => {
       gsap.utils.toArray<HTMLElement>('.section-heading, .about-copy, .about-photo, .news-card, .project-list, .partner-tile, .park-copy').forEach(el => gsap.from(el, { y: 34, opacity: 0, duration: 0.8, ease: 'power2.out', scrollTrigger: { trigger: el, start: 'top 88%', once: true } }));
     });
     return () => ctx.revert();
-  }, [usefulPage, fiberglassPage, newsPage]);
+  }, [usefulPage, fiberglassPage, newsPage, companyPage]);
+  if (companyPage) return <><Header page="company"/><main id="main"><CompanyPage/></main></>;
   if (fiberglassPage) return <><Header page="fiberglass"/><main id="main"><FiberglassPage/></main></>;
   if (usefulPage) return <><Header page="useful"/><main id="main"><UsefulPage/></main></>;
   if (newsPage) return <><Header page="news"/><main id="main"><NewsArchivePage/></main></>;
