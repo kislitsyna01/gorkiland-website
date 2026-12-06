@@ -655,3 +655,4 @@
  .company-stage-list article>span::after{display:none}
  .company-stage-list h3{font-size:23px}
 }
+.company-page h1,.company-page h2,.company-page h3{letter-spacing:-.015em}
