@@ -591,17 +591,9 @@
 .company-stage-list article:first-child{padding-left:0}
 .company-stage-list article:last-child{padding-right:0;border-right:0}
 .company-stage-list article>span{display:flex;align-items:center;gap:12px;letter-spacing:.08em}
-.company-stage-list article>span::after{content:"";width:32px;height:1px;background:#e7441a}
+.company-stage-list article>span::after{content:"→";color:#e7441a;font-size:18px;line-height:1}
 .company-stage-list h3{margin:0 0 12px;font-size:clamp(22px,2.2vw,32px);line-height:1.05;letter-spacing:-.035em}
 .company-stage-list p{max-width:310px;margin:0;color:#aaa;font-size:13px;line-height:1.6}
-.company-associations{margin:28px 0 0 auto;max-width:600px;color:#999;font-size:11px;line-height:1.6;text-align:right}
-.company-cta{padding:clamp(72px,9vw,128px) 0;background:#fff}
-.company-cta>.company-wrap{display:flex;justify-content:space-between;align-items:flex-end;gap:32px}
-.company-cta h2{margin:0;font-size:clamp(46px,7vw,98px);line-height:.94;letter-spacing:-.06em}
-.company-cta .button{flex:0 0 auto}
-.company-footer{padding:18px 6.4vw;background:#1f1f1f;color:#aaa}
-.company-footer .footer-logo img{transform:none;width:min(220px,70vw)}
-.company-footer a:hover{color:#fff}
 @media(max-width:980px){
  .company-stage-list{grid-template-columns:repeat(2,minmax(0,1fr))}
  .company-stage-list article{min-height:230px}
@@ -645,9 +637,4 @@
  .company-stage-list article>span{grid-row:1;align-self:start;padding-top:5px}
  .company-stage-list article>span::after{display:none}
  .company-stage-list h3{font-size:23px}
- .company-associations{text-align:left}
- .company-cta>.company-wrap{display:block}
- .company-cta h2{font-size:clamp(46px,12vw,68px)}
- .company-cta .button{margin-top:28px}
- .company-footer{padding:24px 20px}
 }
