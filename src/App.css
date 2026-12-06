@@ -360,8 +360,9 @@
 .attraction-category-links{width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid #d5d5d5;border-bottom:1px solid #d5d5d5}
 .attraction-category-links a{min-height:112px;padding:20px clamp(14px,2vw,30px);display:grid;grid-template-columns:44px 1fr 20px;align-items:center;gap:14px;color:#1f1f1f;text-decoration:none;border-right:1px solid #d5d5d5;transition:background .22s ease,color .22s ease}
 .attraction-category-links a:first-child{border-left:1px solid #d5d5d5}
-.attraction-category-links a:hover,.attraction-category-links a:focus-visible{background:#1f1f1f;color:#fff;outline:none}
+.attraction-category-links a:hover,.attraction-category-links a:focus-visible{background:#e7441a;color:#fff;outline:none}
 .attraction-category-links a>svg:first-child{color:#e7441a}
+.attraction-category-links a:hover>svg:first-child,.attraction-category-links a:focus-visible>svg:first-child,.attraction-category-links a:hover>svg:last-child,.attraction-category-links a:focus-visible>svg:last-child{color:#fff}
 .attraction-category-links a>span{font-size:clamp(13px,1.15vw,17px);font-weight:600;line-height:1.2}
 .attraction-category-links a>svg:last-child{width:18px;height:18px;color:#e7441a;transition:transform .22s ease}
 .attraction-category-links a:hover>svg:last-child,.attraction-category-links a:focus-visible>svg:last-child{transform:translateX(4px)}
