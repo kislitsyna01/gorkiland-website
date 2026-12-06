@@ -552,6 +552,9 @@
 .company-section-heading{display:grid;grid-template-columns:.7fr 1.3fr;gap:30px;align-items:start;margin-bottom:42px}
 .company-section-heading>span{padding-top:10px;color:#777;font-size:12px}
 .company-section-heading h2{max-width:900px;margin:0;font-size:clamp(42px,6vw,84px);line-height:.94;letter-spacing:-.06em;font-weight:900}
+.company-video-heading{grid-template-columns:1.3fr .7fr}
+.company-video-heading>span{grid-column:2;justify-self:end;text-align:right}
+.company-video-heading h2{grid-column:1;grid-row:1}
 .company-video-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .company-video-slot{position:relative;min-height:clamp(220px,29vw,420px);padding:24px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;background:#1f1f1f;color:#fff}
 .company-video-slot::before,.company-video-slot::after{content:"";position:absolute;right:-75px;top:-150px;width:300px;height:300px;border:1px solid #ffffff20;border-radius:50%;pointer-events:none}
@@ -611,6 +614,8 @@
  .company-section-heading,.company-mission>.company-wrap,.company-expertise>.company-wrap{grid-template-columns:1fr;gap:18px}
  .company-section-heading{margin-bottom:28px}
  .company-section-heading h2{font-size:clamp(38px,10vw,58px)}
+ .company-video-heading>span{grid-column:1;grid-row:1;justify-self:end;padding-top:0}
+ .company-video-heading h2{grid-column:1;grid-row:2}
  .company-video-grid{grid-template-columns:1fr;gap:12px}
  .company-video-slot{min-height:235px;padding:18px}
  .company-mission{padding:70px 0}
