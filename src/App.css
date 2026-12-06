@@ -566,12 +566,13 @@
 .company-video-slot>div>span{color:#aaa;font-size:10px}
 .company-video-slot h3{margin:8px 0 0;font-size:clamp(20px,2.1vw,30px);line-height:1.1;letter-spacing:-.035em}
 .company-mission{padding:clamp(68px,9vw,120px) 0;background:#1f1f1f;color:#fff}
-.company-mission>.company-wrap{display:block}
-.company-mission>.company-wrap>.company-label{margin-bottom:24px}
-.company-mission-copy{max-width:1260px}
-.company-mission h2{max-width:1260px;margin:0;font-size:clamp(38px,5.7vw,78px);line-height:.98;letter-spacing:-.06em}
+.company-mission-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0}
+.company-mission-panel{min-width:0;padding-right:clamp(24px,5vw,72px)}
+.company-goal-panel{padding:0 0 0 clamp(24px,5vw,72px);border-left:1px solid #484848}
+.company-mission-panel .company-label{margin-bottom:24px}
+.company-mission h2{max-width:700px;margin:0;font-size:clamp(36px,4.2vw,66px);line-height:.98;letter-spacing:-.06em}
 .company-mission h2 strong{font-weight:900}
-.company-mission p{max-width:980px;margin:28px 0 0;color:#aaa;font-size:clamp(14px,1.3vw,18px);line-height:1.65}
+.company-mission p{max-width:600px;margin:0;color:#aaa;font-size:clamp(18px,2vw,28px);line-height:1.45;letter-spacing:-.025em}
 .company-strengths{padding:clamp(72px,9vw,126px) 0;background:#fff}
 .company-strength-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid #d5d5d5}
 .company-strength-grid article{min-height:220px;padding:26px 28px 30px 0;border-bottom:1px solid #d5d5d5}
@@ -622,9 +623,12 @@
  .company-video-grid{grid-template-columns:1fr;gap:12px}
  .company-video-slot{min-height:235px;padding:18px}
  .company-mission{padding:70px 0}
- .company-mission>.company-wrap>.company-label{margin-bottom:20px}
+ .company-mission-grid{grid-template-columns:1fr;gap:28px}
+ .company-mission-panel{padding:0 0 28px;border-right:0;border-bottom:1px solid #484848}
+ .company-goal-panel{padding:0;border:0}
+ .company-mission-panel .company-label{margin-bottom:18px}
  .company-mission h2{font-size:clamp(36px,9vw,54px)}
- .company-mission p{font-size:14px}
+ .company-mission p{font-size:clamp(18px,5vw,23px)}
  .company-strength-grid{grid-template-columns:1fr}
  .company-strength-grid article,.company-strength-grid article:nth-child(odd),.company-strength-grid article:nth-child(even){min-height:0;padding:22px 0;border-right:0}
  .company-strength-grid h3{margin:18px 0 10px;font-size:21px}
