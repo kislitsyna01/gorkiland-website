@@ -436,6 +436,11 @@
 .ferris-wheel-option-list article>span{padding-top:5px;color:#e7441a;font-size:10px}
 .ferris-wheel-option-list h3{margin:0 0 8px;font-size:clamp(20px,2vw,26px);line-height:1.15;letter-spacing:-.025em}
 .ferris-wheel-option-list p{max-width:680px;margin:0;color:#666;font-size:13px;line-height:1.65}
+.ferris-wheel-gallery{padding:clamp(72px,9vw,126px) 6.25vw;background:#f4f4f4}
+.ferris-wheel-gallery .ferris-wheel-section-heading{max-width:1000px}
+.ferris-wheel-gallery-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.ferris-wheel-gallery-grid figure{margin:0;overflow:hidden;background:#ddd;aspect-ratio:1.25/1}
+.ferris-wheel-gallery-grid img{display:block;width:100%;height:100%;object-fit:cover}
 .ferris-wheel-engineering{padding:clamp(72px,9vw,126px) 6.25vw;background:#1f1f1f;color:#fff}
 .ferris-wheel-engineering .eyebrow{color:#ff7652}
 .ferris-wheel-engineering .ferris-wheel-section-heading{max-width:950px}
@@ -486,7 +491,7 @@
  .ferris-wheel-facts-grid article{min-height:112px;padding:16px 12px;gap:8px}
  .ferris-wheel-facts-grid strong{font-size:clamp(20px,6vw,30px)}
  .ferris-wheel-facts-grid span{font-size:9px}
- .ferris-wheel-config,.ferris-wheel-engineering,.ferris-wheel-cta{padding:64px 20px}
+ .ferris-wheel-config,.ferris-wheel-engineering,.ferris-wheel-cta,.ferris-wheel-gallery{padding:64px 20px}
  .ferris-wheel-section-heading{margin-bottom:30px}
  .ferris-wheel-section-heading h2,.ferris-wheel-cta h2{font-size:clamp(38px,10vw,58px)}
  .ferris-wheel-section-heading>p{font-size:13px}
@@ -495,6 +500,8 @@
  .ferris-wheel-option-list article{grid-template-columns:30px 1fr;gap:12px;padding:18px 0}
  .ferris-wheel-option-list h3{font-size:20px}
  .ferris-wheel-option-list p{font-size:12px}
+ .ferris-wheel-gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .ferris-wheel-gallery-grid figure{aspect-ratio:1/1}
  .ferris-wheel-engineering-grid{grid-template-columns:1fr}
  .ferris-wheel-engineering-grid article,.ferris-wheel-engineering-grid article:first-child,.ferris-wheel-engineering-grid article:last-child{min-height:0;padding:20px 0;border-right:0;border-bottom:1px solid #484848}
  .ferris-wheel-engineering-grid article:last-child{border-bottom:0}
