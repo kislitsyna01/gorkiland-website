@@ -195,12 +195,37 @@ function AutodromDetail({ ride }: { ride: Attraction }) {
   </div>;
 }
 
+function GiantSwingsDetail({ ride }: { ride: Attraction }) {
+  const specs = [
+    ['01 / ВЫСОТА', 'Высота аттракциона', '10 или 18,5 м'],
+    ['02 / ПЛОЩАДКА', 'Размер площадки', '12 × 19 м'],
+    ['03 / ПОДВЕС', 'Высота подвеса гондолы', '9,3 м'],
+    ['04 / ДВИЖЕНИЕ', 'Угол раскачивания', '360°'],
+    ['05 / СКОРОСТЬ', 'Скорость движения', '12 м/с'],
+    ['06 / ПРИВОД', 'Мощность электродвигателей', '55 или 110 кВт'],
+    ['07 / ПОСАДКА', 'Количество мест', '12, 16, 18 или 24'],
+    ['08 / ПОТОК', 'Производительность', 'до 400 человек в час'],
+    ['09 / ЭКСПЛУАТАЦИЯ', 'Температура работы', 'от 0 до +45 °C'],
+    ['10 / УСТАНОВКА', 'Основание', 'без фундамента'],
+    ['11 / ПЕРЕВОЗКА', 'Транспортировка', '4 еврофуры длиной 13,6 м'],
+    ['12 / ДОПУСК', 'Возраст и рост', 'Дети 6–12 лет выше 120 см — со взрослым; посетители выше 140 см — самостоятельно'],
+  ];
+  return <div className="attraction-detail-page giant-swings-page">
+    <section className="giant-swings-hero"><div className="attraction-category-wrap"><a className="attraction-category-back" href={`${homeHref}#attractions`}>Главная <span>/</span> Аттракционы</a><div className="giant-swings-hero-grid"><div className="giant-swings-hero-copy"><span className="eyebrow">Экстремальный аттракцион</span><h1>Гигантские<br/>качели 360°</h1><p>Аттракцион с полным переворотом для парков развлечений. Высоту, число посадочных мест и мощность подбирают под проект и условия площадки.</p><AttractionCategoryTags ride={ride}/><a className="button button-orange" href={`${homeHref}#contacts`}>Обсудить проект <Icon name="arrow"/></a></div><figure className="giant-swings-hero-image"><img src={img(ride.image)} alt="Гигантские качели с переворотом на 360 градусов"/></figure></div></div></section>
+    <section className="giant-swings-facts"><div className="attraction-category-wrap"><div className="giant-swings-facts-grid"><article><strong>360°</strong><span>полный переворот гондолы</span></article><article><strong>10 / 18,5 м</strong><span>варианты высоты</span></article><article><strong>12–24</strong><span>посадочных места</span></article><article><strong>до 400</strong><span>человек в час по данным каталога</span></article></div></div></section>
+    <section className="giant-swings-specs"><div className="attraction-category-wrap"><div className="giant-swings-section-heading"><span className="eyebrow">Технические параметры</span><h2>Показатели для проекта и площадки</h2><p>Значения приведены по каталогу производителя. Комплектацию и требования к площадке уточняют для выбранной модели.</p></div><div className="giant-swings-specs-grid">{specs.map(([label, title, value]) => <article key={label}><span>{label}</span><h3>{title}</h3><p>{value}</p></article>)}</div></div></section>
+    <section className="giant-swings-design"><div className="attraction-category-wrap"><div className="giant-swings-section-heading"><span className="eyebrow">Комфорт и оформление</span><h2>Конструкция под концепцию парка</h2></div><div className="giant-swings-design-grid"><article><span>01</span><h3>Посадочные места</h3><p>Анатомическая форма кресел помогает удобно разместиться; пассажиры фиксируются плечевой системой удержания.</p></article><article><span>02</span><h3>Тематический дизайн</h3><p>Внешнее оформление можно адаптировать к общей концепции и ландшафту парка.</p></article><article><span>03</span><h3>Предварительное моделирование</h3><p>Компьютерная визуализация помогает оценить внешний вид и техническую совместимость с инфраструктурой.</p></article></div><figure className="giant-swings-detail-image"><img src={img('качели-с-переворотом-360.jpg')} alt="Гигантские качели в парке" loading="lazy"/></figure></div></section>
+    <section className="giant-swings-cta"><div className="attraction-category-wrap"><span className="eyebrow">Следующий шаг</span><h2>Обсудим гигантские качели<br/>для вашей площадки</h2><a className="button button-orange" href={`${homeHref}#contacts`}>Обсудить проект <Icon name="arrow"/></a></div></section>
+  </div>;
+}
+
 function AttractionDetailPage({ slug }: { slug: string }) {
   const ride = attractions.find(item => item.slug === slug);
   useEffect(() => { document.title = ride ? `${ride.title} — ГоркиLand` : 'Аттракцион не найден — ГоркиLand'; }, [ride]);
   if (!ride) return <div className="attraction-detail-page"><div className="attraction-category-wrap"><span className="eyebrow">Каталог решений</span><h1>Аттракцион не найден</h1><a className="text-link" href={`${homeHref}#attractions`}>Вернуться к каталогу <Icon name="arrow"/></a></div></div>;
   if (ride.slug === 'ferris-wheel') return <FerrisWheelDetail ride={ride}/>;
   if (ride.slug === 'autodrom') return <AutodromDetail ride={ride}/>;
+  if (ride.slug === 'swings-360') return <GiantSwingsDetail ride={ride}/>;
   return <div className="attraction-detail-page"><div className="attraction-category-wrap"><a className="attraction-category-back" href={`${homeHref}#attractions`}>Главная <span>/</span> Аттракционы</a><div className="attraction-detail-layout"><div className="attraction-detail-copy"><span className="eyebrow">Аттракцион</span><h1>{ride.title}</h1><p>{ride.note}</p><span className="attraction-detail-label">Категории</span><AttractionCategoryTags ride={ride}/><a className="button button-orange" href={`${homeHref}#contacts`}>Обсудить проект <Icon name="arrow"/></a></div><figure className="attraction-detail-image"><img src={img(ride.image)} alt={ride.title}/></figure></div></div></div>;
 }
 
