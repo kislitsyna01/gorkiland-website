@@ -410,8 +410,9 @@
 .attraction-detail-page .text-link{color:#fff}
 .ferris-wheel-page{min-height:0;padding:0;background:#fff;color:#1f1f1f}
 .ferris-wheel-hero{padding:clamp(132px,18vh,210px) 6.25vw clamp(64px,8vw,112px);background:#1f1f1f;color:#fff}
-.ferris-wheel-hero-grid{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);align-items:center;gap:clamp(36px,6vw,92px)}
-.ferris-wheel-hero-copy h1{margin:0 0 24px;font-size:clamp(62px,8vw,118px);line-height:.9;letter-spacing:-.055em}
+.ferris-wheel-hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(40px,6vw,92px)}
+.ferris-wheel-hero-copy{min-width:0}
+.ferris-wheel-hero-copy h1{margin:0 0 24px;font-size:clamp(56px,6.2vw,96px);line-height:.9;letter-spacing:-.055em}
 .ferris-wheel-hero-copy>p{max-width:560px;margin:0 0 22px;color:#b8b8b8;font-size:clamp(16px,1.45vw,20px);line-height:1.55}
 .ferris-wheel-hero-copy .attraction-category-tags{margin-bottom:28px}
 .ferris-wheel-hero-copy .attraction-category-tags a{border-color:#555;color:#ddd}
