@@ -23,25 +23,26 @@ const fiberglassHref = `${homeHref}?page=stekloplastik`;
 const newsHref = `${homeHref}?page=novosti`;
 const companyHref = `${homeHref}?page=about`;
 const attractionCategories = [
-  { slug: 'attraction-child', title: 'Детские аттракционы', icon: 'child' },
-  { slug: 'attraction-family', title: 'Семейные аттракционы', icon: 'family' },
-  { slug: 'attraction-extreme', title: 'Экстремальные аттракционы', icon: 'extreme' },
-  { slug: 'attraction-sightseeing', title: 'Обзорные аттракционы', icon: 'view' },
+  { slug: 'attraction-child', title: 'Детские аттракционы', icon: 'child', description: 'Аттракционы для юных гостей парка и их первого знакомства с яркими впечатлениями.' },
+  { slug: 'attraction-family', title: 'Семейные аттракционы', icon: 'family', description: 'Форматы, которые помогают гостям разного возраста отдыхать вместе.' },
+  { slug: 'attraction-extreme', title: 'Экстремальные аттракционы', icon: 'extreme', description: 'Динамичные аттракционы для тех, кто ищет скорость, высоту и сильные эмоции.' },
+  { slug: 'attraction-sightseeing', title: 'Обзорные аттракционы', icon: 'view', description: 'Аттракционы, с которых можно увидеть парк с высоты и посмотреть на него по-новому.' },
 ] as const;
 
-const attractions = [
-  { title: 'Колесо обозрения', kind: 'Семейные аттракционы', image: 'ride-ferris-wheel.jpg', note: 'Архитектурная доминанта и панорамный маршрут для гостей парка.' },
-  { title: 'Автодром', kind: 'Семейные аттракционы', image: 'ride-autodrom.jpg', note: 'Классический формат для совместного отдыха и повторных заездов.' },
-  { title: 'Качели с переворотом 360', kind: 'Экстремальные аттракционы', image: 'ride-360-swings.jpg', note: 'Аттракцион с полным переворотом и выразительным силуэтом.' },
-  { title: 'Цепочная карусель с подъёмом', kind: 'Экстремальные аттракционы', image: 'ride-chain-lift.jpg', note: 'Высотный формат цепочной карусели.' },
-  { title: 'Обзорная башня', kind: 'Обзорные аттракционы', image: 'ride-observation-tower.jpg', note: 'Вертикальный маршрут с видом на территорию парка.' },
-  { title: 'Тарелка', kind: 'Экстремальные аттракционы', image: 'ride-saucer.jpg', note: 'Аттракцион с круговым движением.' },
-  { title: 'Цепочная карусель с наклоном', kind: 'Экстремальные аттракционы', image: 'ride-tilting-chain-carousel.jpg', note: 'Цепочная карусель с наклоняемой конструкцией.' },
-  { title: 'Катальные горы', kind: 'Экстремальные аттракционы', image: 'ride-roller-coaster.jpg', note: 'Маршрут по рельсовой трассе с подъёмами и спусками.' },
-  { title: 'Космонавт', kind: 'Экстремальные аттракционы', image: 'ride-cosmonaut.jpg', note: 'Аттракцион «Космонавт».' },
-  { title: 'Качели Корабль', kind: 'Семейные аттракционы', image: 'ride-ship-swing.jpg', note: 'Качели с посадочной платформой в форме корабля.' },
-  { title: 'Лавочка', kind: 'Семейные аттракционы', image: 'ride-bench.jpg', note: 'Аттракцион «Лавочка».' },
-  { title: 'Топ Спин', kind: 'Экстремальные аттракционы', image: 'ride-top-spin.jpg', note: 'Аттракцион «Топ Спин».' },
+type Attraction = { slug: string; title: string; image: string; note: string; categories: string[] };
+const attractions: Attraction[] = [
+  { slug: 'ferris-wheel', title: 'Колесо обозрения', image: 'ride-ferris-wheel.jpg', note: 'Архитектурная доминанта и панорамный маршрут для гостей парка.', categories: ['attraction-family', 'attraction-sightseeing'] },
+  { slug: 'autodrom', title: 'Автодром', image: 'ride-autodrom.jpg', note: 'Классический формат для совместного отдыха и повторных заездов.', categories: ['attraction-child', 'attraction-family'] },
+  { slug: 'swings-360', title: 'Качели с переворотом 360', image: 'ride-360-swings.jpg', note: 'Аттракцион с полным переворотом и выразительным силуэтом.', categories: ['attraction-extreme'] },
+  { slug: 'chain-carousel-lift', title: 'Цепочная карусель с подъёмом', image: 'ride-chain-lift.jpg', note: 'Высотный формат цепочной карусели.', categories: ['attraction-family', 'attraction-extreme', 'attraction-sightseeing'] },
+  { slug: 'observation-tower', title: 'Обзорная башня', image: 'ride-observation-tower.jpg', note: 'Вертикальный маршрут с видом на территорию парка.', categories: ['attraction-family', 'attraction-sightseeing'] },
+  { slug: 'saucer', title: 'Тарелка', image: 'ride-saucer.jpg', note: 'Аттракцион с круговым движением.', categories: ['attraction-family', 'attraction-extreme'] },
+  { slug: 'tilting-chain-carousel', title: 'Цепочная карусель с наклоном', image: 'ride-tilting-chain-carousel.jpg', note: 'Цепочная карусель с наклоняемой конструкцией.', categories: ['attraction-child', 'attraction-family'] },
+  { slug: 'roller-coaster', title: 'Катальные горы', image: 'ride-roller-coaster.jpg', note: 'Маршрут по рельсовой трассе с подъёмами и спусками.', categories: ['attraction-extreme'] },
+  { slug: 'cosmonaut', title: 'Космонавт', image: 'ride-cosmonaut.jpg', note: 'Аттракцион «Космонавт».', categories: ['attraction-extreme'] },
+  { slug: 'ship-swing', title: 'Качели Корабль', image: 'ride-ship-swing.jpg', note: 'Качели с посадочной платформой в форме корабля.', categories: ['attraction-family'] },
+  { slug: 'bench', title: 'Лавочка', image: 'ride-bench.jpg', note: 'Аттракцион «Лавочка».', categories: ['attraction-family'] },
+  { slug: 'top-spin', title: 'Топ Спин', image: 'ride-top-spin.jpg', note: 'Аттракцион «Топ Спин».', categories: ['attraction-extreme'] },
 ];
 
 const news = [
@@ -124,12 +125,44 @@ function CategoryIcon({ name }: { name: typeof attractionCategories[number]['ico
   return <svg {...common}><circle cx="24" cy="24" r="4"/><circle cx="24" cy="24" r="13"/><path d="M24 11V5m0 38v-6M11 24H5m38 0h-6M15 15l-4-4m26 26-4-4m0-18 4-4M11 37l4-4"/><path d="M20 24h8m-4-4v8"/></svg>;
 }
 
+const attractionPageHref = (slug: string) => `${homeHref}?page=attraction&ride=${encodeURIComponent(slug)}`;
+
+function AttractionCategoryTags({ ride }: { ride: Attraction }) {
+  return <span className="attraction-category-tags">{ride.categories.map(slug => {
+    const category = attractionCategories.find(item => item.slug === slug);
+    return category ? <a key={slug} href={`${homeHref}?page=${category.slug}`}>{category.title.replace(' аттракционы', '')}</a> : null;
+  })}</span>;
+}
+
+function AttractionCard({ ride, index }: { ride: Attraction; index: number }) {
+  return <article className={`attraction-card ${ride.image ? '' : 'attraction-card-no-image'}`}>
+    <a className="attraction-card-main" href={attractionPageHref(ride.slug)} aria-label={`Подробнее: ${ride.title}`}>
+      <span className={`attraction-image ${ride.image ? '' : 'attraction-image-empty'}`}>{ride.image && <img src={img(ride.image)} alt="" loading="lazy"/>}<span className="card-index">{String(index + 1).padStart(2, '0')}</span><span className="card-open"><Icon name="arrow"/></span></span>
+      <span className="attraction-title">{ride.title}</span>
+    </a>
+    <AttractionCategoryTags ride={ride}/>
+  </article>;
+}
+
 function BrandStatement() { return <section className="brand-statement" aria-label="Создаём аттракционы, которые становятся центром парка"><h2>Создаём<br/>аттракционы,<br/>которые<br/>становятся<br/>центром парка</h2><nav className="attraction-category-links" aria-label="Категории аттракционов">{attractionCategories.map(category => <a key={category.slug} href={`${homeHref}?page=${category.slug}`}><CategoryIcon name={category.icon}/><span>{category.title}</span><Icon name="arrow"/></a>)}</nav></section>; }
 
 function AttractionCategoryPage({ slug }: { slug: string }) {
   const category = attractionCategories.find(item => item.slug === slug);
+  useEffect(() => { if (category) document.title = `${category.title} — ГоркиLand`; }, [category]);
   if (!category) return null;
-  return <div className="attraction-category-page"><div className="attraction-category-wrap"><a className="attraction-category-back" href={`${homeHref}#top`}>ГоркиLand <span>/</span> Аттракционы</a><span className="eyebrow">Каталог решений</span><h1>{category.title}</h1><a className="text-link" href={`${homeHref}#attractions`}>Вернуться к каталогу <Icon name="arrow"/></a></div></div>;
+  const rides = attractions.filter(ride => ride.categories.includes(category.slug));
+  const countWord = rides.length % 10 === 1 && rides.length % 100 !== 11 ? 'аттракцион' : rides.length % 10 >= 2 && rides.length % 10 <= 4 && (rides.length % 100 < 12 || rides.length % 100 > 14) ? 'аттракциона' : 'аттракционов';
+  return <div className="attraction-collection-page">
+    <section className="attraction-collection-hero"><div className="attraction-category-wrap"><a className="attraction-category-back" href={`${homeHref}#top`}>Главная <span>/</span> Аттракционы</a><span className="eyebrow">Подборка аттракционов</span><h1>{category.title}</h1><p>{category.description}</p><nav className="attraction-category-switcher" aria-label="Другие категории аттракционов">{attractionCategories.map(item => <a className={item.slug === slug ? 'active' : ''} key={item.slug} href={`${homeHref}?page=${item.slug}`}>{item.title}</a>)}</nav></div></section>
+    <section className="attraction-collection-results"><div className="attraction-category-wrap"><div className="attraction-collection-count"><span>{String(rides.length).padStart(2, '0')} {countWord}</span><a className="text-link" href={`${homeHref}#attractions`}>Весь каталог <Icon name="arrow"/></a></div><div className="attraction-grid">{rides.map((ride, index) => <AttractionCard key={ride.slug} ride={ride} index={index}/>)}</div></div></section>
+  </div>;
+}
+
+function AttractionDetailPage({ slug }: { slug: string }) {
+  const ride = attractions.find(item => item.slug === slug);
+  useEffect(() => { document.title = ride ? `${ride.title} — ГоркиLand` : 'Аттракцион не найден — ГоркиLand'; }, [ride]);
+  if (!ride) return <div className="attraction-detail-page"><div className="attraction-category-wrap"><span className="eyebrow">Каталог решений</span><h1>Аттракцион не найден</h1><a className="text-link" href={`${homeHref}#attractions`}>Вернуться к каталогу <Icon name="arrow"/></a></div></div>;
+  return <div className="attraction-detail-page"><div className="attraction-category-wrap"><a className="attraction-category-back" href={`${homeHref}#attractions`}>Главная <span>/</span> Аттракционы</a><div className="attraction-detail-layout"><div className="attraction-detail-copy"><span className="eyebrow">Аттракцион</span><h1>{ride.title}</h1><p>{ride.note}</p><span className="attraction-detail-label">Категории</span><AttractionCategoryTags ride={ride}/><a className="button button-orange" href={`${homeHref}#contacts`}>Обсудить проект <Icon name="arrow"/></a></div><figure className="attraction-detail-image"><img src={img(ride.image)} alt={ride.title}/></figure></div></div></div>;
 }
 
 function About() { return <section className="section about-section" id="about"><div className="section-wrap"><div className="about-grid"><div className="about-copy"><p className="large-copy">От первых эскизов<br className="about-and-break"/> и расчётов до монтажа<br className="about-and-break"/> и пусконаладки — команда проходит вместе с заказчиком весь путь.</p><p>Компания «ГоркиLand» развивает производство<br className="about-and-break"/> и инженерную экспертизу, чтобы создавать решения<br className="about-and-break"/> для парков разного масштаба<br className="about-and-break"/> и характера.</p><a className="text-link" href={companyHref}>Подробнее о компании <Icon name="arrow"/></a><div className="about-fact"><span>01</span><p>Проектирование<br/>и конструкторская проработка</p><span>02</span><p>Изготовление<br/>и контрольная сборка</p><span>03</span><p>Монтаж<br/>и запуск на площадке</p></div></div><figure className="about-photo"><img src={img('производство-3.jpg')} alt="Специалист ГоркиLand работает на производстве" loading="lazy"/><figcaption>Производственная площадка ГоркиLand</figcaption></figure></div></div></section>; }
@@ -163,8 +196,7 @@ function CompanyPage() {
 }
 
 function Attractions() {
-  const [active, setActive] = useState<number | null>(null);
-  return <section className="section attractions-section" id="attractions"><div className="section-wrap"><SectionHeading eyebrow="Каталог решений" title="Аттракционы"/><div className="attraction-grid">{attractions.map((a, i) => <button className={`attraction-card ${active === i ? 'selected' : ''} ${a.image ? '' : 'attraction-card-no-image'}`} key={a.title} onClick={() => setActive(active === i ? null : i)} aria-expanded={active === i}><span className={`attraction-image ${a.image ? '' : 'attraction-image-empty'}`}>{a.image && <img src={img(a.image)} alt="" loading="lazy"/>}<span className="card-index">{String(i + 1).padStart(2, '0')}</span><span className="card-open">{active === i ? <Icon name="close"/> : <Icon name="arrow"/>}</span></span><span className="attraction-meta">{a.kind}</span><span className="attraction-title">{a.title}</span>{active === i && <span className="attraction-note">{a.note}<span className="text-link">Обсудить проект <Icon name="arrow"/></span></span>}</button>)}</div><div className="catalog-foot"><span>Выберите аттракцион, чтобы узнать больше</span></div></div></section>;
+  return <section className="section attractions-section" id="attractions"><div className="section-wrap"><SectionHeading eyebrow="Каталог решений" title="Аттракционы"/><div className="attraction-grid">{attractions.map((ride, index) => <AttractionCard key={ride.slug} ride={ride} index={index}/>)}</div><div className="catalog-foot"><span>Выберите аттракцион, чтобы узнать больше</span></div></div></section>;
 }
 
 function News() { return <section className="section news-section" id="news"><div className="section-wrap"><SectionHeading eyebrow="События и проекты" title={<>Новости производства<br/>и парков</>} description="Что происходит на площадках и в парках, где работают аттракционы ГоркиLand."/><div className="news-grid">{news.map((item, i) => <article className={`news-card news-${i + 1}`} key={item.title}><a href={item.url} target="_blank" rel="noreferrer" className="news-image" aria-label={`Открыть новость: ${item.title}`}><img src={img(item.image)} alt="" loading="lazy"/><span className="card-open"><Icon name="arrow"/></span></a><time>{item.date}</time><h3>{item.title}</h3><p>{item.text}</p><a className="text-link" href={item.url} target="_blank" rel="noreferrer">Читать новость <Icon name="arrow"/></a></article>)}</div><a className="text-link news-all-link" href={newsHref}>Читать все новости <Icon name="arrow"/></a></div></section>; }
@@ -375,11 +407,15 @@ function Contacts() {
 }
 
 export default function App() {
-  const usefulPage = new URLSearchParams(window.location.search).get('page') === 'poleznoe';
-  const fiberglassPage = new URLSearchParams(window.location.search).get('page') === 'stekloplastik';
-  const newsPage = new URLSearchParams(window.location.search).get('page') === 'novosti';
-  const companyPage = new URLSearchParams(window.location.search).get('page') === 'about';
-  const attractionCategorySlug = new URLSearchParams(window.location.search).get('page');
+  const searchParams = new URLSearchParams(window.location.search);
+  const page = searchParams.get('page');
+  const usefulPage = page === 'poleznoe';
+  const fiberglassPage = page === 'stekloplastik';
+  const newsPage = page === 'novosti';
+  const companyPage = page === 'about';
+  const attractionDetailPage = page === 'attraction';
+  const attractionSlug = searchParams.get('ride') ?? '';
+  const attractionCategorySlug = page;
   const isAttractionCategoryPage = attractionCategories.some(category => category.slug === attractionCategorySlug);
   useEffect(() => {
     const root = document.getElementById('root');
@@ -412,6 +448,7 @@ export default function App() {
   if (fiberglassPage) return <><Header page="fiberglass"/><main id="main"><FiberglassPage/></main></>;
   if (usefulPage) return <><Header page="useful"/><main id="main"><UsefulPage/></main></>;
   if (newsPage) return <><Header page="news"/><main id="main"><NewsArchivePage/></main></>;
+  if (attractionDetailPage) return <><Header/><main id="main"><AttractionDetailPage slug={attractionSlug}/></main></>;
   if (isAttractionCategoryPage && attractionCategorySlug) return <><Header/><main id="main"><AttractionCategoryPage slug={attractionCategorySlug}/></main></>;
   return <><Header/><main id="main"><Hero/><BrandStatement/><About/><Attractions/><News/><Geography/><Production/><Partners/><Parks/><FiberglassPromo/><Contacts/></main></>;
 }
