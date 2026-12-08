@@ -177,11 +177,28 @@ function FerrisWheelDetail({ ride }: { ride: Attraction }) {
   </div>;
 }
 
+function AutodromDetail({ ride }: { ride: Attraction }) {
+  const photos = [
+    { image: 'autodrom-day.jpg', alt: 'Автодром с машинками в парке развлечений' },
+    { image: 'autodrom-evening.jpg', alt: 'Автодром с вечерней иллюминацией' },
+    { image: 'autodrom-park.jpg', alt: 'Автодром и тематическое оформление площадки' },
+  ];
+  return <div className="attraction-detail-page autodrom-page">
+    <section className="autodrom-hero"><div className="attraction-category-wrap"><a className="attraction-category-back" href={`${homeHref}#attractions`}>Главная <span>/</span> Аттракционы</a><div className="autodrom-hero-grid"><div className="autodrom-hero-copy"><span className="eyebrow">Детские и семейные аттракционы</span><h1>Автодром</h1><p>Первая «школа вождения» для детей и подростков. Проектируем автодром под площадь, формат парка и желаемое оформление.</p><AttractionCategoryTags ride={ride}/><a className="button button-orange" href={`${homeHref}#contacts`}>Обсудить проект <Icon name="arrow"/></a></div><figure className="autodrom-hero-image"><img src={img(photos[0].image)} alt={photos[0].alt}/></figure></div></div></section>
+    <section className="autodrom-facts"><div className="attraction-category-wrap"><div className="autodrom-facts-grid"><article><strong>10 × 15 м</strong><span>вариант габаритов автодрома</span></article><article><strong>22,7 × 13,8 м</strong><span>альтернативная конфигурация</span></article><article><strong>22 кВт</strong><span>установленная мощность</span></article><article><strong>−10…+45 °C</strong><span>температура эксплуатации по данным каталога</span></article></div></div></section>
+    <section className="autodrom-config"><div className="attraction-category-wrap"><div className="autodrom-section-heading"><span className="eyebrow">Формат проекта</span><h2>Автодром под задачи парка</h2><p>Планировку, оснащение и внешний вид аттракциона можно адаптировать к площадке и аудитории.</p></div><div className="autodrom-config-grid"><article><span>01</span><div><h3>Оформление</h3><p>Стилизованные машинки, тематическое оформление периметра и бортиков помогают связать аттракцион с концепцией парка.</p></div></article><article><span>02</span><div><h3>Варианты крыши</h3><p>Можно выбрать мягкую крышу из тента или жёсткую конструкцию из профиля.</p></div></article><article><span>03</span><div><h3>Планировка</h3><p>В каталоге указаны габариты 10 × 15 м и 22,7 × 13,8 м, а рекомендуемый размер площадки — 25 × 25 м.</p></div></article></div></div></section>
+    <section className="autodrom-engineering"><div className="attraction-category-wrap"><div className="autodrom-section-heading"><span className="eyebrow">Инженерия и сопровождение</span><h2>Надёжная работа и поддержка</h2></div><div className="autodrom-engineering-grid"><article><span>01 / РАСЧЁТЫ</span><h3>Под условия площадки</h3><p>Конструкция рассчитывается с учётом ветровых нагрузок и особенностей будущего места установки.</p></article><article><span>02 / КОНСТРУКЦИЯ</span><h3>Продуманная система</h3><p>По данным производителя, в конструкции предусмотрено минимальное количество критичных компонентов; работа сохраняется при отказе приводного двигателя или частотного преобразователя.</p></article><article><span>03 / СОПРОВОЖДЕНИЕ</span><h3>От монтажа до эксплуатации</h3><p>Монтажная бригада и сервисная служба сопровождают установку и запуск, а также помогают при дальнейшей эксплуатации.</p></article></div></div></section>
+    <section className="autodrom-gallery"><div className="attraction-category-wrap"><div className="autodrom-section-heading"><span className="eyebrow">Галерея</span><h2>Автодром в парке</h2></div><div className="autodrom-gallery-grid">{photos.map(photo => <figure key={photo.image}><img src={img(photo.image)} alt={photo.alt} loading="lazy"/></figure>)}</div></div></section>
+    <section className="autodrom-cta"><div className="attraction-category-wrap"><span className="eyebrow">Следующий шаг</span><h2>Обсудим автодром<br/>для вашей площадки</h2><a className="button button-orange" href={`${homeHref}#contacts`}>Обсудить проект <Icon name="arrow"/></a></div></section>
+  </div>;
+}
+
 function AttractionDetailPage({ slug }: { slug: string }) {
   const ride = attractions.find(item => item.slug === slug);
   useEffect(() => { document.title = ride ? `${ride.title} — ГоркиLand` : 'Аттракцион не найден — ГоркиLand'; }, [ride]);
   if (!ride) return <div className="attraction-detail-page"><div className="attraction-category-wrap"><span className="eyebrow">Каталог решений</span><h1>Аттракцион не найден</h1><a className="text-link" href={`${homeHref}#attractions`}>Вернуться к каталогу <Icon name="arrow"/></a></div></div>;
   if (ride.slug === 'ferris-wheel') return <FerrisWheelDetail ride={ride}/>;
+  if (ride.slug === 'autodrom') return <AutodromDetail ride={ride}/>;
   return <div className="attraction-detail-page"><div className="attraction-category-wrap"><a className="attraction-category-back" href={`${homeHref}#attractions`}>Главная <span>/</span> Аттракционы</a><div className="attraction-detail-layout"><div className="attraction-detail-copy"><span className="eyebrow">Аттракцион</span><h1>{ride.title}</h1><p>{ride.note}</p><span className="attraction-detail-label">Категории</span><AttractionCategoryTags ride={ride}/><a className="button button-orange" href={`${homeHref}#contacts`}>Обсудить проект <Icon name="arrow"/></a></div><figure className="attraction-detail-image"><img src={img(ride.image)} alt={ride.title}/></figure></div></div></div>;
 }
 

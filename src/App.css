@@ -455,6 +455,50 @@
 .ferris-wheel-cta{padding:clamp(72px,9vw,126px) 6.25vw;background:#f4f4f4}
 .ferris-wheel-cta .eyebrow{margin-bottom:20px}
 .ferris-wheel-cta h2{max-width:900px;margin-bottom:30px}
+.autodrom-page{min-height:0;padding:0;background:#fff;color:#1f1f1f}
+.autodrom-hero{padding:clamp(132px,18vh,210px) 6.25vw clamp(64px,8vw,112px);background:#1f1f1f;color:#fff}
+.autodrom-hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(40px,6vw,92px)}
+.autodrom-hero-copy{min-width:0}
+.autodrom-hero-copy h1{margin:0 0 24px;font-size:clamp(56px,6.2vw,96px);line-height:.9;letter-spacing:-.02em}
+.autodrom-hero-copy>p{max-width:560px;margin:0 0 22px;color:#b8b8b8;font-size:clamp(16px,1.45vw,20px);line-height:1.55}
+.autodrom-hero-copy .attraction-category-tags{margin-bottom:28px}
+.autodrom-hero-copy .attraction-category-tags a{border-color:#555;color:#ddd}
+.autodrom-hero-copy .attraction-category-tags a:hover,.autodrom-hero-copy .attraction-category-tags a:focus-visible{border-color:#e7441a;color:#fff}
+.autodrom-hero-image{margin:0;overflow:hidden;background:#303030;aspect-ratio:1.4/1}
+.autodrom-hero-image img{display:block;width:100%;height:100%;object-fit:cover}
+.autodrom-facts{padding:0 6.25vw;background:#f4f4f4}
+.autodrom-facts-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-left:1px solid #d5d5d5}
+.autodrom-facts-grid article{min-height:144px;padding:24px clamp(14px,2vw,28px);display:flex;flex-direction:column;justify-content:center;gap:10px;border-right:1px solid #d5d5d5}
+.autodrom-facts-grid strong{color:#e7441a;font-size:clamp(22px,2.4vw,36px);line-height:1;letter-spacing:-.035em}
+.autodrom-facts-grid span{max-width:220px;color:#666;font-size:11px;line-height:1.45}
+.autodrom-config,.autodrom-gallery{padding:clamp(72px,9vw,126px) 6.25vw;background:#fff}
+.autodrom-section-heading{max-width:950px;margin-bottom:clamp(36px,5vw,64px)}
+.autodrom-section-heading .eyebrow{margin-bottom:16px}
+.autodrom-section-heading h2,.autodrom-cta h2{margin:0;font-size:clamp(42px,6vw,78px);line-height:.96;letter-spacing:-.05em}
+.autodrom-section-heading>p{max-width:620px;margin:18px 0 0;color:#666;font-size:15px;line-height:1.6}
+.autodrom-config-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #d5d5d5;border-bottom:1px solid #d5d5d5}
+.autodrom-config-grid article{min-height:205px;padding:22px clamp(18px,2.4vw,36px) 28px;border-right:1px solid #d5d5d5}
+.autodrom-config-grid article:first-child{padding-left:0}
+.autodrom-config-grid article:last-child{padding-right:0;border-right:0}
+.autodrom-config-grid article>span{color:#e7441a;font-size:10px}
+.autodrom-config-grid h3{margin:40px 0 12px;font-size:clamp(21px,2vw,28px);line-height:1.1;letter-spacing:-.025em}
+.autodrom-config-grid p{max-width:380px;margin:0;color:#666;font-size:13px;line-height:1.65}
+.autodrom-engineering{padding:clamp(72px,9vw,126px) 6.25vw;background:#1f1f1f;color:#fff}
+.autodrom-engineering .eyebrow{color:#ff7652}
+.autodrom-engineering-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #484848;border-bottom:1px solid #484848}
+.autodrom-engineering-grid article{min-height:230px;padding:22px clamp(18px,2.4vw,36px) 28px;border-right:1px solid #484848}
+.autodrom-engineering-grid article:first-child{padding-left:0}
+.autodrom-engineering-grid article:last-child{padding-right:0;border-right:0}
+.autodrom-engineering-grid article>span{color:#ff7652;font-size:9px;letter-spacing:.08em}
+.autodrom-engineering-grid h3{max-width:340px;margin:40px 0 12px;font-size:clamp(21px,2vw,28px);line-height:1.1;letter-spacing:-.025em}
+.autodrom-engineering-grid p{max-width:380px;margin:0;color:#aaa;font-size:13px;line-height:1.65}
+.autodrom-gallery{background:#f4f4f4}
+.autodrom-gallery-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.autodrom-gallery-grid figure{margin:0;overflow:hidden;background:#ddd;aspect-ratio:1.25/1}
+.autodrom-gallery-grid img{display:block;width:100%;height:100%;object-fit:cover}
+.autodrom-cta{padding:clamp(72px,9vw,126px) 6.25vw;background:#fff}
+.autodrom-cta .eyebrow{margin-bottom:20px}
+.autodrom-cta h2{max-width:900px;margin-bottom:30px}
 @media(max-width:980px){.attraction-collection-results .attraction-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 18px}.attraction-detail-layout{gap:36px}}
 @media(max-width:760px){
  .brand-statement{gap:34px;min-height:0;padding:72px 20px 56px;align-items:stretch}
@@ -492,7 +536,7 @@
  .ferris-wheel-facts-grid article{min-height:112px;padding:16px 12px;gap:8px}
  .ferris-wheel-facts-grid strong{font-size:clamp(20px,6vw,30px)}
  .ferris-wheel-facts-grid span{font-size:9px}
- .ferris-wheel-config,.ferris-wheel-engineering,.ferris-wheel-cta,.ferris-wheel-gallery{padding:64px 20px}
+ .ferris-wheel-config,.ferris-wheel-engineering,.ferris-wheel-cta,.ferris-wheel-gallery,.autodrom-config,.autodrom-engineering,.autodrom-gallery,.autodrom-cta{padding:64px 20px}
  .ferris-wheel-section-heading{margin-bottom:30px}
  .ferris-wheel-section-heading h2,.ferris-wheel-cta h2{font-size:clamp(38px,10vw,58px)}
  .ferris-wheel-section-heading>p{font-size:13px}
@@ -503,6 +547,30 @@
  .ferris-wheel-option-list p{font-size:12px}
  .ferris-wheel-gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
  .ferris-wheel-gallery-grid figure{aspect-ratio:1/1}
+ .autodrom-hero{padding:122px 20px 46px}
+ .autodrom-hero-grid{grid-template-columns:1fr;gap:28px}
+ .autodrom-hero-copy h1{font-size:clamp(52px,13vw,78px);margin-bottom:18px}
+ .autodrom-hero-copy>p{font-size:15px}
+ .autodrom-hero-image{grid-row:1;aspect-ratio:1.2/1}
+ .autodrom-facts{padding:0 20px}
+ .autodrom-facts-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .autodrom-facts-grid article{min-height:112px;padding:16px 12px;gap:8px}
+ .autodrom-facts-grid strong{font-size:clamp(18px,5vw,28px)}
+ .autodrom-facts-grid span{font-size:9px}
+ .autodrom-section-heading{margin-bottom:30px}
+ .autodrom-section-heading h2,.autodrom-cta h2{font-size:clamp(38px,10vw,58px)}
+ .autodrom-section-heading>p{font-size:13px}
+ .autodrom-config-grid,.autodrom-engineering-grid{grid-template-columns:1fr}
+ .autodrom-config-grid article,.autodrom-config-grid article:first-child,.autodrom-config-grid article:last-child{min-height:0;padding:20px 0;border-right:0;border-bottom:1px solid #d5d5d5}
+ .autodrom-config-grid article:last-child{border-bottom:0}
+ .autodrom-config-grid h3{margin:18px 0 8px;font-size:21px}
+ .autodrom-config-grid p{font-size:12px}
+ .autodrom-engineering-grid article,.autodrom-engineering-grid article:first-child,.autodrom-engineering-grid article:last-child{min-height:0;padding:20px 0;border-right:0;border-bottom:1px solid #484848}
+ .autodrom-engineering-grid article:last-child{border-bottom:0}
+ .autodrom-engineering-grid h3{margin:18px 0 8px;font-size:21px}
+ .autodrom-engineering-grid p{font-size:12px}
+ .autodrom-gallery-grid{grid-template-columns:1fr;gap:8px}
+ .autodrom-gallery-grid figure{aspect-ratio:1.2/1}
  .ferris-wheel-engineering-grid{grid-template-columns:1fr}
  .ferris-wheel-engineering-grid article,.ferris-wheel-engineering-grid article:first-child,.ferris-wheel-engineering-grid article:last-child{min-height:0;padding:20px 0;border-right:0;border-bottom:1px solid #484848}
  .ferris-wheel-engineering-grid article:last-child{border-bottom:0}
