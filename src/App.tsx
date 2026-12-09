@@ -246,6 +246,34 @@ function ChainCarouselLiftDetail({ ride }: { ride: Attraction }) {
   </div>;
 }
 
+function ObservationTowerDetail({ ride }: { ride: Attraction }) {
+  const photos = [
+    { image: 'observation-tower-landscape.jpg', alt: 'Обзорная башня над лесным парком и панорамой местности' },
+    { image: 'observation-tower-panorama.jpg', alt: 'Панорамный вид из кабины обзорной башни' },
+    { image: 'observation-tower-detail.jpg', alt: 'Панорамная площадка обзорной башни' },
+  ];
+  const specs = [
+    ['01 / ВЫСОТА', 'Варианты высоты', '51 м / 83 м'],
+    ['02 / ПЛОЩАДКА', 'Размер места установки', '15 × 20 м / 24 × 30 м'],
+    ['03 / ВМЕСТИМОСТЬ', 'Посадочные места', '50–100 человек'],
+    ['04 / СЕАНС', 'Продолжительность поездки', '10–20 минут'],
+    ['05 / ПОТОК', 'Производительность', '180–300 человек в час'],
+    ['06 / ПОДЪЁМ', 'Скорость движения зонта', '0,35–0,5 м/с'],
+    ['07 / МОЩНОСТЬ', 'Потребление', 'от 30 кВт'],
+    ['08 / ПОГОДА', 'Температура эксплуатации', 'от −20 до +45 °C'],
+    ['09 / МОНТАЖ', 'Основание', 'Бетонный фундамент'],
+    ['10 / ДОСТАВКА', 'Транспортировка', '7–10 еврофур длиной 13,6 м'],
+  ];
+  return <div className="attraction-detail-page observation-tower-page">
+    <section className="observation-tower-hero"><div className="attraction-category-wrap"><a className="attraction-category-back" href={`${homeHref}#attractions`}>Главная <span>/</span> Аттракционы</a><div className="observation-tower-hero-grid"><div className="observation-tower-hero-copy"><span className="eyebrow">Семейный и обзорный аттракцион</span><h1>Обзорная<br/>башня</h1><p>Поднимает гостей над парком и открывает панораму пространства. Высота, вместимость и параметры площадки подбираются под задачу проекта.</p><AttractionCategoryTags ride={ride}/><a className="button button-orange" href={`${homeHref}#contacts`}>Обсудить проект <Icon name="arrow"/></a></div><figure className="observation-tower-hero-image"><img src={img('observation-tower-hero.jpg')} alt="Обзорная башня с панорамной площадкой среди деревьев"/></figure></div></div></section>
+    <section className="observation-tower-facts"><div className="attraction-category-wrap"><div className="observation-tower-facts-grid"><article><strong>51 / 83 м</strong><span>варианты высоты башни</span></article><article><strong>50–100</strong><span>посадочных мест</span></article><article><strong>10–20 мин</strong><span>длительность сеанса</span></article><article><strong>360°</strong><span>обзор с поворотной площадки</span></article></div></div></section>
+    <section className="observation-tower-specs"><div className="attraction-category-wrap"><div className="observation-tower-section-heading"><span className="eyebrow">Технические параметры</span><h2>Показатели для проекта и площадки</h2><p>Значения приведены по информации производителя. Габариты и комплектацию уточняют для выбранной высоты башни и условий площадки.</p></div><div className="observation-tower-specs-grid">{specs.map(([label, title, value]) => <article key={label}><span>{label}</span><h3>{title}</h3><p>{value}</p></article>)}</div></div></section>
+    <section className="observation-tower-features"><div className="attraction-category-wrap"><div className="observation-tower-section-heading"><span className="eyebrow">Конструкция и впечатления</span><h2>Панорама, комфорт и инженерный расчёт</h2></div><div className="observation-tower-features-grid"><article><span>01</span><h3>Круговой обзор</h3><p>Поворотный механизм панорамной площадки позволяет гостям осматривать окрестности по кругу.</p></article><article><span>02</span><h3>Комфорт в любую погоду</h3><p>Павильон оборудован климатической системой и прочными окнами для комфортного пребывания гостей.</p></article><article><span>03</span><h3>Продуманная инженерия</h3><p>В проекте учитываются ветровые нагрузки. Производитель также указывает резервирование приводной системы и сигнальные огни светоограждения.</p></article></div></div></section>
+    <section className="observation-tower-gallery"><div className="attraction-category-wrap"><div className="observation-tower-section-heading"><span className="eyebrow">Галерея</span><h2>Башня и виды с высоты</h2></div><div className="observation-tower-gallery-grid">{photos.map(photo => <figure key={photo.image}><img src={img(photo.image)} alt={photo.alt} loading="lazy"/></figure>)}</div></div></section>
+    <section className="observation-tower-cta"><div className="attraction-category-wrap"><span className="eyebrow">Следующий шаг</span><h2>Обсудим обзорную башню<br/>для вашей площадки</h2><a className="button button-orange" href={`${homeHref}#contacts`}>Обсудить проект <Icon name="arrow"/></a></div></section>
+  </div>;
+}
+
 function AttractionDetailPage({ slug }: { slug: string }) {
   const ride = attractions.find(item => item.slug === slug);
   useEffect(() => { document.title = ride ? `${ride.title} — ГоркиLand` : 'Аттракцион не найден — ГоркиLand'; }, [ride]);
@@ -254,6 +282,7 @@ function AttractionDetailPage({ slug }: { slug: string }) {
   if (ride.slug === 'autodrom') return <AutodromDetail ride={ride}/>;
   if (ride.slug === 'swings-360') return <GiantSwingsDetail ride={ride}/>;
   if (ride.slug === 'chain-carousel-lift') return <ChainCarouselLiftDetail ride={ride}/>;
+  if (ride.slug === 'observation-tower') return <ObservationTowerDetail ride={ride}/>;
   return <div className="attraction-detail-page"><div className="attraction-category-wrap"><a className="attraction-category-back" href={`${homeHref}#attractions`}>Главная <span>/</span> Аттракционы</a><div className="attraction-detail-layout"><div className="attraction-detail-copy"><span className="eyebrow">Аттракцион</span><h1>{ride.title}</h1><p>{ride.note}</p><span className="attraction-detail-label">Категории</span><AttractionCategoryTags ride={ride}/><a className="button button-orange" href={`${homeHref}#contacts`}>Обсудить проект <Icon name="arrow"/></a></div><figure className="attraction-detail-image"><img src={img(ride.image)} alt={ride.title}/></figure></div></div></div>;
 }
 
