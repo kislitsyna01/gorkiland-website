@@ -41,7 +41,7 @@ const attractions: Attraction[] = [
   { slug: 'roller-coaster', title: 'Катальные горы', image: 'roller-coaster-hero.jpg', note: 'Американские горки с конфигурацией трассы и уровнем динамики под задачу парка.', categories: ['attraction-family', 'attraction-extreme'] },
   { slug: 'cosmonaut', title: 'Космонавт', image: 'cosmonaut-hero.jpg', note: 'Экстремальный аттракцион с вращающимися кабинами, полными переворотами и плавными покачиваниями.', categories: ['attraction-extreme'] },
   { slug: 'ship-swing', title: 'Качели Корабль', image: 'ship-swing-hero.jpg', note: 'Семейный маятниковый аттракцион с тематическим оформлением и несколькими вариантами вместимости.', categories: ['attraction-family'] },
-  { slug: 'bench', title: 'Лавочка', image: 'ride-bench.jpg', note: 'Аттракцион «Лавочка».', categories: ['attraction-family'] },
+  { slug: 'bench', title: 'Лавочка', image: 'bench-hero.jpg', note: 'Универсальный семейный аттракцион с посадочными местами в один ряд, тематическим оформлением и яркой подсветкой.', categories: ['attraction-family'] },
   { slug: 'top-spin', title: 'Топ Спин', image: 'ride-top-spin.jpg', note: 'Аттракцион «Топ Спин».', categories: ['attraction-extreme'] },
 ];
 
@@ -408,6 +408,31 @@ function ShipSwingDetail({ ride }: { ride: Attraction }) {
   </div>;
 }
 
+function BenchDetail({ ride }: { ride: Attraction }) {
+  const specs = [
+    ['01 / ВЫСОТА', 'Высота в рабочем состоянии', '6,55 м'],
+    ['02 / ПЛОЩАДКА', 'Габариты площадки', '13,6 × 2,5 м'],
+    ['03 / ВМЕСТИМОСТЬ', 'Посадочные места', '18 человек'],
+    ['04 / ПОТОК', 'Производительность', 'до 432 человек в час'],
+    ['05 / ЦИКЛ', 'Длительность катания', '2,5–3 минуты'],
+    ['06 / ВРАЩЕНИЕ', 'Скорость вращения', 'до 23 об/мин'],
+    ['07 / МОЩНОСТЬ', 'Мощность приводов', '65 кВт'],
+    ['08 / ПОГОДА', 'Температура эксплуатации', 'от −10 до +45 °C'],
+    ['09 / МАССА', 'Вес аттракциона', '13,5 т'],
+    ['10 / ПИТАНИЕ', 'Питающая сеть', '380 В, 3 фазы'],
+    ['11 / МОНТАЖ', 'Способ установки', 'Без фундамента'],
+    ['12 / ДОСТАВКА', 'Транспортировка', '1 еврофура длиной 13,6 м'],
+  ];
+  return <div className="attraction-detail-page bench-page">
+    <section className="bench-hero"><div className="attraction-category-wrap"><a className="attraction-category-back" href={`${homeHref}#attractions`}>Главная <span>/</span> Аттракционы</a><div className="bench-hero-grid"><div className="bench-hero-copy"><span className="eyebrow">Семейный универсальный аттракцион</span><h1>Лавочка</h1><p>Новый формат семейного отдыха: гости размещаются рядом, в один ряд, и вместе отправляются в динамичное путешествие. Яркие сиденья и тематический декор помогают аттракциону стать заметной частью парка.</p><AttractionCategoryTags ride={ride}/><a className="button button-orange" href={`${homeHref}#contacts`}>Обсудить проект <Icon name="arrow"/></a></div><figure className="bench-hero-image"><img src={img('bench-hero.jpg')} alt="Семейный аттракцион «Лавочка» с тематическим оформлением"/></figure></div></div></section>
+    <section className="bench-facts"><div className="attraction-category-wrap"><div className="bench-facts-grid"><article><strong>18</strong><span>посадочных мест в один ряд</span></article><article><strong>до 432</strong><span>гостей в час</span></article><article><strong>до 23</strong><span>оборотов в минуту</span></article><article><strong>6,55 м</strong><span>высота аттракциона</span></article></div></div></section>
+    <section className="bench-specs"><div className="attraction-category-wrap"><div className="bench-section-heading"><span className="eyebrow">Технические параметры</span><h2>Компактный формат<br/>с высокой пропускной способностью</h2></div><div className="bench-specs-grid">{specs.map(([label, title, value]) => <article key={label}><span>{label}</span><h3>{title}</h3><p>{value}</p></article>)}</div></div></section>
+    <section className="bench-features"><div className="attraction-category-wrap"><div className="bench-section-heading"><span className="eyebrow">Особенности аттракциона</span><h2>Впечатления в общей компании</h2></div><div className="bench-features-grid"><article><span>01</span><h3>Едут вместе</h3><p>Расположение кресел одним рядом создаёт ощущение общего путешествия и помогает гостям разделить впечатления.</p></article><article><span>02</span><h3>Продуманная фиксация</h3><p>Эргономичные сиденья оснащены плечевой системой фиксации пассажиров.</p></article><article><span>03</span><h3>Дизайн под проект</h3><p>Тематическое оформление, яркая цветовая схема и подсветка подбираются с учётом концепции парка.</p></article></div><p className="bench-rider-note">Условия допуска: дети от 6 до 12 лет ростом выше 120 см — в сопровождении взрослых; посетители выше 140 см — самостоятельно.</p></div></section>
+    <section className="bench-gallery"><div className="attraction-category-wrap"><div className="bench-section-heading"><span className="eyebrow">Галерея</span><h2>Днём и в вечерней подсветке</h2></div><div className="bench-gallery-grid"><figure className="bench-gallery-day"><img src={img('bench-hero.jpg')} alt="Аттракцион «Лавочка» в дневном оформлении" loading="lazy"/></figure><figure className="bench-gallery-night"><img src={img('bench-night-concept.png')} alt="Аттракцион «Лавочка» с ярким тематическим декором и иллюминацией" loading="lazy"/></figure></div></div></section>
+    <section className="bench-cta"><div className="attraction-category-wrap"><span className="eyebrow">Следующий шаг</span><h2>Обсудим «Лавочку» для вашей площадки</h2><a className="button button-orange" href={`${homeHref}#contacts`}>Обсудить проект <Icon name="arrow"/></a></div></section>
+  </div>;
+}
+
 function AttractionDetailPage({ slug }: { slug: string }) {
   const ride = attractions.find(item => item.slug === slug);
   useEffect(() => { document.title = ride ? `${ride.title} — ГоркиLand` : 'Аттракцион не найден — ГоркиLand'; }, [ride]);
@@ -422,6 +447,7 @@ function AttractionDetailPage({ slug }: { slug: string }) {
   if (ride.slug === 'roller-coaster') return <RollerCoasterDetail ride={ride}/>;
   if (ride.slug === 'cosmonaut') return <CosmonautDetail ride={ride}/>;
   if (ride.slug === 'ship-swing') return <ShipSwingDetail ride={ride}/>;
+  if (ride.slug === 'bench') return <BenchDetail ride={ride}/>;
   return <div className="attraction-detail-page"><div className="attraction-category-wrap"><a className="attraction-category-back" href={`${homeHref}#attractions`}>Главная <span>/</span> Аттракционы</a><div className="attraction-detail-layout"><div className="attraction-detail-copy"><span className="eyebrow">Аттракцион</span><h1>{ride.title}</h1><p>{ride.note}</p><span className="attraction-detail-label">Категории</span><AttractionCategoryTags ride={ride}/><a className="button button-orange" href={`${homeHref}#contacts`}>Обсудить проект <Icon name="arrow"/></a></div><figure className="attraction-detail-image"><img src={img(ride.image)} alt={ride.title}/></figure></div></div></div>;
 }
 
