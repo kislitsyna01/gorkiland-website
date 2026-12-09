@@ -219,6 +219,33 @@ function GiantSwingsDetail({ ride }: { ride: Attraction }) {
   </div>;
 }
 
+function ChainCarouselLiftDetail({ ride }: { ride: Attraction }) {
+  const photos = [
+    { image: 'chain-lift-park.jpg', alt: 'Цепочная карусель с подъёмом в парке' },
+    { image: 'chain-lift-riders.jpg', alt: 'Гости парка на креслах цепочной карусели' },
+    { image: 'chain-lift-hero.jpg', alt: 'Высотная цепочная карусель с красными креслами' },
+  ];
+  const specs = [
+    ['01 / ВЫСОТА', 'Высота ствола', '32 / 50 / 60 м'],
+    ['02 / ПОДЪЁМ', 'Высота подъёма кресла', 'от 27 м'],
+    ['03 / ПЛОЩАДКА', 'Диаметр площадки', 'Ø 27 м'],
+    ['04 / ВМЕСТИМОСТЬ', 'Посадочные места', '20 / 30 человек'],
+    ['05 / ПРОИЗВОДИТЕЛЬНОСТЬ', 'Пропускная способность', 'до 300 человек в час'],
+    ['06 / СКОРОСТЬ', 'Подъём зонта', '0,35–0,5 м/с'],
+    ['07 / ВРАЩЕНИЕ', 'Скорость вращения зонта', 'до 10 об/мин'],
+    ['08 / ЭКСПЛУАТАЦИЯ', 'Температура воздуха', 'от 0 до +45 °C'],
+    ['09 / ДОСТАВКА', 'Транспортировка', '7 еврофур длиной 13,6 м'],
+  ];
+  return <div className="attraction-detail-page chain-lift-page">
+    <section className="chain-lift-hero"><div className="attraction-category-wrap"><a className="attraction-category-back" href={`${homeHref}#attractions`}>Главная <span>/</span> Аттракционы</a><div className="chain-lift-hero-grid"><div className="chain-lift-hero-copy"><span className="eyebrow">Семейный, экстремальный и обзорный аттракцион</span><h1>Цепочная<br/>карусель<br/>с подъёмом</h1><p>Высотная карусель поднимает гостей над парком и открывает панораму, объединяя динамичное катание и обзорный формат.</p><AttractionCategoryTags ride={ride}/><a className="button button-orange" href={`${homeHref}#contacts`}>Обсудить проект <Icon name="arrow"/></a></div><figure className="chain-lift-hero-image"><img src={img('chain-lift-hero.jpg')} alt="Цепочная карусель с подъёмом на фоне неба"/></figure></div></div></section>
+    <section className="chain-lift-facts"><div className="attraction-category-wrap"><div className="chain-lift-facts-grid"><article><strong>20 / 30</strong><span>посадочных мест</span></article><article><strong>до 300</strong><span>гостей в час</span></article><article><strong>от 27 м</strong><span>высота подъёма кресла</span></article><article><strong>до 10</strong><span>оборотов в минуту</span></article></div></div></section>
+    <section className="chain-lift-specs"><div className="attraction-category-wrap"><div className="chain-lift-section-heading"><span className="eyebrow">Технические параметры</span><h2>Показатели для проекта и площадки</h2><p>Характеристики приведены по информации производителя. Конфигурацию и требования к площадке уточняют для выбранного типоразмера.</p></div><div className="chain-lift-specs-grid">{specs.map(([label, title, value]) => <article key={label}><span>{label}</span><h3>{title}</h3><p>{value}</p></article>)}</div></div></section>
+    <section className="chain-lift-features"><div className="attraction-category-wrap"><div className="chain-lift-section-heading"><span className="eyebrow">Особенности аттракциона</span><h2>Высота, динамика и выразительный силуэт</h2></div><div className="chain-lift-features-grid"><article><span>01</span><h3>Панорамный формат</h3><p>Карусель поднимает кресла на высоту от 27 метров и становится заметным ориентиром на территории парка.</p></article><article><span>02</span><h3>Вместимость и ритм</h3><p>Варианты на 20 или 30 мест и производительность до 300 гостей в час подходят для площадок с активным потоком посетителей.</p></article><article><span>03</span><h3>Надёжная эксплуатация</h3><p>Производитель отмечает простоту обслуживания, надёжные приводные механизмы и конструкцию с небольшим количеством критичных компонентов.</p></article></div></div></section>
+    <section className="chain-lift-gallery"><div className="attraction-category-wrap"><div className="chain-lift-section-heading"><span className="eyebrow">Галерея</span><h2>Карусель в парке и в движении</h2></div><div className="chain-lift-gallery-grid">{photos.map(photo => <figure key={photo.image}><img src={img(photo.image)} alt={photo.alt} loading="lazy"/></figure>)}</div></div></section>
+    <section className="chain-lift-cta"><div className="attraction-category-wrap"><span className="eyebrow">Следующий шаг</span><h2>Обсудим цепочную карусель<br/>для вашей площадки</h2><a className="button button-orange" href={`${homeHref}#contacts`}>Обсудить проект <Icon name="arrow"/></a></div></section>
+  </div>;
+}
+
 function AttractionDetailPage({ slug }: { slug: string }) {
   const ride = attractions.find(item => item.slug === slug);
   useEffect(() => { document.title = ride ? `${ride.title} — ГоркиLand` : 'Аттракцион не найден — ГоркиLand'; }, [ride]);
@@ -226,6 +253,7 @@ function AttractionDetailPage({ slug }: { slug: string }) {
   if (ride.slug === 'ferris-wheel') return <FerrisWheelDetail ride={ride}/>;
   if (ride.slug === 'autodrom') return <AutodromDetail ride={ride}/>;
   if (ride.slug === 'swings-360') return <GiantSwingsDetail ride={ride}/>;
+  if (ride.slug === 'chain-carousel-lift') return <ChainCarouselLiftDetail ride={ride}/>;
   return <div className="attraction-detail-page"><div className="attraction-category-wrap"><a className="attraction-category-back" href={`${homeHref}#attractions`}>Главная <span>/</span> Аттракционы</a><div className="attraction-detail-layout"><div className="attraction-detail-copy"><span className="eyebrow">Аттракцион</span><h1>{ride.title}</h1><p>{ride.note}</p><span className="attraction-detail-label">Категории</span><AttractionCategoryTags ride={ride}/><a className="button button-orange" href={`${homeHref}#contacts`}>Обсудить проект <Icon name="arrow"/></a></div><figure className="attraction-detail-image"><img src={img(ride.image)} alt={ride.title}/></figure></div></div></div>;
 }
 
