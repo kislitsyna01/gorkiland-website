@@ -36,7 +36,7 @@ const attractions: Attraction[] = [
   { slug: 'swings-360', title: 'Качели с переворотом 360', image: 'ride-360-swings.jpg', note: 'Аттракцион с полным переворотом и выразительным силуэтом.', categories: ['attraction-extreme'] },
   { slug: 'chain-carousel-lift', title: 'Цепочная карусель с подъёмом', image: 'ride-chain-lift.jpg', note: 'Высотный формат цепочной карусели.', categories: ['attraction-family', 'attraction-extreme', 'attraction-sightseeing'] },
   { slug: 'observation-tower', title: 'Обзорная башня', image: 'ride-observation-tower.jpg', note: 'Вертикальный маршрут с видом на территорию парка.', categories: ['attraction-family', 'attraction-sightseeing'] },
-  { slug: 'saucer', title: 'Тарелка', image: 'ride-saucer.jpg', note: 'Аттракцион с круговым движением.', categories: ['attraction-family', 'attraction-extreme'] },
+  { slug: 'saucer', title: 'Тарелка', image: 'saucer-hero.jpg', note: 'Аттракцион с круговым движением.', categories: ['attraction-family', 'attraction-extreme'] },
   { slug: 'tilting-chain-carousel', title: 'Цепочная карусель с наклоном', image: 'ride-tilting-chain-carousel.jpg', note: 'Цепочная карусель с наклоняемой конструкцией.', categories: ['attraction-child', 'attraction-family'] },
   { slug: 'roller-coaster', title: 'Катальные горы', image: 'ride-roller-coaster.jpg', note: 'Маршрут по рельсовой трассе с подъёмами и спусками.', categories: ['attraction-extreme'] },
   { slug: 'cosmonaut', title: 'Космонавт', image: 'ride-cosmonaut.jpg', note: 'Аттракцион «Космонавт».', categories: ['attraction-extreme'] },
@@ -274,6 +274,34 @@ function ObservationTowerDetail({ ride }: { ride: Attraction }) {
   </div>;
 }
 
+function SaucerDetail({ ride }: { ride: Attraction }) {
+  const photos = [
+    { image: 'saucer-wave.jpg', alt: 'Аттракцион «Тарелка» на волновой трассе' },
+    { image: 'saucer-ride.jpg', alt: 'Гости на круговой платформе аттракциона «Тарелка»' },
+  ];
+  const specs = [
+    ['01 / ВЫСОТА', 'Высота аттракциона', '12 м'],
+    ['02 / ТРАССА', 'Габариты с волной / без волны', '8 × 75,7 м / 8 × 35 м'],
+    ['03 / ПЛАТФОРМА', 'Диаметр тарелки', '11 м'],
+    ['04 / ПОДЪЁМ', 'Высота подъёма платформы', '7 м'],
+    ['05 / ВМЕСТИМОСТЬ', 'Посадочные места', '16 человек'],
+    ['06 / ПОТОК', 'Производительность', 'до 200 человек в час'],
+    ['07 / ДВИЖЕНИЕ', 'Скорость тарелки', 'до 12 м/с'],
+    ['08 / МОЩНОСТЬ', 'Установленная мощность вращения', 'до 9 кВт'],
+    ['09 / ПОГОДА', 'Температура эксплуатации', 'от 0 до +45 °C'],
+    ['10 / МОНТАЖ', 'Основание', 'Бетонный фундамент'],
+    ['11 / ДОСТАВКА', 'Транспортировка', '5 еврофур длиной 13,6 м'],
+  ];
+  return <div className="attraction-detail-page saucer-page">
+    <section className="saucer-hero"><div className="attraction-category-wrap"><a className="attraction-category-back" href={`${homeHref}#attractions`}>Главная <span>/</span> Аттракционы</a><div className="saucer-hero-grid"><div className="saucer-hero-copy"><span className="eyebrow">Семейный и экстремальный аттракцион</span><h1>Тарелка</h1><p>Круговая платформа вращается и поднимается по волновой трассе, создавая ощущение невесомости. Длину трассы и интенсивность движения можно выбрать под формат парка.</p><AttractionCategoryTags ride={ride}/><a className="button button-orange" href={`${homeHref}#contacts`}>Обсудить проект <Icon name="arrow"/></a></div><figure className="saucer-hero-image"><img src={img('saucer-hero.jpg')} alt="Аттракцион «Тарелка» с платформой на волновой трассе"/></figure></div></div></section>
+    <section className="saucer-facts"><div className="attraction-category-wrap"><div className="saucer-facts-grid"><article><strong>12 м</strong><span>высота аттракциона</span></article><article><strong>16</strong><span>посадочных мест</span></article><article><strong>до 200</strong><span>гостей в час</span></article><article><strong>до 9 кВт</strong><span>мощность вращения</span></article></div></div></section>
+    <section className="saucer-specs"><div className="attraction-category-wrap"><div className="saucer-section-heading"><span className="eyebrow">Технические параметры</span><h2>Показатели для проекта и площадки</h2><p>Характеристики приведены по информации производителя. Габариты трассы зависят от исполнения аттракциона с волновым участком или без него.</p></div><div className="saucer-specs-grid">{specs.map(([label, title, value]) => <article key={label}><span>{label}</span><h3>{title}</h3><p>{value}</p></article>)}</div></div></section>
+    <section className="saucer-features"><div className="attraction-category-wrap"><div className="saucer-section-heading"><span className="eyebrow">Особенности аттракциона</span><h2>Одна платформа — разные впечатления</h2></div><div className="saucer-features-grid"><article><span>01</span><h3>Настраиваемая динамика</h3><p>Частотное управление позволяет плавно регулировать скорость и амплитуду движения — от семейного режима до более интенсивного катания.</p></article><article><span>02</span><h3>Совместное катание</h3><p>Гости размещаются на одной платформе лицом друг к другу и делят впечатления с друзьями, близкими или коллегами.</p></article><article><span>03</span><h3>Зрелищный формат</h3><p>Движение платформы по волновой трассе хорошо заметно со стороны и помогает аттракциону стать ярким элементом парка.</p></article></div></div></section>
+    <section className="saucer-gallery"><div className="attraction-category-wrap"><div className="saucer-section-heading"><span className="eyebrow">Галерея</span><h2>«Тарелка» в движении</h2></div><div className="saucer-gallery-grid">{photos.map(photo => <figure key={photo.image}><img src={img(photo.image)} alt={photo.alt} loading="lazy"/></figure>)}</div></div></section>
+    <section className="saucer-cta"><div className="attraction-category-wrap"><span className="eyebrow">Следующий шаг</span><h2>Обсудим «Тарелку»<br/>для вашей площадки</h2><a className="button button-orange" href={`${homeHref}#contacts`}>Обсудить проект <Icon name="arrow"/></a></div></section>
+  </div>;
+}
+
 function AttractionDetailPage({ slug }: { slug: string }) {
   const ride = attractions.find(item => item.slug === slug);
   useEffect(() => { document.title = ride ? `${ride.title} — ГоркиLand` : 'Аттракцион не найден — ГоркиLand'; }, [ride]);
@@ -283,6 +311,7 @@ function AttractionDetailPage({ slug }: { slug: string }) {
   if (ride.slug === 'swings-360') return <GiantSwingsDetail ride={ride}/>;
   if (ride.slug === 'chain-carousel-lift') return <ChainCarouselLiftDetail ride={ride}/>;
   if (ride.slug === 'observation-tower') return <ObservationTowerDetail ride={ride}/>;
+  if (ride.slug === 'saucer') return <SaucerDetail ride={ride}/>;
   return <div className="attraction-detail-page"><div className="attraction-category-wrap"><a className="attraction-category-back" href={`${homeHref}#attractions`}>Главная <span>/</span> Аттракционы</a><div className="attraction-detail-layout"><div className="attraction-detail-copy"><span className="eyebrow">Аттракцион</span><h1>{ride.title}</h1><p>{ride.note}</p><span className="attraction-detail-label">Категории</span><AttractionCategoryTags ride={ride}/><a className="button button-orange" href={`${homeHref}#contacts`}>Обсудить проект <Icon name="arrow"/></a></div><figure className="attraction-detail-image"><img src={img(ride.image)} alt={ride.title}/></figure></div></div></div>;
 }
 

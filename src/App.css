@@ -1091,3 +1091,77 @@
  .company-stage-list h3{font-size:23px}
 }
 .company-page h1,.company-page h2,.company-page h3{letter-spacing:-.015em}
+
+.attraction-detail-page.saucer-page{min-height:0;padding:0;background:#fff;color:#1f1f1f}
+.saucer-hero{padding:clamp(132px,18vh,210px) 6.25vw clamp(64px,8vw,112px);background:#1f1f1f;color:#fff}
+.saucer-hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(52px,7vw,112px)}
+.saucer-hero-copy{min-width:0}
+.saucer-hero-copy .eyebrow{display:block;margin-bottom:20px;color:#ff7652}
+.attraction-detail-page.saucer-page .saucer-hero-copy h1{max-width:100%;margin:0 0 26px;font-size:clamp(64px,7vw,100px);line-height:.96;letter-spacing:-.035em}
+.saucer-hero-copy>p{max-width:520px;margin:0 0 22px;color:#b8b8b8;font-size:clamp(16px,1.4vw,20px);line-height:1.55}
+.saucer-hero-copy .attraction-category-tags{margin-bottom:28px}
+.saucer-hero-copy .attraction-category-tags a{border-color:#555;color:#ddd}
+.saucer-hero-copy .attraction-category-tags a:hover,.saucer-hero-copy .attraction-category-tags a:focus-visible{border-color:#e7441a;color:#fff}
+.saucer-hero-image{margin:0;overflow:hidden;background:#303030;aspect-ratio:1.25/1}
+.saucer-hero-image img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 48%}
+.saucer-facts{padding:0 6.25vw;background:#f4f4f4}
+.saucer-facts-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-left:1px solid #d5d5d5}
+.saucer-facts-grid article{min-height:144px;padding:24px clamp(14px,2vw,28px);display:flex;flex-direction:column;justify-content:center;gap:10px;border-right:1px solid #d5d5d5}
+.saucer-facts-grid strong{color:#e7441a;font-size:clamp(22px,2.7vw,38px);line-height:1;letter-spacing:-.035em}
+.saucer-facts-grid span{max-width:220px;color:#666;font-size:11px;line-height:1.45}
+.saucer-specs,.saucer-features,.saucer-gallery{padding:clamp(72px,9vw,126px) 6.25vw;background:#fff}
+.saucer-section-heading{max-width:950px;margin-bottom:clamp(36px,5vw,64px)}
+.saucer-section-heading .eyebrow{display:block;margin-bottom:16px;color:#e7441a}
+.saucer-section-heading h2,.saucer-cta h2{margin:0;font-size:clamp(42px,6vw,78px);line-height:.96;letter-spacing:-.05em}
+.saucer-section-heading>p{max-width:660px;margin:18px 0 0;color:#666;font-size:15px;line-height:1.6}
+.saucer-specs-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #d5d5d5;border-bottom:1px solid #d5d5d5}
+.saucer-specs-grid article{min-height:158px;padding:20px clamp(16px,2vw,28px) 24px;border-right:1px solid #d5d5d5}
+.saucer-specs-grid article:nth-child(3n+1){padding-left:0}
+.saucer-specs-grid article:nth-child(3n){padding-right:0;border-right:0}
+.saucer-specs-grid article:nth-child(n+4){border-top:1px solid #d5d5d5}
+.saucer-specs-grid article>span,.saucer-features-grid article>span{color:#e7441a;font-size:9px;letter-spacing:.08em}
+.saucer-specs-grid h3{margin:24px 0 8px;font-size:clamp(17px,1.6vw,22px);line-height:1.2;letter-spacing:-.02em}
+.saucer-specs-grid p{margin:0;color:#666;font-size:13px;line-height:1.55}
+.saucer-features{background:#1f1f1f;color:#fff}
+.saucer-features .saucer-section-heading .eyebrow{color:#ff7652}
+.saucer-features-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #484848;border-bottom:1px solid #484848}
+.saucer-features-grid article{min-height:220px;padding:22px clamp(18px,2.4vw,36px) 28px;border-right:1px solid #484848}
+.saucer-features-grid article:first-child{padding-left:0}
+.saucer-features-grid article:last-child{padding-right:0;border-right:0}
+.saucer-features-grid h3{max-width:340px;margin:40px 0 12px;font-size:clamp(21px,2vw,28px);line-height:1.1;letter-spacing:-.025em}
+.saucer-features-grid p{max-width:380px;margin:0;color:#aaa;font-size:13px;line-height:1.65}
+.saucer-gallery{background:#f4f4f4}
+.saucer-gallery-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.saucer-gallery-grid figure{margin:0;overflow:hidden;background:#ddd;aspect-ratio:1.45/1}
+.saucer-gallery-grid img{display:block;width:100%;height:100%;object-fit:cover}
+.saucer-cta{padding:clamp(72px,9vw,126px) 6.25vw;background:#fff}
+.saucer-cta .eyebrow{display:block;margin-bottom:20px;color:#e7441a}
+.saucer-cta h2{max-width:1000px;margin-bottom:30px}
+@media(max-width:980px){.saucer-hero-grid{gap:38px}.attraction-detail-page.saucer-page .saucer-hero-copy h1{font-size:clamp(58px,6.5vw,78px)}}
+@media(max-width:760px){
+ .saucer-hero{padding:122px 20px 46px}
+ .saucer-hero-grid{grid-template-columns:1fr;gap:28px}
+ .attraction-detail-page.saucer-page .saucer-hero-copy h1{font-size:clamp(56px,14vw,82px);margin-bottom:18px}
+ .saucer-hero-copy>p{font-size:15px}
+ .saucer-hero-image{grid-row:1;aspect-ratio:1.2/1}
+ .saucer-facts{padding:0 20px}
+ .saucer-facts-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .saucer-facts-grid article{min-height:112px;padding:16px 12px;gap:8px}
+ .saucer-facts-grid strong{font-size:clamp(19px,5vw,28px)}
+ .saucer-facts-grid span{font-size:9px}
+ .saucer-specs,.saucer-features,.saucer-gallery,.saucer-cta{padding:64px 20px}
+ .saucer-section-heading{margin-bottom:30px}
+ .saucer-section-heading h2,.saucer-cta h2{font-size:clamp(38px,10vw,58px)}
+ .saucer-section-heading>p{font-size:13px}
+ .saucer-specs-grid{grid-template-columns:1fr}
+ .saucer-specs-grid article,.saucer-specs-grid article:nth-child(3n+1),.saucer-specs-grid article:nth-child(3n){min-height:0;padding:18px 0;border-right:0;border-top:0;border-bottom:1px solid #d5d5d5}
+ .saucer-specs-grid article:last-child{border-bottom:0}
+ .saucer-specs-grid h3{margin:14px 0 6px;font-size:19px}
+ .saucer-specs-grid p,.saucer-features-grid p{font-size:12px}
+ .saucer-features-grid{grid-template-columns:1fr}
+ .saucer-features-grid article,.saucer-features-grid article:first-child,.saucer-features-grid article:last-child{min-height:0;padding:20px 0;border-right:0;border-bottom:1px solid #484848}
+ .saucer-features-grid article:last-child{border-bottom:0}
+ .saucer-features-grid h3{margin:18px 0 8px;font-size:21px}
+ .saucer-gallery-grid{grid-template-columns:1fr;gap:8px}
+ .saucer-gallery-grid figure{aspect-ratio:1.2/1}
+}
