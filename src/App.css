@@ -272,6 +272,81 @@
  .tilting-carousel-gallery-grid figure{aspect-ratio:1.2/1}
 }
 
+.attraction-detail-page.roller-coaster-page{min-height:0;padding:0;background:#fff;color:#1f1f1f}
+.roller-coaster-hero{padding:clamp(132px,18vh,210px) 6.25vw clamp(64px,8vw,112px);background:#1f1f1f;color:#fff}
+.roller-coaster-hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(52px,7vw,112px)}
+.roller-coaster-hero-copy{min-width:0}
+.roller-coaster-hero-copy .eyebrow{display:block;max-width:380px;margin-bottom:20px;color:#ff7652}
+.attraction-detail-page.roller-coaster-page .roller-coaster-hero-copy h1{max-width:100%;margin:0 0 26px;font-size:clamp(58px,6.2vw,92px);line-height:.96;letter-spacing:-.035em}
+.roller-coaster-hero-copy>p{max-width:520px;margin:0 0 22px;color:#b8b8b8;font-size:clamp(16px,1.4vw,20px);line-height:1.55}
+.roller-coaster-hero-copy .attraction-category-tags{margin-bottom:28px}
+.roller-coaster-hero-copy .attraction-category-tags a{border-color:#555;color:#ddd}
+.roller-coaster-hero-copy .attraction-category-tags a:hover,.roller-coaster-hero-copy .attraction-category-tags a:focus-visible{border-color:#e7441a;color:#fff}
+.roller-coaster-hero-image{margin:0;overflow:hidden;background:#303030;aspect-ratio:1.18/1}
+.roller-coaster-hero-image img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 42%}
+.roller-coaster-facts{padding:0 6.25vw;background:#f4f4f4}
+.roller-coaster-facts-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-left:1px solid #d5d5d5}
+.roller-coaster-facts-grid article{min-height:144px;padding:24px clamp(14px,2vw,28px);display:flex;flex-direction:column;justify-content:center;gap:10px;border-right:1px solid #d5d5d5}
+.roller-coaster-facts-grid strong{color:#e7441a;font-size:clamp(22px,2.7vw,38px);line-height:1;letter-spacing:-.035em}
+.roller-coaster-facts-grid span{max-width:220px;color:#666;font-size:11px;line-height:1.45}
+.roller-coaster-specs,.roller-coaster-features,.roller-coaster-gallery{padding:clamp(72px,9vw,126px) 6.25vw;background:#fff}
+.roller-coaster-section-heading{max-width:950px;margin-bottom:clamp(36px,5vw,64px)}
+.roller-coaster-section-heading .eyebrow{display:block;margin-bottom:16px;color:#e7441a}
+.roller-coaster-section-heading h2,.roller-coaster-cta h2{margin:0;font-size:clamp(42px,6vw,78px);line-height:.96;letter-spacing:-.05em}
+.roller-coaster-section-heading>p{max-width:660px;margin:18px 0 0;color:#666;font-size:15px;line-height:1.6}
+.roller-coaster-specs-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #d5d5d5;border-bottom:1px solid #d5d5d5}
+.roller-coaster-specs-grid article{min-height:158px;padding:20px clamp(16px,2vw,28px) 24px;border-right:1px solid #d5d5d5}
+.roller-coaster-specs-grid article:nth-child(3n+1){padding-left:0}
+.roller-coaster-specs-grid article:nth-child(3n){padding-right:0;border-right:0}
+.roller-coaster-specs-grid article:nth-child(n+4){border-top:1px solid #d5d5d5}
+.roller-coaster-specs-grid article>span,.roller-coaster-features-grid article>span{color:#e7441a;font-size:9px;letter-spacing:.08em}
+.roller-coaster-specs-grid h3{margin:24px 0 8px;font-size:clamp(17px,1.6vw,22px);line-height:1.2;letter-spacing:-.02em}
+.roller-coaster-specs-grid p{margin:0;color:#666;font-size:13px;line-height:1.55}
+.roller-coaster-features{background:#1f1f1f;color:#fff}
+.roller-coaster-features .roller-coaster-section-heading .eyebrow{color:#ff7652}
+.roller-coaster-features-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #484848;border-bottom:1px solid #484848}
+.roller-coaster-features-grid article{min-height:220px;padding:22px clamp(18px,2.4vw,36px) 28px;border-right:1px solid #484848}
+.roller-coaster-features-grid article:first-child{padding-left:0}
+.roller-coaster-features-grid article:last-child{padding-right:0;border-right:0}
+.roller-coaster-features-grid h3{max-width:340px;margin:40px 0 12px;font-size:clamp(21px,2vw,28px);line-height:1.1;letter-spacing:-.025em}
+.roller-coaster-features-grid p{max-width:380px;margin:0;color:#aaa;font-size:13px;line-height:1.65}
+.roller-coaster-gallery{background:#f4f4f4}
+.roller-coaster-gallery-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:14px}
+.roller-coaster-gallery-grid figure{margin:0;overflow:hidden;background:#ddd;aspect-ratio:1.2/1}
+.roller-coaster-gallery-grid img{display:block;width:100%;height:100%;object-fit:cover}
+.roller-coaster-gallery-grid figure:nth-child(3) img{object-position:center 35%}
+.roller-coaster-cta{padding:clamp(72px,9vw,126px) 6.25vw;background:#fff}
+.roller-coaster-cta .eyebrow{display:block;margin-bottom:20px;color:#e7441a}
+.roller-coaster-cta h2{max-width:1000px;margin-bottom:30px}
+@media(max-width:980px){.roller-coaster-hero-grid{gap:38px}.attraction-detail-page.roller-coaster-page .roller-coaster-hero-copy h1{font-size:clamp(52px,6vw,76px)}}
+@media(max-width:760px){
+ .roller-coaster-hero{padding:122px 20px 46px}
+ .roller-coaster-hero-grid{grid-template-columns:1fr;gap:28px}
+ .attraction-detail-page.roller-coaster-page .roller-coaster-hero-copy h1{font-size:clamp(52px,13vw,78px);margin-bottom:18px}
+ .roller-coaster-hero-copy>p{font-size:15px}
+ .roller-coaster-hero-image{grid-row:1;aspect-ratio:1.2/1}
+ .roller-coaster-facts{padding:0 20px}
+ .roller-coaster-facts-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .roller-coaster-facts-grid article{min-height:112px;padding:16px 12px;gap:8px}
+ .roller-coaster-facts-grid strong{font-size:clamp(19px,5vw,28px)}
+ .roller-coaster-facts-grid span{font-size:9px}
+ .roller-coaster-specs,.roller-coaster-features,.roller-coaster-gallery,.roller-coaster-cta{padding:64px 20px}
+ .roller-coaster-section-heading{margin-bottom:30px}
+ .roller-coaster-section-heading h2,.roller-coaster-cta h2{font-size:clamp(38px,10vw,58px)}
+ .roller-coaster-section-heading>p{font-size:13px}
+ .roller-coaster-specs-grid{grid-template-columns:1fr}
+ .roller-coaster-specs-grid article,.roller-coaster-specs-grid article:nth-child(3n+1),.roller-coaster-specs-grid article:nth-child(3n){min-height:0;padding:18px 0;border-right:0;border-top:0;border-bottom:1px solid #d5d5d5}
+ .roller-coaster-specs-grid article:last-child{border-bottom:0}
+ .roller-coaster-specs-grid h3{margin:14px 0 6px;font-size:19px}
+ .roller-coaster-specs-grid p,.roller-coaster-features-grid p{font-size:12px}
+ .roller-coaster-features-grid{grid-template-columns:1fr}
+ .roller-coaster-features-grid article,.roller-coaster-features-grid article:first-child,.roller-coaster-features-grid article:last-child{min-height:0;padding:20px 0;border-right:0;border-bottom:1px solid #484848}
+ .roller-coaster-features-grid article:last-child{border-bottom:0}
+ .roller-coaster-features-grid h3{margin:18px 0 8px;font-size:21px}
+ .roller-coaster-gallery-grid{grid-template-columns:1fr}
+ .roller-coaster-gallery-grid figure{aspect-ratio:1.2/1}
+}
+
 .attraction-detail-page.chain-lift-page{min-height:0;padding:0;background:#fff;color:#1f1f1f}
 .chain-lift-hero{padding:clamp(132px,18vh,210px) 6.25vw clamp(64px,8vw,112px);background:#1f1f1f;color:#fff}
 .chain-lift-hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(52px,7vw,112px)}

@@ -38,7 +38,7 @@ const attractions: Attraction[] = [
   { slug: 'observation-tower', title: 'Обзорная башня', image: 'ride-observation-tower.jpg', note: 'Вертикальный маршрут с видом на территорию парка.', categories: ['attraction-family', 'attraction-sightseeing'] },
   { slug: 'saucer', title: 'Тарелка', image: 'saucer-hero.jpg', note: 'Аттракцион с круговым движением.', categories: ['attraction-family', 'attraction-extreme'] },
   { slug: 'tilting-chain-carousel', title: 'Цепочная карусель с наклоном', image: 'tilting-carousel-hero.jpg', note: 'Цепочная карусель с наклоняемой конструкцией.', categories: ['attraction-child', 'attraction-family'] },
-  { slug: 'roller-coaster', title: 'Катальные горы', image: 'ride-roller-coaster.jpg', note: 'Маршрут по рельсовой трассе с подъёмами и спусками.', categories: ['attraction-extreme'] },
+  { slug: 'roller-coaster', title: 'Катальные горы', image: 'roller-coaster-hero.jpg', note: 'Американские горки с конфигурацией трассы и уровнем динамики под задачу парка.', categories: ['attraction-family', 'attraction-extreme'] },
   { slug: 'cosmonaut', title: 'Космонавт', image: 'ride-cosmonaut.jpg', note: 'Аттракцион «Космонавт».', categories: ['attraction-extreme'] },
   { slug: 'ship-swing', title: 'Качели Корабль', image: 'ride-ship-swing.jpg', note: 'Качели с посадочной платформой в форме корабля.', categories: ['attraction-family'] },
   { slug: 'bench', title: 'Лавочка', image: 'ride-bench.jpg', note: 'Аттракцион «Лавочка».', categories: ['attraction-family'] },
@@ -329,6 +329,36 @@ function TiltingChainCarouselDetail({ ride }: { ride: Attraction }) {
   </div>;
 }
 
+function RollerCoasterDetail({ ride }: { ride: Attraction }) {
+  const photos = [
+    { image: 'roller-coaster-track.jpg', alt: 'Трасса катальных гор в парке' },
+    { image: 'roller-coaster-train.jpg', alt: 'Поезд катальных гор с пассажирами' },
+    { image: 'roller-coaster-detail.jpg', alt: 'Вагонетки катальных гор на вираже' },
+  ];
+  const specs = [
+    ['01 / ВЫСОТА', 'Варианты высоты', '3,5 / 10 / 11 / 15 м'],
+    ['02 / ТРАССА', 'Длина трассы', '100 / 192 / 302 / 400 м'],
+    ['03 / ПЛОЩАДКА', 'Размер площадки', '40 × 20 м'],
+    ['04 / ВМЕСТИМОСТЬ', 'Посадочные места', '5 вагонеток по 4 человека'],
+    ['05 / ПОТОК', 'Теоретическая производительность', 'до 400 человек в час'],
+    ['06 / СКОРОСТЬ', 'Максимальная скорость ветра при работе', 'до 15 м/с'],
+    ['07 / ПОГОДА', 'Температура эксплуатации', 'от −10 до +45 °C'],
+    ['08 / МАССА', 'Вес аттракциона', '60 т'],
+    ['09 / МОНТАЖ', 'Способ установки', 'Бесфундаментный'],
+    ['10 / ПИТАНИЕ', 'Питающая сеть', '380 В / 3 фазы / 50 Гц / 100 А'],
+    ['11 / ПРИВОДЫ', 'Мощность подъемников', '30 кВт'],
+    ['12 / ДОСТАВКА', 'Транспортировка', '6–7 еврофур'],
+  ];
+  return <div className="attraction-detail-page roller-coaster-page">
+    <section className="roller-coaster-hero"><div className="attraction-category-wrap"><a className="attraction-category-back" href={`${homeHref}#attractions`}>Главная <span>/</span> Аттракционы</a><div className="roller-coaster-hero-grid"><div className="roller-coaster-hero-copy"><span className="eyebrow">Семейный и экстремальный аттракцион</span><h1>Катальные<br/>горы</h1><p>Спроектируем катальные горы под формат парка: от семейной трассы с плавными виражами до динамичного маршрута для любителей острых ощущений.</p><AttractionCategoryTags ride={ride}/><a className="button button-orange" href={`${homeHref}#contacts`}>Обсудить проект <Icon name="arrow"/></a></div><figure className="roller-coaster-hero-image"><img src={img('roller-coaster-hero.jpg')} alt="Катальные горы с поездом на трассе"/></figure></div></div></section>
+    <section className="roller-coaster-facts"><div className="attraction-category-wrap"><div className="roller-coaster-facts-grid"><article><strong>до 15 м</strong><span>варианты высоты трассы</span></article><article><strong>до 400 м</strong><span>длина трассы</span></article><article><strong>20 мест</strong><span>в пяти вагонетках</span></article><article><strong>до 400</strong><span>гостей в час</span></article></div></div></section>
+    <section className="roller-coaster-specs"><div className="attraction-category-wrap"><div className="roller-coaster-section-heading"><span className="eyebrow">Технические параметры</span><h2>Конфигурация<br/>под вашу площадку</h2><p>На официальном сайте указаны несколько вариантов высоты и длины трассы. Итоговые показатели зависят от выбранной конфигурации проекта.</p></div><div className="roller-coaster-specs-grid">{specs.map(([label, title, value]) => <article key={label}><span>{label}</span><h3>{title}</h3><p>{value}</p></article>)}</div></div></section>
+    <section className="roller-coaster-features"><div className="attraction-category-wrap"><div className="roller-coaster-section-heading"><span className="eyebrow">Особенности аттракциона</span><h2>Динамика, рассчитанная на парк</h2></div><div className="roller-coaster-features-grid"><article><span>01</span><h3>Разные форматы катания</h3><p>Семейная, экстремальная или тематическая горка — маршрут и характер движения подбираются под аудиторию и концепцию парка.</p></article><article><span>02</span><h3>Инженерный расчет</h3><p>Проект учитывает особенности площадки и ветровые нагрузки, а металлоконструкции получают антикоррозийную защиту.</p></article><article><span>03</span><h3>Продуманная эксплуатация</h3><p>Надежные решения и ограниченное количество критичных компонентов помогают сдерживать операционные расходы.</p></article></div></div></section>
+    <section className="roller-coaster-gallery"><div className="attraction-category-wrap"><div className="roller-coaster-section-heading"><span className="eyebrow">Галерея</span><h2>Катальные горы в парке</h2></div><div className="roller-coaster-gallery-grid">{photos.map(photo => <figure key={photo.image}><img src={img(photo.image)} alt={photo.alt} loading="lazy"/></figure>)}</div></div></section>
+    <section className="roller-coaster-cta"><div className="attraction-category-wrap"><span className="eyebrow">Следующий шаг</span><h2>Обсудим катальные горы для вашей площадки</h2><a className="button button-orange" href={`${homeHref}#contacts`}>Обсудить проект <Icon name="arrow"/></a></div></section>
+  </div>;
+}
+
 function AttractionDetailPage({ slug }: { slug: string }) {
   const ride = attractions.find(item => item.slug === slug);
   useEffect(() => { document.title = ride ? `${ride.title} — ГоркиLand` : 'Аттракцион не найден — ГоркиLand'; }, [ride]);
@@ -340,6 +370,7 @@ function AttractionDetailPage({ slug }: { slug: string }) {
   if (ride.slug === 'observation-tower') return <ObservationTowerDetail ride={ride}/>;
   if (ride.slug === 'saucer') return <SaucerDetail ride={ride}/>;
   if (ride.slug === 'tilting-chain-carousel') return <TiltingChainCarouselDetail ride={ride}/>;
+  if (ride.slug === 'roller-coaster') return <RollerCoasterDetail ride={ride}/>;
   return <div className="attraction-detail-page"><div className="attraction-category-wrap"><a className="attraction-category-back" href={`${homeHref}#attractions`}>Главная <span>/</span> Аттракционы</a><div className="attraction-detail-layout"><div className="attraction-detail-copy"><span className="eyebrow">Аттракцион</span><h1>{ride.title}</h1><p>{ride.note}</p><span className="attraction-detail-label">Категории</span><AttractionCategoryTags ride={ride}/><a className="button button-orange" href={`${homeHref}#contacts`}>Обсудить проект <Icon name="arrow"/></a></div><figure className="attraction-detail-image"><img src={img(ride.image)} alt={ride.title}/></figure></div></div></div>;
 }
 
