@@ -567,6 +567,77 @@
  .bench-gallery-night img{max-height:100%;height:100%;object-fit:contain}
 }
 
+.attraction-detail-page.top-spin-page{min-height:0;padding:0;background:#fff;color:#1f1f1f}
+.top-spin-hero{padding:clamp(132px,18vh,210px) 6.25vw clamp(64px,8vw,112px);background:#1f1f1f;color:#fff}
+.top-spin-hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(52px,7vw,112px)}
+.top-spin-hero-copy{min-width:0}
+.top-spin-hero-copy .eyebrow{display:block;max-width:380px;margin-bottom:20px;color:#ff7652}
+.attraction-detail-page.top-spin-page .top-spin-hero-copy h1{max-width:100%;margin:0 0 26px;font-size:clamp(58px,6.2vw,92px);line-height:.96;letter-spacing:-.035em}
+.top-spin-hero-copy>p{max-width:520px;margin:0 0 22px;color:#b8b8b8;font-size:clamp(16px,1.4vw,20px);line-height:1.55}
+.top-spin-hero-copy .attraction-category-tags{margin-bottom:28px}
+.top-spin-hero-copy .attraction-category-tags a{border-color:#555;color:#ddd}
+.top-spin-hero-copy .attraction-category-tags a:hover,.top-spin-hero-copy .attraction-category-tags a:focus-visible{border-color:#e7441a;color:#fff}
+.top-spin-hero-image{margin:0;overflow:hidden;background:#303030;aspect-ratio:1.3/1}
+.top-spin-hero-image img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 50%}
+.top-spin-facts{padding:0 6.25vw;background:#f4f4f4}
+.top-spin-facts-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-left:1px solid #d5d5d5}
+.top-spin-facts-grid article{min-height:144px;padding:24px clamp(14px,2vw,28px);display:flex;flex-direction:column;justify-content:center;gap:10px;border-right:1px solid #d5d5d5}
+.top-spin-facts-grid strong{color:#e7441a;font-size:clamp(22px,2.7vw,38px);line-height:1;letter-spacing:-.035em}
+.top-spin-facts-grid span{max-width:220px;color:#666;font-size:11px;line-height:1.45}
+.top-spin-specs,.top-spin-features,.top-spin-gallery{padding:clamp(72px,9vw,126px) 6.25vw;background:#fff}
+.top-spin-section-heading{max-width:950px;margin-bottom:clamp(36px,5vw,64px)}
+.top-spin-section-heading .eyebrow{display:block;margin-bottom:16px;color:#e7441a}
+.top-spin-section-heading h2,.top-spin-cta h2{margin:0;font-size:clamp(42px,6vw,78px);line-height:.96;letter-spacing:-.05em}
+.top-spin-specs-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #d5d5d5;border-bottom:1px solid #d5d5d5}
+.top-spin-specs-grid article{min-height:158px;padding:20px clamp(16px,2vw,28px) 24px;border-right:1px solid #d5d5d5}
+.top-spin-specs-grid article:nth-child(3n+1){padding-left:0}
+.top-spin-specs-grid article:nth-child(3n){padding-right:0;border-right:0}
+.top-spin-specs-grid article:nth-child(n+4){border-top:1px solid #d5d5d5}
+.top-spin-specs-grid article>span,.top-spin-features-grid article>span{color:#e7441a;font-size:9px;letter-spacing:.08em}
+.top-spin-specs-grid h3{margin:24px 0 8px;font-size:clamp(17px,1.6vw,22px);line-height:1.2;letter-spacing:-.02em}
+.top-spin-specs-grid p{margin:0;color:#666;font-size:13px;line-height:1.55}
+.top-spin-features{background:#1f1f1f;color:#fff}
+.top-spin-features .top-spin-section-heading .eyebrow{color:#ff7652}
+.top-spin-features-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #484848;border-bottom:1px solid #484848}
+.top-spin-features-grid article{min-height:220px;padding:22px clamp(18px,2.4vw,36px) 28px;border-right:1px solid #484848}
+.top-spin-features-grid article:first-child{padding-left:0}
+.top-spin-features-grid article:last-child{padding-right:0;border-right:0}
+.top-spin-features-grid h3{max-width:340px;margin:40px 0 12px;font-size:clamp(21px,2vw,28px);line-height:1.1;letter-spacing:-.025em}
+.top-spin-features-grid p{max-width:380px;margin:0;color:#aaa;font-size:13px;line-height:1.65}
+.top-spin-rider-note{max-width:800px;margin:28px 0 0;color:#aaa;font-size:13px;line-height:1.6}
+.top-spin-gallery{background:#f4f4f4}
+.top-spin-gallery-image{max-width:1050px;margin:0;overflow:hidden;background:#ddd;aspect-ratio:1.25/1}
+.top-spin-gallery-image img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 50%}
+.top-spin-cta{padding:clamp(72px,9vw,126px) 6.25vw;background:#fff}
+.top-spin-cta .eyebrow{display:block;margin-bottom:20px;color:#e7441a}
+.top-spin-cta h2{max-width:1000px;margin-bottom:30px}
+@media(max-width:980px){.top-spin-hero-grid{gap:38px}.attraction-detail-page.top-spin-page .top-spin-hero-copy h1{font-size:clamp(52px,6vw,76px)}}
+@media(max-width:760px){
+ .top-spin-hero{padding:122px 20px 46px}
+ .top-spin-hero-grid{grid-template-columns:1fr;gap:28px}
+ .attraction-detail-page.top-spin-page .top-spin-hero-copy h1{font-size:clamp(52px,13vw,78px);margin-bottom:18px}
+ .top-spin-hero-copy>p{font-size:15px}
+ .top-spin-hero-image{grid-row:1;aspect-ratio:1.2/1}
+ .top-spin-facts{padding:0 20px}
+ .top-spin-facts-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .top-spin-facts-grid article{min-height:112px;padding:16px 12px;gap:8px}
+ .top-spin-facts-grid strong{font-size:clamp(19px,5vw,28px)}
+ .top-spin-facts-grid span{font-size:9px}
+ .top-spin-specs,.top-spin-features,.top-spin-gallery,.top-spin-cta{padding:64px 20px}
+ .top-spin-section-heading{margin-bottom:30px}
+ .top-spin-section-heading h2,.top-spin-cta h2{font-size:clamp(38px,10vw,58px)}
+ .top-spin-specs-grid{grid-template-columns:1fr}
+ .top-spin-specs-grid article,.top-spin-specs-grid article:nth-child(3n+1),.top-spin-specs-grid article:nth-child(3n){min-height:0;padding:18px 0;border-right:0;border-top:0;border-bottom:1px solid #d5d5d5}
+ .top-spin-specs-grid article:last-child{border-bottom:0}
+ .top-spin-specs-grid h3{margin:14px 0 6px;font-size:19px}
+ .top-spin-specs-grid p,.top-spin-features-grid p,.top-spin-rider-note{font-size:12px}
+ .top-spin-features-grid{grid-template-columns:1fr}
+ .top-spin-features-grid article,.top-spin-features-grid article:first-child,.top-spin-features-grid article:last-child{min-height:0;padding:20px 0;border-right:0;border-bottom:1px solid #484848}
+ .top-spin-features-grid article:last-child{border-bottom:0}
+ .top-spin-features-grid h3{margin:18px 0 8px;font-size:21px}
+ .top-spin-gallery-image{aspect-ratio:1.1/1}
+}
+
 .attraction-detail-page.chain-lift-page{min-height:0;padding:0;background:#fff;color:#1f1f1f}
 .chain-lift-hero{padding:clamp(132px,18vh,210px) 6.25vw clamp(64px,8vw,112px);background:#1f1f1f;color:#fff}
 .chain-lift-hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(52px,7vw,112px)}

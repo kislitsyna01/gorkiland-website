@@ -42,7 +42,7 @@ const attractions: Attraction[] = [
   { slug: 'cosmonaut', title: 'Космонавт', image: 'cosmonaut-hero.jpg', note: 'Экстремальный аттракцион с вращающимися кабинами, полными переворотами и плавными покачиваниями.', categories: ['attraction-extreme'] },
   { slug: 'ship-swing', title: 'Качели Корабль', image: 'ship-swing-hero.jpg', note: 'Семейный маятниковый аттракцион с тематическим оформлением и несколькими вариантами вместимости.', categories: ['attraction-family'] },
   { slug: 'bench', title: 'Лавочка', image: 'bench-hero.jpg', note: 'Универсальный семейный аттракцион с посадочными местами в один ряд, тематическим оформлением и яркой подсветкой.', categories: ['attraction-family'] },
-  { slug: 'top-spin', title: 'Топ Спин', image: 'ride-top-spin.jpg', note: 'Аттракцион «Топ Спин».', categories: ['attraction-extreme'] },
+  { slug: 'top-spin', title: 'Топ Спин', image: 'top-spin-hero.jpg', note: 'Экстремальные качели с полным переворотом пассажирского блока на 360°.', categories: ['attraction-extreme'] },
 ];
 
 const news = [
@@ -433,6 +433,30 @@ function BenchDetail({ ride }: { ride: Attraction }) {
   </div>;
 }
 
+function TopSpinDetail({ ride }: { ride: Attraction }) {
+  const specs = [
+    ['01 / ВЫСОТА', 'Высота аттракциона', '7 м'],
+    ['02 / ПЛОЩАДКА', 'Размер площадки', '6,6 × 4 м'],
+    ['03 / ВМЕСТИМОСТЬ', 'Посадочные места', '12 человек'],
+    ['04 / ПОТОК', 'Производительность', 'до 288 человек в час'],
+    ['05 / ДВИЖЕНИЕ', 'Угол раскачивания', '360°'],
+    ['06 / ОСЬ', 'Высота оси вращения блока кресел', '4 м'],
+    ['07 / СЕАНС', 'Продолжительность', '2,5–3 минуты'],
+    ['08 / МОЩНОСТЬ', 'Мощность приводов', '25 кВт'],
+    ['09 / ПОГОДА', 'Температура эксплуатации', 'от −10 до +45 °C'],
+    ['10 / МОНТАЖ', 'Способ установки', 'Без фундамента'],
+    ['11 / ДОСТАВКА', 'Транспортировка', '2 еврофуры длиной 13,6 м'],
+  ];
+  return <div className="attraction-detail-page top-spin-page">
+    <section className="top-spin-hero"><div className="attraction-category-wrap"><a className="attraction-category-back" href={`${homeHref}#attractions`}>Главная <span>/</span> Аттракционы</a><div className="top-spin-hero-grid"><div className="top-spin-hero-copy"><span className="eyebrow">Экстремальный аттракцион</span><h1>Топ Спин</h1><p>Качели с переворотом 360° для тематических парков и парков развлечений. Блок кресел раскачивается и вращается, создавая динамичный аттракцион с выразительным силуэтом.</p><AttractionCategoryTags ride={ride}/><a className="button button-orange" href={`${homeHref}#contacts`}>Обсудить проект <Icon name="arrow"/></a></div><figure className="top-spin-hero-image"><img src={img('top-spin-hero.jpg')} alt="Пассажиры в блоке кресел аттракциона «Топ Спин»"/></figure></div></div></section>
+    <section className="top-spin-facts"><div className="attraction-category-wrap"><div className="top-spin-facts-grid"><article><strong>360°</strong><span>полный оборот блока кресел</span></article><article><strong>12</strong><span>посадочных мест</span></article><article><strong>до 288</strong><span>гостей в час</span></article><article><strong>7 м</strong><span>высота аттракциона</span></article></div></div></section>
+    <section className="top-spin-specs"><div className="attraction-category-wrap"><div className="top-spin-section-heading"><span className="eyebrow">Технические параметры</span><h2>Компактный аттракцион<br/>с переворотом 360°</h2></div><div className="top-spin-specs-grid">{specs.map(([label, title, value]) => <article key={label}><span>{label}</span><h3>{title}</h3><p>{value}</p></article>)}</div></div></section>
+    <section className="top-spin-features"><div className="attraction-category-wrap"><div className="top-spin-section-heading"><span className="eyebrow">Особенности аттракциона</span><h2>Динамика, фиксация, тематический дизайн</h2></div><div className="top-spin-features-grid"><article><span>01</span><h3>Переворот на 360°</h3><p>Кресельный блок совершает полный оборот, добавляя движению качелей экстремальную динамику.</p></article><article><span>02</span><h3>Анатомическая посадка</h3><p>Форма кресел разработана для удобного размещения пассажиров и снижения нагрузки на спину и шею.</p></article><article><span>03</span><h3>Фиксация и оформление</h3><p>Плечевые удерживающие системы фиксируют пассажиров. Внешний вид можно тематически оформить под концепцию парка.</p></article></div><p className="top-spin-rider-note">Условия допуска: дети от 6 до 12 лет ростом выше 120 см — в сопровождении взрослых; посетители выше 140 см — самостоятельно.</p></div></section>
+    <section className="top-spin-gallery"><div className="attraction-category-wrap"><div className="top-spin-section-heading"><span className="eyebrow">Галерея</span><h2>Топ Спин в вечернем парке</h2></div><figure className="top-spin-gallery-image"><img src={img('top-spin-evening.jpg')} alt="Аттракцион «Топ Спин» в вечерней иллюминации" loading="lazy"/></figure></div></section>
+    <section className="top-spin-cta"><div className="attraction-category-wrap"><span className="eyebrow">Следующий шаг</span><h2>Обсудим «Топ Спин» для вашей площадки</h2><a className="button button-orange" href={`${homeHref}#contacts`}>Обсудить проект <Icon name="arrow"/></a></div></section>
+  </div>;
+}
+
 function AttractionDetailPage({ slug }: { slug: string }) {
   const ride = attractions.find(item => item.slug === slug);
   useEffect(() => { document.title = ride ? `${ride.title} — ГоркиLand` : 'Аттракцион не найден — ГоркиLand'; }, [ride]);
@@ -448,6 +472,7 @@ function AttractionDetailPage({ slug }: { slug: string }) {
   if (ride.slug === 'cosmonaut') return <CosmonautDetail ride={ride}/>;
   if (ride.slug === 'ship-swing') return <ShipSwingDetail ride={ride}/>;
   if (ride.slug === 'bench') return <BenchDetail ride={ride}/>;
+  if (ride.slug === 'top-spin') return <TopSpinDetail ride={ride}/>;
   return <div className="attraction-detail-page"><div className="attraction-category-wrap"><a className="attraction-category-back" href={`${homeHref}#attractions`}>Главная <span>/</span> Аттракционы</a><div className="attraction-detail-layout"><div className="attraction-detail-copy"><span className="eyebrow">Аттракцион</span><h1>{ride.title}</h1><p>{ride.note}</p><span className="attraction-detail-label">Категории</span><AttractionCategoryTags ride={ride}/><a className="button button-orange" href={`${homeHref}#contacts`}>Обсудить проект <Icon name="arrow"/></a></div><figure className="attraction-detail-image"><img src={img(ride.image)} alt={ride.title}/></figure></div></div></div>;
 }
 
