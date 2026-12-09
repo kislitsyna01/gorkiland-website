@@ -347,6 +347,77 @@
  .roller-coaster-gallery-grid figure{aspect-ratio:1.2/1}
 }
 
+.attraction-detail-page.cosmonaut-page{min-height:0;padding:0;background:#fff;color:#1f1f1f}
+.cosmonaut-hero{padding:clamp(132px,18vh,210px) 6.25vw clamp(64px,8vw,112px);background:#1f1f1f;color:#fff}
+.cosmonaut-hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(52px,7vw,112px)}
+.cosmonaut-hero-copy{min-width:0}
+.cosmonaut-hero-copy .eyebrow{display:block;max-width:380px;margin-bottom:20px;color:#ff7652}
+.attraction-detail-page.cosmonaut-page .cosmonaut-hero-copy h1{max-width:100%;margin:0 0 26px;font-size:clamp(58px,6.2vw,92px);line-height:.96;letter-spacing:-.035em}
+.cosmonaut-hero-copy>p{max-width:520px;margin:0 0 22px;color:#b8b8b8;font-size:clamp(16px,1.4vw,20px);line-height:1.55}
+.cosmonaut-hero-copy .attraction-category-tags{margin-bottom:28px}
+.cosmonaut-hero-copy .attraction-category-tags a{border-color:#555;color:#ddd}
+.cosmonaut-hero-copy .attraction-category-tags a:hover,.cosmonaut-hero-copy .attraction-category-tags a:focus-visible{border-color:#e7441a;color:#fff}
+.cosmonaut-hero-image{margin:0;overflow:hidden;background:#303030;aspect-ratio:1.25/1}
+.cosmonaut-hero-image img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 55%}
+.cosmonaut-facts{padding:0 6.25vw;background:#f4f4f4}
+.cosmonaut-facts-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-left:1px solid #d5d5d5}
+.cosmonaut-facts-grid article{min-height:144px;padding:24px clamp(14px,2vw,28px);display:flex;flex-direction:column;justify-content:center;gap:10px;border-right:1px solid #d5d5d5}
+.cosmonaut-facts-grid strong{color:#e7441a;font-size:clamp(22px,2.7vw,38px);line-height:1;letter-spacing:-.035em}
+.cosmonaut-facts-grid span{max-width:220px;color:#666;font-size:11px;line-height:1.45}
+.cosmonaut-specs,.cosmonaut-features,.cosmonaut-gallery{padding:clamp(72px,9vw,126px) 6.25vw;background:#fff}
+.cosmonaut-section-heading{max-width:950px;margin-bottom:clamp(36px,5vw,64px)}
+.cosmonaut-section-heading .eyebrow{display:block;margin-bottom:16px;color:#e7441a}
+.cosmonaut-section-heading h2,.cosmonaut-cta h2{margin:0;font-size:clamp(42px,6vw,78px);line-height:.96;letter-spacing:-.05em}
+.cosmonaut-specs-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #d5d5d5;border-bottom:1px solid #d5d5d5}
+.cosmonaut-specs-grid article{min-height:158px;padding:20px clamp(16px,2vw,28px) 24px;border-right:1px solid #d5d5d5}
+.cosmonaut-specs-grid article:nth-child(3n+1){padding-left:0}
+.cosmonaut-specs-grid article:nth-child(3n){padding-right:0;border-right:0}
+.cosmonaut-specs-grid article:nth-child(n+4){border-top:1px solid #d5d5d5}
+.cosmonaut-specs-grid article>span,.cosmonaut-features-grid article>span{color:#e7441a;font-size:9px;letter-spacing:.08em}
+.cosmonaut-specs-grid h3{margin:24px 0 8px;font-size:clamp(17px,1.6vw,22px);line-height:1.2;letter-spacing:-.02em}
+.cosmonaut-specs-grid p{margin:0;color:#666;font-size:13px;line-height:1.55}
+.cosmonaut-features{background:#1f1f1f;color:#fff}
+.cosmonaut-features .cosmonaut-section-heading .eyebrow{color:#ff7652}
+.cosmonaut-features-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #484848;border-bottom:1px solid #484848}
+.cosmonaut-features-grid article{min-height:220px;padding:22px clamp(18px,2.4vw,36px) 28px;border-right:1px solid #484848}
+.cosmonaut-features-grid article:first-child{padding-left:0}
+.cosmonaut-features-grid article:last-child{padding-right:0;border-right:0}
+.cosmonaut-features-grid h3{max-width:340px;margin:40px 0 12px;font-size:clamp(21px,2vw,28px);line-height:1.1;letter-spacing:-.025em}
+.cosmonaut-features-grid p{max-width:380px;margin:0;color:#aaa;font-size:13px;line-height:1.65}
+.cosmonaut-safety-note{max-width:800px;margin:28px 0 0;color:#aaa;font-size:13px;line-height:1.6}
+.cosmonaut-gallery{background:#f4f4f4}
+.cosmonaut-gallery-image{max-width:1050px;margin:0;overflow:hidden;background:#ddd;aspect-ratio:1.35/1}
+.cosmonaut-gallery-image img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 50%}
+.cosmonaut-cta{padding:clamp(72px,9vw,126px) 6.25vw;background:#fff}
+.cosmonaut-cta .eyebrow{display:block;margin-bottom:20px;color:#e7441a}
+.cosmonaut-cta h2{max-width:1000px;margin-bottom:30px}
+@media(max-width:980px){.cosmonaut-hero-grid{gap:38px}.attraction-detail-page.cosmonaut-page .cosmonaut-hero-copy h1{font-size:clamp(52px,6vw,76px)}}
+@media(max-width:760px){
+ .cosmonaut-hero{padding:122px 20px 46px}
+ .cosmonaut-hero-grid{grid-template-columns:1fr;gap:28px}
+ .attraction-detail-page.cosmonaut-page .cosmonaut-hero-copy h1{font-size:clamp(52px,13vw,78px);margin-bottom:18px}
+ .cosmonaut-hero-copy>p{font-size:15px}
+ .cosmonaut-hero-image{grid-row:1;aspect-ratio:1.2/1}
+ .cosmonaut-facts{padding:0 20px}
+ .cosmonaut-facts-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .cosmonaut-facts-grid article{min-height:112px;padding:16px 12px;gap:8px}
+ .cosmonaut-facts-grid strong{font-size:clamp(19px,5vw,28px)}
+ .cosmonaut-facts-grid span{font-size:9px}
+ .cosmonaut-specs,.cosmonaut-features,.cosmonaut-gallery,.cosmonaut-cta{padding:64px 20px}
+ .cosmonaut-section-heading{margin-bottom:30px}
+ .cosmonaut-section-heading h2,.cosmonaut-cta h2{font-size:clamp(38px,10vw,58px)}
+ .cosmonaut-specs-grid{grid-template-columns:1fr}
+ .cosmonaut-specs-grid article,.cosmonaut-specs-grid article:nth-child(3n+1),.cosmonaut-specs-grid article:nth-child(3n){min-height:0;padding:18px 0;border-right:0;border-top:0;border-bottom:1px solid #d5d5d5}
+ .cosmonaut-specs-grid article:last-child{border-bottom:0}
+ .cosmonaut-specs-grid h3{margin:14px 0 6px;font-size:19px}
+ .cosmonaut-specs-grid p,.cosmonaut-features-grid p,.cosmonaut-safety-note{font-size:12px}
+ .cosmonaut-features-grid{grid-template-columns:1fr}
+ .cosmonaut-features-grid article,.cosmonaut-features-grid article:first-child,.cosmonaut-features-grid article:last-child{min-height:0;padding:20px 0;border-right:0;border-bottom:1px solid #484848}
+ .cosmonaut-features-grid article:last-child{border-bottom:0}
+ .cosmonaut-features-grid h3{margin:18px 0 8px;font-size:21px}
+ .cosmonaut-gallery-image{aspect-ratio:1.1/1}
+}
+
 .attraction-detail-page.chain-lift-page{min-height:0;padding:0;background:#fff;color:#1f1f1f}
 .chain-lift-hero{padding:clamp(132px,18vh,210px) 6.25vw clamp(64px,8vw,112px);background:#1f1f1f;color:#fff}
 .chain-lift-hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(52px,7vw,112px)}

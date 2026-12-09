@@ -39,7 +39,7 @@ const attractions: Attraction[] = [
   { slug: 'saucer', title: 'Тарелка', image: 'saucer-hero.jpg', note: 'Аттракцион с круговым движением.', categories: ['attraction-family', 'attraction-extreme'] },
   { slug: 'tilting-chain-carousel', title: 'Цепочная карусель с наклоном', image: 'tilting-carousel-hero.jpg', note: 'Цепочная карусель с наклоняемой конструкцией.', categories: ['attraction-child', 'attraction-family'] },
   { slug: 'roller-coaster', title: 'Катальные горы', image: 'roller-coaster-hero.jpg', note: 'Американские горки с конфигурацией трассы и уровнем динамики под задачу парка.', categories: ['attraction-family', 'attraction-extreme'] },
-  { slug: 'cosmonaut', title: 'Космонавт', image: 'ride-cosmonaut.jpg', note: 'Аттракцион «Космонавт».', categories: ['attraction-extreme'] },
+  { slug: 'cosmonaut', title: 'Космонавт', image: 'cosmonaut-hero.jpg', note: 'Экстремальный аттракцион с вращающимися кабинами, полными переворотами и плавными покачиваниями.', categories: ['attraction-extreme'] },
   { slug: 'ship-swing', title: 'Качели Корабль', image: 'ride-ship-swing.jpg', note: 'Качели с посадочной платформой в форме корабля.', categories: ['attraction-family'] },
   { slug: 'bench', title: 'Лавочка', image: 'ride-bench.jpg', note: 'Аттракцион «Лавочка».', categories: ['attraction-family'] },
   { slug: 'top-spin', title: 'Топ Спин', image: 'ride-top-spin.jpg', note: 'Аттракцион «Топ Спин».', categories: ['attraction-extreme'] },
@@ -359,6 +359,31 @@ function RollerCoasterDetail({ ride }: { ride: Attraction }) {
   </div>;
 }
 
+function CosmonautDetail({ ride }: { ride: Attraction }) {
+  const specs = [
+    ['01 / ВЫСОТА', 'Высота аттракциона', '4 м'],
+    ['02 / ПЛОЩАДКА', 'Площадь установки', '95 м²'],
+    ['03 / ОГРАЖДЕНИЕ', 'Диаметр по ограждению', '11 м'],
+    ['04 / ВМЕСТИМОСТЬ', 'Посадочные места', '16 человек'],
+    ['05 / ПОТОК', 'Производительность', 'до 320 человек в час'],
+    ['06 / ВРАЩЕНИЕ', 'Частота вращения центра', '10 об/мин'],
+    ['07 / КАБИНЫ', 'Частота вращения кабин', '20 об/мин'],
+    ['08 / СКОРОСТЬ', 'Скорость движения', 'до 6 м/с'],
+    ['09 / МОЩНОСТЬ', 'Установленная мощность', 'не более 25 кВт'],
+    ['10 / ПОГОДА', 'Температура эксплуатации', 'от −5 до +35 °C'],
+    ['11 / МОНТАЖ', 'Способ установки', 'Без фундамента'],
+    ['12 / ДОСТАВКА', 'Транспортировка', '2 еврофуры длиной 13,6 м'],
+  ];
+  return <div className="attraction-detail-page cosmonaut-page">
+    <section className="cosmonaut-hero"><div className="attraction-category-wrap"><a className="attraction-category-back" href={`${homeHref}#attractions`}>Главная <span>/</span> Аттракционы</a><div className="cosmonaut-hero-grid"><div className="cosmonaut-hero-copy"><span className="eyebrow">Экстремальный аттракцион</span><h1>Космонавт</h1><p>Динамичный аттракцион для активного отдыха: кабины вращаются на 360°, чередуя перевороты с плавными покачиваниями. Подходит для тематических парков и площадок развлечений.</p><AttractionCategoryTags ride={ride}/><a className="button button-orange" href={`${homeHref}#contacts`}>Обсудить проект <Icon name="arrow"/></a></div><figure className="cosmonaut-hero-image"><img src={img('cosmonaut-hero.jpg')} alt="Аттракцион «Космонавт» с четырьмя вращающимися кабинами"/></figure></div></div></section>
+    <section className="cosmonaut-facts"><div className="attraction-category-wrap"><div className="cosmonaut-facts-grid"><article><strong>360°</strong><span>полное вращение каждой кабины</span></article><article><strong>16</strong><span>посадочных мест за сеанс</span></article><article><strong>до 320</strong><span>гостей в час</span></article><article><strong>до 6 м/с</strong><span>скорость движения</span></article></div></div></section>
+    <section className="cosmonaut-specs"><div className="attraction-category-wrap"><div className="cosmonaut-section-heading"><span className="eyebrow">Технические параметры</span><h2>Показатели для проекта и площадки</h2></div><div className="cosmonaut-specs-grid">{specs.map(([label, title, value]) => <article key={label}><span>{label}</span><h3>{title}</h3><p>{value}</p></article>)}</div></div></section>
+    <section className="cosmonaut-features"><div className="attraction-category-wrap"><div className="cosmonaut-section-heading"><span className="eyebrow">Особенности аттракциона</span><h2>Полёт с вращениями и контролем</h2></div><div className="cosmonaut-features-grid"><article><span>01</span><h3>Разная динамика движения</h3><p>Кабины совершают полные обороты, сменяя интенсивные перевороты плавными покачиваниями.</p></article><article><span>02</span><h3>Удобная посадка</h3><p>Стальная рама кабин, мягкая поролоновая обивка и ручки предусмотрены для комфорта пассажиров.</p></article><article><span>03</span><h3>Требования к пассажирам</h3><p>Аттракцион предназначен для гостей от 12 лет. Рост пассажира — от 120 см, максимальная нагрузка на одно место — 75 кг.</p></article></div><p className="cosmonaut-safety-note">Для комфортной эксплуатации производитель также отмечает расчёт ветровых нагрузок, простое обслуживание и минимальное количество критичных компонентов.</p></div></section>
+    <section className="cosmonaut-gallery"><div className="attraction-category-wrap"><div className="cosmonaut-section-heading"><span className="eyebrow">Галерея</span><h2>Аттракцион в парке</h2></div><figure className="cosmonaut-gallery-image"><img src={img('cosmonaut-detail.jpg')} alt="Кабины аттракциона «Космонавт» с декором в форме ракеты" loading="lazy"/></figure></div></section>
+    <section className="cosmonaut-cta"><div className="attraction-category-wrap"><span className="eyebrow">Следующий шаг</span><h2>Обсудим «Космонавт» для вашей площадки</h2><a className="button button-orange" href={`${homeHref}#contacts`}>Обсудить проект <Icon name="arrow"/></a></div></section>
+  </div>;
+}
+
 function AttractionDetailPage({ slug }: { slug: string }) {
   const ride = attractions.find(item => item.slug === slug);
   useEffect(() => { document.title = ride ? `${ride.title} — ГоркиLand` : 'Аттракцион не найден — ГоркиLand'; }, [ride]);
@@ -371,6 +396,7 @@ function AttractionDetailPage({ slug }: { slug: string }) {
   if (ride.slug === 'saucer') return <SaucerDetail ride={ride}/>;
   if (ride.slug === 'tilting-chain-carousel') return <TiltingChainCarouselDetail ride={ride}/>;
   if (ride.slug === 'roller-coaster') return <RollerCoasterDetail ride={ride}/>;
+  if (ride.slug === 'cosmonaut') return <CosmonautDetail ride={ride}/>;
   return <div className="attraction-detail-page"><div className="attraction-category-wrap"><a className="attraction-category-back" href={`${homeHref}#attractions`}>Главная <span>/</span> Аттракционы</a><div className="attraction-detail-layout"><div className="attraction-detail-copy"><span className="eyebrow">Аттракцион</span><h1>{ride.title}</h1><p>{ride.note}</p><span className="attraction-detail-label">Категории</span><AttractionCategoryTags ride={ride}/><a className="button button-orange" href={`${homeHref}#contacts`}>Обсудить проект <Icon name="arrow"/></a></div><figure className="attraction-detail-image"><img src={img(ride.image)} alt={ride.title}/></figure></div></div></div>;
 }
 
