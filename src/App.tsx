@@ -37,7 +37,7 @@ const attractions: Attraction[] = [
   { slug: 'chain-carousel-lift', title: 'Цепочная карусель с подъёмом', image: 'ride-chain-lift.jpg', note: 'Высотный формат цепочной карусели.', categories: ['attraction-family', 'attraction-extreme', 'attraction-sightseeing'] },
   { slug: 'observation-tower', title: 'Обзорная башня', image: 'ride-observation-tower.jpg', note: 'Вертикальный маршрут с видом на территорию парка.', categories: ['attraction-family', 'attraction-sightseeing'] },
   { slug: 'saucer', title: 'Тарелка', image: 'saucer-hero.jpg', note: 'Аттракцион с круговым движением.', categories: ['attraction-family', 'attraction-extreme'] },
-  { slug: 'tilting-chain-carousel', title: 'Цепочная карусель с наклоном', image: 'ride-tilting-chain-carousel.jpg', note: 'Цепочная карусель с наклоняемой конструкцией.', categories: ['attraction-child', 'attraction-family'] },
+  { slug: 'tilting-chain-carousel', title: 'Цепочная карусель с наклоном', image: 'tilting-carousel-hero.jpg', note: 'Цепочная карусель с наклоняемой конструкцией.', categories: ['attraction-child', 'attraction-family'] },
   { slug: 'roller-coaster', title: 'Катальные горы', image: 'ride-roller-coaster.jpg', note: 'Маршрут по рельсовой трассе с подъёмами и спусками.', categories: ['attraction-extreme'] },
   { slug: 'cosmonaut', title: 'Космонавт', image: 'ride-cosmonaut.jpg', note: 'Аттракцион «Космонавт».', categories: ['attraction-extreme'] },
   { slug: 'ship-swing', title: 'Качели Корабль', image: 'ride-ship-swing.jpg', note: 'Качели с посадочной платформой в форме корабля.', categories: ['attraction-family'] },
@@ -302,6 +302,33 @@ function SaucerDetail({ ride }: { ride: Attraction }) {
   </div>;
 }
 
+function TiltingChainCarouselDetail({ ride }: { ride: Attraction }) {
+  const photos = [
+    { image: 'tilting-carousel-night.jpg', alt: 'Цепочная карусель с наклоном в вечерней иллюминации' },
+  ];
+  const specs = [
+    ['01 / ВЫСОТА', 'Высота аттракциона', 'до 15 м'],
+    ['02 / ПЛОЩАДКА', 'Диаметр площадки', 'Ø 20 м'],
+    ['03 / ВМЕСТИМОСТЬ', 'Посадочные места', '16 / 24 / 32 человека'],
+    ['04 / ПОТОК', 'Производительность', 'до 400 человек в час'],
+    ['05 / ПОДЪЁМ', 'Высота подъёма зонта', '8,7 м'],
+    ['06 / СКОРОСТЬ', 'Скорость подъёма зонта', '0,12 м/с'],
+    ['07 / ВРАЩЕНИЕ', 'Скорость вращения', 'до 12 об/мин'],
+    ['08 / МОЩНОСТЬ', 'Потребление', '32 кВт'],
+    ['09 / ПОГОДА', 'Температура эксплуатации', 'от 0 до +45 °C'],
+    ['10 / МОНТАЖ', 'Способ установки', 'Без фундамента'],
+    ['11 / ДОСТАВКА', 'Транспортировка', '2 еврофуры длиной 13,6 м'],
+  ];
+  return <div className="attraction-detail-page tilting-carousel-page">
+    <section className="tilting-carousel-hero"><div className="attraction-category-wrap"><a className="attraction-category-back" href={`${homeHref}#attractions`}>Главная <span>/</span> Аттракционы</a><div className="tilting-carousel-hero-grid"><div className="tilting-carousel-hero-copy"><span className="eyebrow">Детский и семейный аттракцион</span><h1>Цепочная<br/>карусель<br/>с наклоном</h1><p>Универсальная карусель для парков развлечений, детских площадок и тематических пространств. Доступны динамичный вариант с наклоном и классическое исполнение без наклона.</p><AttractionCategoryTags ride={ride}/><a className="button button-orange" href={`${homeHref}#contacts`}>Обсудить проект <Icon name="arrow"/></a></div><figure className="tilting-carousel-hero-image"><img src={img('tilting-carousel-hero.jpg')} alt="Цепочная карусель с наклоном в парке"/></figure></div></div></section>
+    <section className="tilting-carousel-facts"><div className="attraction-category-wrap"><div className="tilting-carousel-facts-grid"><article><strong>до 15 м</strong><span>высота аттракциона</span></article><article><strong>16 / 24 / 32</strong><span>посадочных места</span></article><article><strong>до 400</strong><span>гостей в час</span></article><article><strong>до 12</strong><span>оборотов в минуту</span></article></div></div></section>
+    <section className="tilting-carousel-specs"><div className="attraction-category-wrap"><div className="tilting-carousel-section-heading"><span className="eyebrow">Технические параметры</span><h2>Показатели для проекта и площадки</h2><p>Данные приведены по информации производителя. Цепочные карусели доступны в исполнении с наклоном и без наклона.</p></div><div className="tilting-carousel-specs-grid">{specs.map(([label, title, value]) => <article key={label}><span>{label}</span><h3>{title}</h3><p>{value}</p></article>)}</div></div></section>
+    <section className="tilting-carousel-features"><div className="attraction-category-wrap"><div className="tilting-carousel-section-heading"><span className="eyebrow">Особенности аттракциона</span><h2>Комфортное катание и выразительный образ</h2></div><div className="tilting-carousel-features-grid"><article><span>01</span><h3>Два формата движения</h3><p>Можно выбрать динамичный наклонный вариант или универсальную карусель без наклона, исходя из аудитории и концепции площадки.</p></article><article><span>02</span><h3>Плавный ход</h3><p>Электрический привод обеспечивает мягкий старт, остановку и равномерное вращение для комфортного катания.</p></article><article><span>03</span><h3>Простота обслуживания</h3><p>Производитель отмечает надёжные приводные механизмы, учёт ветровых нагрузок и небольшое количество критичных компонентов.</p></article></div></div></section>
+    <section className="tilting-carousel-gallery"><div className="attraction-category-wrap"><div className="tilting-carousel-section-heading"><span className="eyebrow">Галерея</span><h2>Карусель в вечерней иллюминации</h2></div><div className="tilting-carousel-gallery-grid">{photos.map(photo => <figure key={photo.image}><img src={img(photo.image)} alt={photo.alt} loading="lazy"/></figure>)}</div></div></section>
+    <section className="tilting-carousel-cta"><div className="attraction-category-wrap"><span className="eyebrow">Следующий шаг</span><h2>Обсудим цепочную карусель<br/>для вашей площадки</h2><a className="button button-orange" href={`${homeHref}#contacts`}>Обсудить проект <Icon name="arrow"/></a></div></section>
+  </div>;
+}
+
 function AttractionDetailPage({ slug }: { slug: string }) {
   const ride = attractions.find(item => item.slug === slug);
   useEffect(() => { document.title = ride ? `${ride.title} — ГоркиLand` : 'Аттракцион не найден — ГоркиLand'; }, [ride]);
@@ -312,6 +339,7 @@ function AttractionDetailPage({ slug }: { slug: string }) {
   if (ride.slug === 'chain-carousel-lift') return <ChainCarouselLiftDetail ride={ride}/>;
   if (ride.slug === 'observation-tower') return <ObservationTowerDetail ride={ride}/>;
   if (ride.slug === 'saucer') return <SaucerDetail ride={ride}/>;
+  if (ride.slug === 'tilting-chain-carousel') return <TiltingChainCarouselDetail ride={ride}/>;
   return <div className="attraction-detail-page"><div className="attraction-category-wrap"><a className="attraction-category-back" href={`${homeHref}#attractions`}>Главная <span>/</span> Аттракционы</a><div className="attraction-detail-layout"><div className="attraction-detail-copy"><span className="eyebrow">Аттракцион</span><h1>{ride.title}</h1><p>{ride.note}</p><span className="attraction-detail-label">Категории</span><AttractionCategoryTags ride={ride}/><a className="button button-orange" href={`${homeHref}#contacts`}>Обсудить проект <Icon name="arrow"/></a></div><figure className="attraction-detail-image"><img src={img(ride.image)} alt={ride.title}/></figure></div></div></div>;
 }
 
