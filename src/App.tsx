@@ -40,7 +40,7 @@ const attractions: Attraction[] = [
   { slug: 'tilting-chain-carousel', title: 'Цепочная карусель с наклоном', image: 'tilting-carousel-hero.jpg', note: 'Цепочная карусель с наклоняемой конструкцией.', categories: ['attraction-child', 'attraction-family'] },
   { slug: 'roller-coaster', title: 'Катальные горы', image: 'roller-coaster-hero.jpg', note: 'Американские горки с конфигурацией трассы и уровнем динамики под задачу парка.', categories: ['attraction-family', 'attraction-extreme'] },
   { slug: 'cosmonaut', title: 'Космонавт', image: 'cosmonaut-hero.jpg', note: 'Экстремальный аттракцион с вращающимися кабинами, полными переворотами и плавными покачиваниями.', categories: ['attraction-extreme'] },
-  { slug: 'ship-swing', title: 'Качели Корабль', image: 'ride-ship-swing.jpg', note: 'Качели с посадочной платформой в форме корабля.', categories: ['attraction-family'] },
+  { slug: 'ship-swing', title: 'Качели Корабль', image: 'ship-swing-hero.jpg', note: 'Семейный маятниковый аттракцион с тематическим оформлением и несколькими вариантами вместимости.', categories: ['attraction-family'] },
   { slug: 'bench', title: 'Лавочка', image: 'ride-bench.jpg', note: 'Аттракцион «Лавочка».', categories: ['attraction-family'] },
   { slug: 'top-spin', title: 'Топ Спин', image: 'ride-top-spin.jpg', note: 'Аттракцион «Топ Спин».', categories: ['attraction-extreme'] },
 ];
@@ -384,6 +384,30 @@ function CosmonautDetail({ ride }: { ride: Attraction }) {
   </div>;
 }
 
+function ShipSwingDetail({ ride }: { ride: Attraction }) {
+  const specs = [
+    ['01 / ВЫСОТА', 'Варианты высоты', '9 / 12 / 14 м'],
+    ['02 / ПЛОЩАДКА', 'Размер площадки', '12 × 19 м'],
+    ['03 / ВМЕСТИМОСТЬ', 'Посадочные места', '16 / 24 / 40'],
+    ['04 / ПОТОК', 'Производительность', 'до 480 человек в час'],
+    ['05 / ДВИЖЕНИЕ', 'Угол раскачивания', '120°'],
+    ['06 / ПОДВЕС', 'Высота подвеса гондолы', 'от 7,5 м'],
+    ['07 / СЕАНС', 'Продолжительность', '5 минут'],
+    ['08 / МОЩНОСТЬ', 'Мощность электродвигателей', 'до 55 кВт'],
+    ['09 / ПОГОДА', 'Температура эксплуатации', 'от 0 до +45 °C'],
+    ['10 / МОНТАЖ', 'Способ установки', 'Без фундамента'],
+    ['11 / ДОСТАВКА', 'Транспортировка', '4 еврофуры длиной 13,6 м'],
+  ];
+  return <div className="attraction-detail-page ship-swing-page">
+    <section className="ship-swing-hero"><div className="attraction-category-wrap"><a className="attraction-category-back" href={`${homeHref}#attractions`}>Главная <span>/</span> Аттракционы</a><div className="ship-swing-hero-grid"><div className="ship-swing-hero-copy"><span className="eyebrow">Семейный аттракцион</span><h1>Качели<br/>Корабль</h1><p>Корабль викингов или пиратский галеон — маятниковые качели станут ярким тематическим акцентом парка. Доступны несколько вариантов высоты и вместимости.</p><AttractionCategoryTags ride={ride}/><a className="button button-orange" href={`${homeHref}#contacts`}>Обсудить проект <Icon name="arrow"/></a></div><figure className="ship-swing-hero-image"><img src={img('ship-swing-hero.jpg')} alt="Тематические качели Корабль в вечернем парке"/></figure></div></div></section>
+    <section className="ship-swing-facts"><div className="attraction-category-wrap"><div className="ship-swing-facts-grid"><article><strong>9 / 12 / 14 м</strong><span>варианты высоты аттракциона</span></article><article><strong>16 / 24 / 40</strong><span>посадочных мест</span></article><article><strong>до 480</strong><span>гостей в час</span></article><article><strong>120°</strong><span>угол раскачивания</span></article></div></div></section>
+    <section className="ship-swing-specs"><div className="attraction-category-wrap"><div className="ship-swing-section-heading"><span className="eyebrow">Технические параметры</span><h2>Вариант под масштаб парка</h2><p>Показатели приведены для вариантов качелей «Корабль» с разной высотой и вместимостью.</p></div><div className="ship-swing-specs-grid">{specs.map(([label, title, value]) => <article key={label}><span>{label}</span><h3>{title}</h3><p>{value}</p></article>)}</div></div></section>
+    <section className="ship-swing-features"><div className="attraction-category-wrap"><div className="ship-swing-section-heading"><span className="eyebrow">Особенности аттракциона</span><h2>Тематический образ и продуманная посадка</h2></div><div className="ship-swing-features-grid"><article><span>01</span><h3>Дизайн под концепцию парка</h3><p>Оформление можно адаптировать под тематику проекта: пиратский корабль, корабль викингов и другие образы.</p></article><article><span>02</span><h3>Комфорт пассажиров</h3><p>Сиденья спроектированы для удобной посадки, кресла оснащены плечевой системой фиксации.</p></article><article><span>03</span><h3>Проектирование под площадку</h3><p>Компьютерное моделирование помогает оценить внешний вид и технические параметры, а также совместимость с инфраструктурой.</p></article></div></div></section>
+    <section className="ship-swing-gallery"><div className="attraction-category-wrap"><div className="ship-swing-section-heading"><span className="eyebrow">Галерея</span><h2>Качели в оформлении викингов</h2></div><figure className="ship-swing-gallery-image"><img src={img('ship-swing-evening.jpg')} alt="Качели Корабль в тематическом оформлении викингов" loading="lazy"/></figure></div></section>
+    <section className="ship-swing-cta"><div className="attraction-category-wrap"><span className="eyebrow">Следующий шаг</span><h2>Обсудим качели «Корабль» для вашей площадки</h2><a className="button button-orange" href={`${homeHref}#contacts`}>Обсудить проект <Icon name="arrow"/></a></div></section>
+  </div>;
+}
+
 function AttractionDetailPage({ slug }: { slug: string }) {
   const ride = attractions.find(item => item.slug === slug);
   useEffect(() => { document.title = ride ? `${ride.title} — ГоркиLand` : 'Аттракцион не найден — ГоркиLand'; }, [ride]);
@@ -397,6 +421,7 @@ function AttractionDetailPage({ slug }: { slug: string }) {
   if (ride.slug === 'tilting-chain-carousel') return <TiltingChainCarouselDetail ride={ride}/>;
   if (ride.slug === 'roller-coaster') return <RollerCoasterDetail ride={ride}/>;
   if (ride.slug === 'cosmonaut') return <CosmonautDetail ride={ride}/>;
+  if (ride.slug === 'ship-swing') return <ShipSwingDetail ride={ride}/>;
   return <div className="attraction-detail-page"><div className="attraction-category-wrap"><a className="attraction-category-back" href={`${homeHref}#attractions`}>Главная <span>/</span> Аттракционы</a><div className="attraction-detail-layout"><div className="attraction-detail-copy"><span className="eyebrow">Аттракцион</span><h1>{ride.title}</h1><p>{ride.note}</p><span className="attraction-detail-label">Категории</span><AttractionCategoryTags ride={ride}/><a className="button button-orange" href={`${homeHref}#contacts`}>Обсудить проект <Icon name="arrow"/></a></div><figure className="attraction-detail-image"><img src={img(ride.image)} alt={ride.title}/></figure></div></div></div>;
 }
 
