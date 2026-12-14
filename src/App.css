@@ -1651,3 +1651,4 @@
 
 .category-nav-section{padding:clamp(36px,6vh,72px) 6.25vw clamp(56px,8vh,96px);background:#fff}
 @media(max-width:760px){.category-nav-section{padding:36px 20px 56px}}
+.attraction-category-links{border-radius:clamp(32px,5vw,100px);overflow:hidden}

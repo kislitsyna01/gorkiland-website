@@ -118,7 +118,7 @@ function SectionHeading({ eyebrow, title, description }: { eyebrow?: string; tit
 
 function CategoryIcon({ name }: { name: typeof attractionCategories[number]['icon'] }) {
   const common = { width: 42, height: 42, viewBox: '0 0 48 48', fill: 'none', stroke: 'currentColor', strokeWidth: 1.7, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const, 'aria-hidden': true as const };
-  if (name === 'child') return <svg {...common}><circle cx="24" cy="10" r="4"/><path d="M24 15v12m-8-7 8 4 8-4m-8 7-7 12m7-12 8 12M9 39h30"/><path d="M6 24h4m28 0h4"/></svg>;
+  if (name === 'child') return <svg {...common}><g strokeWidth="2.8"><circle cx="14" cy="11" r="5" fill="currentColor" stroke="none"/><path d="M14 18v14M11 21 4 17m10 7 9-7M14 32 7 42m7-10 2 10"/><circle cx="34" cy="11" r="5" fill="currentColor" stroke="none"/><path d="M34 18v14m3-11 7-4m-10 7-9-7m9 15 7 10m-7-10-2 10"/></g></svg>;
   if (name === 'family') return <svg {...common}><circle cx="17" cy="13" r="4"/><circle cx="31" cy="13" r="4"/><path d="M17 18v12m-7-7 7 3 7-3m7-5v12m-7-7 7 3 7-3M17 30l-7 9m7-9 5 9m9-9-5 9m5-9 5 9"/></svg>;
   if (name === 'extreme') return <svg {...common}><path d="M8 39h32M12 39l5-25h14l5 25M17 14l14 25M31 14 17 39"/><circle cx="24" cy="10" r="4"/><path d="M7 8l3 3m31-3-3 3"/></svg>;
   return <svg {...common}><circle cx="24" cy="24" r="4"/><circle cx="24" cy="24" r="13"/><path d="M24 11V5m0 38v-6M11 24H5m38 0h-6M15 15l-4-4m26 26-4-4m0-18 4-4M11 37l4-4"/><path d="M20 24h8m-4-4v8"/></svg>;
