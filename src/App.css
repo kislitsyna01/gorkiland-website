@@ -1648,3 +1648,6 @@
  .nav-pill{padding:7px 12px 7px 6px}
  .nav-logo{flex-basis:clamp(116px,38vw,148px)}
 }
+
+.category-nav-section{padding:0 6.25vw clamp(56px,8vh,96px);background:#fff}
+@media(max-width:760px){.category-nav-section{padding:0 20px 56px}}
