@@ -1390,7 +1390,7 @@
 @media(prefers-reduced-motion:reduce){.fiberglass-promo-content .button,.fiberglass-question>a svg{transition:none}}
 
 /* Keep the floating navigation within the verified brand palette. */
-.nav-pill{background:rgba(31,31,31,.58);border-color:rgba(255,255,255,.38)}
+.nav-pill{background:rgba(31,31,31,.36);border-color:rgba(255,255,255,.38)}
 @media(min-width:901px){
  .nav-pill{width:min(67vw,1280px);min-width:0;height:72px;min-height:72px;padding:0 clamp(26px,5.8vw,62px)}
  .nav-logo{flex:0 0 clamp(150px,17vw,220px)}
