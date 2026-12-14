@@ -101,7 +101,7 @@ function Hero() {
     }, title);
     return () => ctx.revert();
   }, []);
-  return <section className="hero" id="top" ref={title} aria-labelledby="hero-title"><div className="hero-image" style={{ backgroundImage: `url("${img('IMG_7870.jpg')}")` }} role="img" aria-label="Аттракцион ГоркиLand на фоне голубого неба"/><div className="hero-wash"/><div className="hero-layout"><div className="hero-copy hero-copy-left"><h1 id="hero-title" className="hero-title"><span className="hero-title-line">Создаём аттракционы,</span><span className="hero-title-line">которые становятся</span><span className="hero-title-line">центром парка</span></h1></div></div></section>;
+  return <section className="hero" id="top" ref={title} aria-labelledby="hero-title"><div className="hero-image" style={{ backgroundImage: `url("${img('hero-wide-4k.jpg')}")` }} role="img" aria-label="Аттракцион ГоркиLand на фоне голубого неба"/><div className="hero-wash"/><div className="hero-layout"><div className="hero-copy hero-copy-left"><h1 id="hero-title" className="hero-title"><span className="hero-title-line">Создаём аттракционы,</span><span className="hero-title-line">которые становятся</span><span className="hero-title-line">центром парка</span></h1></div></div></section>;
 }
 
 function SectionHeading({ eyebrow, title, description }: { eyebrow?: string; title: ReactNode; description?: ReactNode }) { return <div className="section-heading"><div>{eyebrow && <span className="eyebrow">{eyebrow}</span>}<h2>{title}</h2></div>{description && <p>{description}</p>}</div>; }
