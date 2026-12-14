@@ -757,5 +757,5 @@ export default function App() {
   if (newsPage) return <><Header page="news"/><main id="main"><NewsArchivePage/><Contacts/></main></>;
   if (attractionDetailPage) return <><Header/><main id="main"><AttractionDetailPage slug={attractionSlug}/><Contacts/></main></>;
   if (isAttractionCategoryPage && attractionCategorySlug) return <><Header/><main id="main"><AttractionCategoryPage slug={attractionCategorySlug}/><Contacts/></main></>;
-  return <><Header/><main id="main"><Hero/><CategoryNavigation/><News/><Geography/><Production/><Partners/><Parks/><FiberglassPromo/><Contacts/></main></>;
+  return <><Header/><main id="main"><Hero/><CategoryNavigation/><Production/><Parks/><FiberglassPromo/><Geography/><Partners/><News/><Contacts/></main></>;
 }
