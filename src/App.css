@@ -947,8 +947,9 @@
 .attraction-category-links a{min-height:112px;padding:20px clamp(14px,2vw,30px);display:grid;grid-template-columns:44px 1fr 20px;align-items:center;gap:14px;color:#1f1f1f;text-decoration:none;border-right:1px solid #d5d5d5;transition:background .22s ease,color .22s ease}
 .attraction-category-links a:first-child{border-left:1px solid #d5d5d5}
 .attraction-category-links a:hover,.attraction-category-links a:focus-visible{background:#e7441a;color:#fff;outline:none}
-.attraction-category-links a>svg:first-child{color:#e7441a}
-.attraction-category-links a:hover>svg:first-child,.attraction-category-links a:focus-visible>svg:first-child,.attraction-category-links a:hover>svg:last-child,.attraction-category-links a:focus-visible>svg:last-child{color:#fff}
+.attraction-category-links a>.category-icon{width:42px;height:42px;object-fit:contain}
+.attraction-category-links a:hover>.category-icon,.attraction-category-links a:focus-visible>.category-icon{filter:brightness(0) invert(1)}
+.attraction-category-links a:hover>svg:last-child,.attraction-category-links a:focus-visible>svg:last-child{color:#fff}
 .attraction-category-links a>span{font-size:clamp(13px,1.15vw,17px);font-weight:600;line-height:1.2}
 .attraction-category-links a>svg:last-child{width:18px;height:18px;color:#e7441a;transition:transform .22s ease}
 .attraction-category-links a:hover>svg:last-child,.attraction-category-links a:focus-visible>svg:last-child{transform:translateX(4px)}
@@ -959,7 +960,7 @@
 .attraction-category-page .eyebrow{display:block;color:#a9a9a9;margin-bottom:20px}
 .attraction-category-page h1{max-width:1100px;margin:0 0 48px;font-size:clamp(54px,9vw,132px);line-height:.92;letter-spacing:-.055em}
 .attraction-category-page .text-link{color:#fff}
-@media(max-width:900px){.attraction-category-links a{grid-template-columns:36px 1fr 16px;gap:10px;padding-inline:14px}.attraction-category-links a>svg:first-child{width:34px;height:34px}}
+@media(max-width:900px){.attraction-category-links a{grid-template-columns:36px 1fr 16px;gap:10px;padding-inline:14px}.attraction-category-links a>.category-icon{width:34px;height:34px}}
 .attraction-collection-hero,.attraction-detail-page{background:#1f1f1f;color:#fff}
 .attraction-collection-hero{padding:clamp(132px,19vh,220px) 6.25vw clamp(48px,7vh,88px)}
 .attraction-category-wrap{width:100%;max-width:1600px;margin:0 auto}

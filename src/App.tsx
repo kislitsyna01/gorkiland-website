@@ -23,10 +23,10 @@ const fiberglassHref = `${homeHref}?page=stekloplastik`;
 const newsHref = `${homeHref}?page=novosti`;
 const companyHref = `${homeHref}?page=about`;
 const attractionCategories = [
-  { slug: 'attraction-child', title: 'Детские аттракционы', icon: 'child', description: 'Аттракционы для юных гостей парка и их первого знакомства с яркими впечатлениями.' },
-  { slug: 'attraction-family', title: 'Семейные аттракционы', icon: 'family', description: 'Форматы, которые помогают гостям разного возраста отдыхать вместе.' },
-  { slug: 'attraction-extreme', title: 'Экстремальные аттракционы', icon: 'extreme', description: 'Динамичные аттракционы для тех, кто ищет скорость, высоту и сильные эмоции.' },
-  { slug: 'attraction-sightseeing', title: 'Обзорные аттракционы', icon: 'view', description: 'Аттракционы, с которых можно увидеть парк с высоты и посмотреть на него по-новому.' },
+  { slug: 'attraction-child', title: 'Детские аттракционы', icon: 'category-child.svg', description: 'Аттракционы для юных гостей парка и их первого знакомства с яркими впечатлениями.' },
+  { slug: 'attraction-family', title: 'Семейные аттракционы', icon: 'category-family.svg', description: 'Форматы, которые помогают гостям разного возраста отдыхать вместе.' },
+  { slug: 'attraction-extreme', title: 'Экстремальные аттракционы', icon: 'category-extreme.svg', description: 'Динамичные аттракционы для тех, кто ищет скорость, высоту и сильные эмоции.' },
+  { slug: 'attraction-sightseeing', title: 'Обзорные аттракционы', icon: 'category-sightseeing.svg', description: 'Аттракционы, с которых можно увидеть парк с высоты и посмотреть на него по-новому.' },
 ] as const;
 
 type Attraction = { slug: string; title: string; image: string; note: string; categories: string[] };
@@ -107,11 +107,7 @@ function Hero() {
 function SectionHeading({ eyebrow, title, description }: { eyebrow?: string; title: ReactNode; description?: ReactNode }) { return <div className="section-heading"><div>{eyebrow && <span className="eyebrow">{eyebrow}</span>}<h2>{title}</h2></div>{description && <p>{description}</p>}</div>; }
 
 function CategoryIcon({ name }: { name: typeof attractionCategories[number]['icon'] }) {
-  const common = { width: 42, height: 42, viewBox: '0 0 48 48', fill: 'none', stroke: 'currentColor', strokeWidth: 1.7, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const, 'aria-hidden': true as const };
-  if (name === 'child') return <svg {...common}><g strokeWidth="2.8"><circle cx="14" cy="11" r="5" fill="currentColor" stroke="none"/><path d="M14 18v14M11 21 4 17m10 7 9-7M14 32 7 42m7-10 2 10"/><circle cx="34" cy="11" r="5" fill="currentColor" stroke="none"/><path d="M34 18v14m3-11 7-4m-10 7-9-7m9 15 7 10m-7-10-2 10"/></g></svg>;
-  if (name === 'family') return <svg {...common}><circle cx="17" cy="13" r="4"/><circle cx="31" cy="13" r="4"/><path d="M17 18v12m-7-7 7 3 7-3m7-5v12m-7-7 7 3 7-3M17 30l-7 9m7-9 5 9m9-9-5 9m5-9 5 9"/></svg>;
-  if (name === 'extreme') return <svg {...common}><path d="M8 39h32M12 39l5-25h14l5 25M17 14l14 25M31 14 17 39"/><circle cx="24" cy="10" r="4"/><path d="M7 8l3 3m31-3-3 3"/></svg>;
-  return <svg {...common}><circle cx="24" cy="24" r="4"/><circle cx="24" cy="24" r="13"/><path d="M24 11V5m0 38v-6M11 24H5m38 0h-6M15 15l-4-4m26 26-4-4m0-18 4-4M11 37l4-4"/><path d="M20 24h8m-4-4v8"/></svg>;
+  return <img className="category-icon" src={img(name)} alt="" aria-hidden="true" />;
 }
 
 function CategoryNavigation() {
