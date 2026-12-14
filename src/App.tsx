@@ -51,15 +51,6 @@ const news = [
   { date: '20 июня 2026', title: 'В парке «Орион» на ВДНХ открылись новые аттракционы', text: 'Команда ГоркиLand произвела и установила новые аттракционы для тематического парка.', image: 'news-event.png', url: 'https://gorkiland.ru/novosti' },
 ];
 
-const projects = [
-  { city: 'Владивосток', park: 'Минный городок', detail: 'Колесо обозрения · 55 м · открыто в 2026', coords: [131.8855, 43.1155], image: 'колесо-обозрения.jpg' },
-  { city: 'Москва', park: 'Орион · ВДНХ', detail: 'Гигантские качели 360° · Цепочная карусель', coords: [37.64, 55.83], image: 'цепочная-карусель.jpg' },
-  { city: 'Химки', park: 'Сказочный бор', detail: 'Семейный аттракцион «Колобок»', coords: [37.43, 55.89], image: 'project-kolobok.jpg' },
-  { city: 'Москва', park: 'Парк «Сказка»', detail: 'Колесо обозрения · 50 м', coords: [37.41, 55.69], image: 'колесо-обозрения.jpg' },
-  { city: 'Киров', park: 'Новый проект', detail: 'Гигантские качели 360° · готов к установке', coords: [49.66, 58.60], image: 'качели-с-переворотом-360.jpg' },
-  { city: 'Губаха', park: 'Кластер Губаха', detail: 'Обзорная башня · проект', coords: [57.55, 58.84], image: 'обзорная-башня.jpg' },
-];
-
 const partners = ['ParkSeason Expo', 'Парк «Орион», ВДНХ', 'Парк «Сказочный бор»', 'Парк «Минный городок»', 'РАППА', 'САПИР', 'Парки Ижевска', 'Парк «Сказка»', 'Парк Горького', 'Сити Молл', 'Парковая инфраструктура', '«Седьмое небо»'];
 
 const usefulArticles = [
@@ -531,9 +522,7 @@ function UsefulPage() {
 
 type Topology = { objects: { countries: { type: string; geometries: unknown[] } } };
 function Geography() {
-  const [selected, setSelected] = useState(0);
   const [activePointId, setActivePointId] = useState<number | null>(null);
-  const [filter, setFilter] = useState('Все проекты');
   const mapRef = useRef<SVGSVGElement>(null);
   const zoomMap = useCallback((factor: number, clientX?: number, clientY?: number) => {
     const map = mapRef.current;
@@ -571,14 +560,10 @@ function Geography() {
   }, []);
   const projection = useMemo(() => geoNaturalEarth1().fitExtent([[12, 18], [988, 502]], worldMap), [worldMap]);
   const path = useMemo(() => geoPath(projection), [projection]);
-  const filtered = filter === 'Все проекты' ? projects : projects.filter(p => p.detail.toLowerCase().includes(filter.toLowerCase()));
   const projectPointIds = [71, 70, 72, 47, 73, 3];
   const activePoint = projectMapPoints.find(point => point.id === activePointId);
-  const selectProject = (index: number) => { setSelected(index); setActivePointId(projectPointIds[index]); };
   const selectMapPoint = (pointId: number) => {
     setActivePointId(pointId);
-    const projectIndex = projectPointIds.indexOf(pointId);
-    setSelected(projectIndex);
   };
   useEffect(() => {
     const map = mapRef.current;
@@ -662,12 +647,47 @@ function Geography() {
       map.removeEventListener('pointercancel', onPointerUp);
     };
   }, [resetMap, zoomMap]);
-  const changeFilter = (nextFilter: string) => {
-    setFilter(nextFilter);
-    const nextProjects = nextFilter === 'Все проекты' ? projects : projects.filter(p => p.detail.toLowerCase().includes(nextFilter.toLowerCase()));
-    if (!nextProjects.some(p => projects.indexOf(p) === selected) && nextProjects[0]) selectProject(projects.indexOf(nextProjects[0]));
-  };
-  return <section className="section geography-section" id="geography"><div className="section-wrap"><SectionHeading title="География проектов"/><div className="geo-layout"><div className="map-panel"><div className="map-controls"><span>Карта проектов</span><div className="map-actions"><select aria-label="Фильтр проектов" value={filter} onChange={e => changeFilter(e.target.value)}><option>Все проекты</option><option>открыто</option><option>установке</option></select><button type="button" aria-label="Приблизить карту" onClick={() => zoomMap(0.8)}>+</button><button type="button" aria-label="Отдалить карту" onClick={() => zoomMap(1.25)}>−</button><button type="button" aria-label="Сбросить масштаб карты" onClick={() => { setActivePointId(null); resetMap(); }}>Сброс</button></div></div><svg ref={mapRef} className="russia-map" viewBox="0 0 1000 520" role="group" tabIndex={0} aria-label="Интерактивная карта мира. Колёсико мыши приближает карту к курсору; клавиши плюс и минус меняют масштаб, ноль сбрасывает." aria-describedby="map-help"><defs><pattern id="mapdots" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#d4d4d4"/></pattern></defs>{worldMap && <path d={path(worldMap) || ''} fill="url(#mapdots)" stroke="#b8b8b8" strokeWidth="1.4" aria-hidden="true"/>}{projectMapPoints.map(point => { const xy = projection(point.coords); if (!xy) return null; const projectIndex = projectPointIds.indexOf(point.id); const isActive = activePointId === point.id; return <g key={point.id} className={`map-pin ${isActive ? 'active' : ''}`} transform={`translate(${xy[0]},${xy[1]})`} onClick={() => selectMapPoint(point.id)} role="button" tabIndex={0} aria-pressed={isActive} aria-label={point.description.replace(' | ', ', ')} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectMapPoint(point.id); } }}><circle className="pin-halo" r={projectIndex >= 0 ? 14 : 8}/><circle className="pin-dot" r={projectIndex >= 0 ? 5 : 3}/></g>; })}{activePoint && (() => { const xy = projection(activePoint.coords); if (!xy) return null; const [title, address = ''] = activePoint.description.split(' | '); return <g className="map-balloon" aria-label={`${title}. ${address}`}><foreignObject x={xy[0] - 240} y={xy[1] - 135} width="480" height="84"><div className="map-balloon-card"><span>{title}</span>{address && <span>{address}</span>}</div></foreignObject><g className="map-balloon-close" role="button" tabIndex={0} aria-label="Закрыть адрес" onClick={() => setActivePointId(null)} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setActivePointId(null); } }} transform={`translate(${xy[0] + 220},${xy[1] - 116})`}><circle r="13"/><path d="m-5 -5 10 10m0-10-10 10"/></g></g>; })()}</svg><span id="map-help" className="sr-only">Для масштабирования используйте колесо мыши, кнопки плюс и минус или клавиши плюс и минус.</span><div className="map-caption"><span><i/> Проекты ГоркиLand</span><span>Наведите на точку, чтобы узнать о проекте</span></div></div><div className="project-list"><div className="project-list-top"><span>Города и проекты</span></div>{filtered.map(p => { const idx = projects.indexOf(p); return <button key={p.park} onClick={() => selectProject(idx)} className={`project-row ${idx === selected ? 'active' : ''}`} aria-pressed={idx === selected}><span className="project-city">{p.city}</span><span className="project-place">{p.park}<small>{p.detail}</small></span><Icon name="arrow"/>{idx === selected && <span className="project-photo"><img src={img(p.image)} alt={`Аттракцион проекта ${p.park}`} loading="lazy"/></span>}</button>; })}<a className="text-link" href="https://gorkiland.ru/novosti" target="_blank" rel="noreferrer">Подробнее о проектах <Icon name="arrow"/></a></div></div></div></section>;
+  return <section className="section geography-section" id="geography">
+    <div className="section-wrap">
+      <SectionHeading title="География проектов"/>
+      <div className="geo-layout">
+        <div className="map-panel">
+          <div className="map-controls">
+            <span>Карта проектов</span>
+            <div className="map-actions">
+              <button type="button" aria-label="Приблизить карту" onClick={() => zoomMap(0.8)}>+</button>
+              <button type="button" aria-label="Отдалить карту" onClick={() => zoomMap(1.25)}>−</button>
+              <button type="button" aria-label="Сбросить масштаб карты" onClick={() => { setActivePointId(null); resetMap(); }}>Сброс</button>
+            </div>
+          </div>
+          <svg ref={mapRef} className="russia-map" viewBox="0 0 1000 520" role="group" tabIndex={0} aria-label="Интерактивная карта мира. Нажмите на точку, чтобы открыть информацию об аттракционе. Колёсико мыши и кнопки приближают карту; клавиши плюс и минус меняют масштаб, ноль сбрасывает." aria-describedby="map-help">
+            <defs><pattern id="mapdots" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#d4d4d4"/></pattern></defs>
+            {worldMap && <path d={path(worldMap) || ''} fill="url(#mapdots)" stroke="#b8b8b8" strokeWidth="1.4" aria-hidden="true"/>}
+            {projectMapPoints.map(point => {
+              const xy = projection(point.coords);
+              if (!xy) return null;
+              const isFeatured = projectPointIds.includes(point.id);
+              const isActive = activePointId === point.id;
+              return <g key={point.id} className={`map-pin ${isActive ? 'active' : ''}`} transform={`translate(${xy[0]},${xy[1]})`} onClick={() => selectMapPoint(point.id)} role="button" tabIndex={0} aria-pressed={isActive} aria-label={point.description.replace(' | ', ', ')} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectMapPoint(point.id); } }}><circle className="pin-halo" r={isFeatured ? 14 : 8}/><circle className="pin-dot" r={isFeatured ? 5 : 3}/></g>;
+            })}
+            {activePoint && (() => {
+              const xy = projection(activePoint.coords);
+              if (!xy) return null;
+              const [title, address = ''] = activePoint.description.split(' | ');
+              return <g className="map-balloon" aria-label={`${title}. ${address}`}>
+                <foreignObject x={xy[0] - 240} y={xy[1] - 135} width="480" height="84">
+                  <div className="map-balloon-card"><span>{title}</span>{address && <span>{address}</span>}</div>
+                </foreignObject>
+                <g className="map-balloon-close" role="button" tabIndex={0} aria-label="Закрыть адрес" onClick={() => setActivePointId(null)} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setActivePointId(null); } }} transform={`translate(${xy[0] + 220},${xy[1] - 116})`}><circle r="13"/><path d="m-5 -5 10 10m0-10-10 10"/></g>
+              </g>;
+            })()}
+          </svg>
+          <span id="map-help" className="sr-only">Для масштабирования используйте колесо мыши, кнопки плюс и минус или клавиши плюс и минус.</span>
+          <div className="map-caption"><span><i/> Проекты ГоркиLand</span><span>Нажмите на точку, чтобы посмотреть аттракцион и адрес</span></div>
+        </div>
+      </div>
+    </div>
+  </section>;
 }
 
 function Production() { return <section className="production-section" id="production"><div className="production-image"><img src={img('laser-cutting.jpg')} alt="Лазерная резка металлической детали на производстве ГоркиLand" loading="lazy"/></div><div className="production-overlay"/><div className="production-content"><h2>Каждая деталь<br/>работает на<br/>впечатление</h2><p>Покажем, как идея проходит путь<br/>до готовой конструкции.</p><a className="button button-orange" href="#contacts">Записаться на экскурсию <Icon name="arrow"/></a></div></section>; }

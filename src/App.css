@@ -1652,3 +1652,24 @@
 .category-nav-section{padding:clamp(36px,6vh,72px) 6.25vw clamp(56px,8vh,96px);background:#fff}
 @media(max-width:760px){.category-nav-section{padding:36px 20px 56px}}
 .attraction-category-links{border-radius:clamp(32px,5vw,100px);overflow:hidden}
+
+/* Light, full-width project map with details revealed only for a selected point. */
+.geography-section{display:block;min-height:0;padding:clamp(72px,9vw,136px) 0;background:#f4f4f4;color:#1f1f1f}
+.geography-section .section-heading>p{color:#626262}
+.geography-section .eyebrow{color:#e7441a}
+.geo-layout{grid-template-columns:minmax(0,1fr);gap:0;width:100%}
+.map-panel{width:100%}
+.map-controls{color:#575757}
+.map-actions button{border-color:#c9c9c9;background:#fff;color:#1f1f1f}
+.map-actions button:hover,.map-actions button:focus-visible{border-color:#e7441a;color:#e7441a}
+.russia-map{display:block;width:100%;height:auto;min-height:0;aspect-ratio:1000/520;margin:14px 0 0}
+.russia-map defs circle{fill:#c8c8c8}
+.map-caption{border-color:#d5d5d5;color:#777}
+.map-caption span:first-child{color:#343434}
+@media(max-width:760px){
+ .geography-section{padding:72px 0}
+ .geo-layout{grid-template-columns:minmax(0,1fr);gap:0}
+ .russia-map{height:auto;min-height:0}
+ .map-caption{gap:10px;flex-wrap:wrap}
+ .map-caption span:last-child{margin-left:0;text-align:left}
+}
