@@ -1621,3 +1621,14 @@
  .hero-copy-left .hero-title-line{width:auto;max-width:100%;font-size:clamp(25px,7vw,42px);line-height:1.06;letter-spacing:-.02em;white-space:normal}
  .hero-copy-left .hero-title-line::after{content:none}
 }
+
+/* Anchor the hero headline over a darkened lower edge of the image. */
+.hero-wash{background:linear-gradient(0deg,rgba(31,31,31,.78) 0%,rgba(31,31,31,.5) 25%,rgba(31,31,31,0) 62%)}
+.hero-layout{display:flex;align-items:flex-end;padding:0 8.9vw 8vh}
+.hero-copy-left{align-self:auto}
+.hero-copy-left .hero-title-line{color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.24)}
+@media(max-width:900px){.hero-layout{padding:0 6vw 8vh}}
+@media(max-width:760px){
+ .hero-layout{display:block;padding:0;height:100%}
+ .hero-copy-left{position:absolute;top:auto;bottom:9vh;left:5vw;width:90%;margin:0;transform:none}
+}
