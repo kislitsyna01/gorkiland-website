@@ -1732,3 +1732,17 @@
  .hero-title>.hero-copy-right{text-align:right}
  .hero-title .hero-title-line{font-size:clamp(24px,7vw,38px);line-height:1.04}
 }
+
+/* Keep the split headline aligned at the top and inside the header's width. */
+.hero-wash{background:transparent}
+.hero-layout{display:block;width:min(67vw,1280px);max-width:1280px;height:100%;margin:0 auto;padding:25.2vh 0 0}
+.hero-title{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:clamp(12px,2vw,28px)}
+.hero-title>.hero-copy-left,.hero-title>.hero-copy-right{align-self:start}
+.hero-title .hero-title-line{font-size:clamp(28px,4.2vw,58px);line-height:.98}
+@media(min-width:761px) and (max-width:900px){.hero-layout{width:min(67vw,680px)}}
+@media(max-width:760px){
+ .hero-layout{display:block;width:calc(100vw - 28px);padding:25.2vh 0 0}
+ .hero-title{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+ .hero-title .hero-title-line{font-size:clamp(15px,4.5vw,30px);line-height:1.04}
+}
+@media(max-width:390px){.hero-layout{width:calc(100vw - 24px)}}
