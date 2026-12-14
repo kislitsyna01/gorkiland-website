@@ -1663,17 +1663,15 @@
 .map-actions button{border-color:#c9c9c9;background:#fff;color:#1f1f1f}
 
 /* A direct, tappable phone contact in the floating header. */
-.nav-phone{flex:none;color:#fff;text-decoration:none;font-size:clamp(12px,.95vw,15px);font-weight:600;letter-spacing:.015em;white-space:nowrap;transition:color .2s ease}
+.nav-tools .nav-phone{flex:none;color:#fff;text-decoration:none;font-size:clamp(12px,.95vw,15px);font-weight:600;letter-spacing:.015em;white-space:nowrap;transition:color .2s ease}
 .nav-phone:hover,.nav-phone:focus-visible{color:#e7441a}
 .nav-phone:focus-visible{outline:2px solid #e7441a;outline-offset:4px;border-radius:2px}
 @media(max-width:760px){
- .nav-phone{font-size:11px;letter-spacing:0;margin-inline:auto}
- .nav-logo{flex:0 0 clamp(104px,30vw,126px)}
- .nav-tools{gap:6px}
+ .nav-tools .nav-phone{font-size:11px;letter-spacing:0}
+ .nav-tools{gap:clamp(4px,1vw,8px)}
 }
 @media(max-width:390px){
- .nav-phone{font-size:10px}
- .nav-logo{flex-basis:clamp(96px,29vw,112px)}
+ .nav-tools .nav-phone{font-size:10px}
  .nav-tools{gap:3px}
 }
 .map-actions button:hover,.map-actions button:focus-visible{border-color:#e7441a;color:#e7441a}
