@@ -1649,5 +1649,5 @@
  .nav-logo{flex-basis:clamp(116px,38vw,148px)}
 }
 
-.category-nav-section{padding:0 6.25vw clamp(56px,8vh,96px);background:#fff}
-@media(max-width:760px){.category-nav-section{padding:0 20px 56px}}
+.category-nav-section{padding:clamp(36px,6vh,72px) 6.25vw clamp(56px,8vh,96px);background:#fff}
+@media(max-width:760px){.category-nav-section{padding:36px 20px 56px}}
