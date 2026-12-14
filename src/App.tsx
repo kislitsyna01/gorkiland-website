@@ -125,7 +125,7 @@ function CategoryIcon({ name }: { name: typeof attractionCategories[number]['ico
 }
 
 function CategoryNavigation() {
-  return <section className="category-nav-section"><nav className="attraction-category-links" aria-label="Категории аттракционов">{attractionCategories.map(category => <a key={category.slug} href={`${homeHref}?page=${category.slug}`}><CategoryIcon name={category.icon}/><span>{category.title}</span><Icon name="arrow"/></a>)}</nav></section>;
+  return <section className="category-nav-section" id="attractions"><nav className="attraction-category-links" aria-label="Категории аттракционов">{attractionCategories.map(category => <a key={category.slug} href={`${homeHref}?page=${category.slug}`}><CategoryIcon name={category.icon}/><span>{category.title}</span><Icon name="arrow"/></a>)}</nav></section>;
 }
 
 const attractionPageHref = (slug: string) => `${homeHref}?page=attraction&ride=${encodeURIComponent(slug)}`;
@@ -506,10 +506,6 @@ function CompanyPage() {
   </div>;
 }
 
-function Attractions() {
-  return <section className="section attractions-section" id="attractions"><div className="section-wrap"><SectionHeading eyebrow="Каталог решений" title="Аттракционы"/><div className="attraction-grid">{attractions.map((ride, index) => <AttractionCard key={ride.slug} ride={ride} index={index}/>)}</div><div className="catalog-foot"><span>Выберите аттракцион, чтобы узнать больше</span></div></div></section>;
-}
-
 function News() { return <section className="section news-section" id="news"><div className="section-wrap"><SectionHeading eyebrow="События и проекты" title={<>Новости производства<br/>и парков</>} description="Что происходит на площадках и в парках, где работают аттракционы ГоркиLand."/><div className="news-grid">{news.map((item, i) => <article className={`news-card news-${i + 1}`} key={item.title}><a href={item.url} target="_blank" rel="noreferrer" className="news-image" aria-label={`Открыть новость: ${item.title}`}><img src={img(item.image)} alt="" loading="lazy"/><span className="card-open"><Icon name="arrow"/></span></a><time>{item.date}</time><h3>{item.title}</h3><p>{item.text}</p><a className="text-link" href={item.url} target="_blank" rel="noreferrer">Читать новость <Icon name="arrow"/></a></article>)}</div><a className="text-link news-all-link" href={newsHref}>Читать все новости <Icon name="arrow"/></a></div></section>; }
 
 function NewsArchivePage() {
@@ -761,5 +757,5 @@ export default function App() {
   if (newsPage) return <><Header page="news"/><main id="main"><NewsArchivePage/><Contacts/></main></>;
   if (attractionDetailPage) return <><Header/><main id="main"><AttractionDetailPage slug={attractionSlug}/><Contacts/></main></>;
   if (isAttractionCategoryPage && attractionCategorySlug) return <><Header/><main id="main"><AttractionCategoryPage slug={attractionCategorySlug}/><Contacts/></main></>;
-  return <><Header/><main id="main"><Hero/><CategoryNavigation/><Attractions/><News/><Geography/><Production/><Partners/><Parks/><FiberglassPromo/><Contacts/></main></>;
+  return <><Header/><main id="main"><Hero/><CategoryNavigation/><News/><Geography/><Production/><Partners/><Parks/><FiberglassPromo/><Contacts/></main></>;
 }
