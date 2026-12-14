@@ -1699,3 +1699,20 @@
  .map-caption{gap:10px;flex-wrap:wrap}
  .map-caption span:last-child{margin-left:0;text-align:left}
 }
+
+/* Refined floating header proportions. */
+.nav-pill{background:rgba(31,31,31,.24)}
+@media(min-width:761px){
+ .nav-pill{height:76px;min-height:76px;padding-top:4px;padding-bottom:4px;padding-left:8px}
+ .nav-logo{flex-basis:clamp(210px,20vw,270px)}
+ .nav-logo img{max-height:70px}
+}
+@media(max-width:760px){
+ .nav-pill{height:64px;min-height:64px;padding-top:5px;padding-bottom:5px;padding-left:6px}
+ .nav-logo{flex-basis:clamp(124px,42vw,168px)}
+ .nav-logo img{max-height:54px}
+}
+@media(max-width:390px){
+ .nav-pill{padding-left:6px}
+ .nav-logo{flex-basis:clamp(116px,40vw,154px)}
+}
