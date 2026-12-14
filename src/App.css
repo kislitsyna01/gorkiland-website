@@ -1603,3 +1603,21 @@
  .saucer-gallery-grid{grid-template-columns:1fr;gap:8px}
  .saucer-gallery-grid figure{aspect-ratio:1.2/1}
 }
+
+/* Homepage hero: single headline, without the previous subtitle or CTA. */
+.hero-layout{display:block;padding:25.2vh 8.9vw 0}
+.hero-copy-left{position:relative;inset:auto;width:min(100%,1320px);max-width:none;transform:none}
+.hero-title{display:block;margin:0}
+.hero-copy-left .hero-title-line{display:block;width:max-content;max-width:100%;padding:0;text-align:left;font-size:clamp(38px,6.1vw,88px);line-height:1.02;letter-spacing:-.02em;white-space:normal}
+.hero-copy-right,.hero-copy-left>p{display:none}
+@media(max-width:900px){
+ .hero-layout{padding:25.2vh 6vw 0}
+ .hero-copy-left{width:100%}
+ .hero-copy-left .hero-title-line{font-size:clamp(32px,6.2vw,56px)}
+}
+@media(max-width:760px){
+ .hero-layout{position:relative;height:100%;padding:0}
+ .hero-copy-left{position:absolute;top:25.2%;left:5vw;width:90%;max-width:none;margin:0;transform:none}
+ .hero-copy-left .hero-title-line{width:auto;max-width:100%;font-size:clamp(25px,7vw,42px);line-height:1.06;letter-spacing:-.02em;white-space:normal}
+ .hero-copy-left .hero-title-line::after{content:none}
+}

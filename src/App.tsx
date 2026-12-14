@@ -107,12 +107,11 @@ function Hero() {
       const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       if (reduce) return;
       gsap.from('.hero-title-line', { y: 34, opacity: 0, duration: 1.05, stagger: 0.16, ease: 'power3.out', delay: 0.25 });
-      gsap.from('.hero-copy-left p, .hero-copy-right .button', { y: 18, opacity: 0, duration: 0.75, stagger: 0.12, delay: 0.75 });
       gsap.fromTo('.hero-image', { scale: 1.055 }, { scale: 1, duration: 2.4, ease: 'power2.out' });
     }, title);
     return () => ctx.revert();
   }, []);
-  return <section className="hero" id="top" ref={title} aria-labelledby="hero-title"><div className="hero-image" style={{ backgroundImage: `url("${img('hero-wide-4k.jpg')}")` }} role="img" aria-label="Аттракцион ГоркиLand на фоне голубого неба"/><div className="hero-wash"/><div className="hero-layout"><div className="hero-copy hero-copy-left"><h1 id="hero-title" className="hero-title"><span className="hero-title-line hero-left">От замысла</span><span className="sr-only"> до запуска</span></h1><p>Инженерно-производственная компания</p></div><div className="hero-copy hero-copy-right"><span className="hero-title-line hero-right" aria-hidden="true">до запуска</span><a className="button button-orange" href="#contacts">Рассчитать проект <Icon name="arrow"/></a></div></div></section>;
+  return <section className="hero" id="top" ref={title} aria-labelledby="hero-title"><div className="hero-image" style={{ backgroundImage: `url("${img('hero-wide-4k.jpg')}")` }} role="img" aria-label="Аттракцион ГоркиLand на фоне голубого неба"/><div className="hero-wash"/><div className="hero-layout"><div className="hero-copy hero-copy-left"><h1 id="hero-title" className="hero-title"><span className="hero-title-line">Создаем аттракционы,</span><span className="hero-title-line">которые становятся</span><span className="hero-title-line">центром парка</span></h1></div></div></section>;
 }
 
 function SectionHeading({ eyebrow, title, description }: { eyebrow?: string; title: ReactNode; description?: ReactNode }) { return <div className="section-heading"><div>{eyebrow && <span className="eyebrow">{eyebrow}</span>}<h2>{title}</h2></div>{description && <p>{description}</p>}</div>; }
