@@ -97,11 +97,18 @@ function Hero() {
       const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       if (reduce) return;
       gsap.from('.hero-title-line', { y: 34, opacity: 0, duration: 1.05, stagger: 0.16, ease: 'power3.out', delay: 0.25 });
-      gsap.fromTo('.hero-image', { scale: 1.055 }, { scale: 1, duration: 2.4, ease: 'power2.out' });
+      gsap.fromTo('.hero-image', { opacity: 0.85 }, { opacity: 1, duration: 1.2, ease: 'power2.out' });
     }, title);
     return () => ctx.revert();
   }, []);
-  return <section className="hero" id="top" ref={title} aria-labelledby="hero-title"><div className="hero-image" style={{ backgroundImage: `url("${img('homepage-visualization-1.jpg')}")` }} role="img" aria-label="Цепочная карусель ГоркиLand на фоне вечернего неба"/><div className="hero-wash"/><div className="hero-layout"><h1 id="hero-title" className="hero-title"><span className="hero-copy-left"><span className="hero-title-line">Создаём аттракционы,</span></span><span className="hero-copy-right"><span className="hero-title-line">которые становятся центром парка</span></span></h1></div></section>;
+  return <section className="hero" id="top" ref={title} aria-labelledby="hero-title">
+    <div className="hero-image">
+      <img className="hero-backdrop" src={img('homepage-visualization-1.jpg')} alt="" aria-hidden="true"/>
+      <img className="hero-frame" src={img('homepage-visualization-1.jpg')} alt="Цепочная карусель ГоркиLand на фоне вечернего неба"/>
+    </div>
+    <div className="hero-wash"/>
+    <div className="hero-layout"><h1 id="hero-title" className="hero-title"><span className="hero-copy-left"><span className="hero-title-line">Создаём аттракционы,</span></span><span className="hero-copy-right"><span className="hero-title-line">которые становятся центром парка</span></span></h1></div>
+  </section>;
 }
 
 function SectionHeading({ eyebrow, title, description }: { eyebrow?: string; title: ReactNode; description?: ReactNode }) { return <div className="section-heading"><div>{eyebrow && <span className="eyebrow">{eyebrow}</span>}<h2>{title}</h2></div>{description && <p>{description}</p>}</div>; }

@@ -1746,3 +1746,14 @@
  .hero-title .hero-title-line{font-size:clamp(15px,4.5vw,30px);line-height:1.04}
 }
 @media(max-width:390px){.hero-layout{width:calc(100vw - 24px)}}
+
+/* Show the complete supplied frame, with the attraction above the lower edge. */
+.hero{background:linear-gradient(180deg,#626eaa 0%,#7772a5 48%,#776c94 100%)}
+.hero-image{overflow:hidden;background:none}
+.hero-image img{display:block}
+.hero-backdrop{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(32px);transform:scale(1.05);opacity:.8}
+.hero-frame{position:absolute;bottom:0;left:50%;width:auto;height:auto;max-width:100%;max-height:100%;transform:translateX(-50%);object-fit:contain;object-position:center bottom;mask-image:linear-gradient(to bottom,transparent 0%,#000 9%,#000 100%)}
+@media(max-width:760px){
+ .hero-backdrop{display:none!important}
+ .hero-frame{position:absolute;bottom:0;left:50%;width:auto;height:min(100%,110vw);max-width:none;object-fit:contain;transform:translateX(-50%);mask-image:linear-gradient(to bottom,transparent 0%,#000 17%,#000 100%)}
+}
