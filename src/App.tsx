@@ -103,7 +103,7 @@ function Hero() {
   }, []);
   return <section className="hero" id="top" ref={title} aria-labelledby="hero-title">
     <div className="hero-image">
-      <img className="hero-backdrop" src={img('homepage-visualization-2.jpg')} alt="" aria-hidden="true"/>
+      <img className="hero-sky" src={img('homepage-visualization-2.jpg')} alt="" aria-hidden="true"/>
       <img className="hero-frame" src={img('homepage-visualization-2.jpg')} alt="Цепочная карусель ГоркиLand на фоне вечернего неба"/>
     </div>
     <div className="hero-wash"/>
