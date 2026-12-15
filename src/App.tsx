@@ -104,7 +104,7 @@ function Hero() {
   return <section className="hero" id="top" ref={title} aria-labelledby="hero-title">
     <div className="hero-image">
       <img className="hero-sky" src={img('homepage-visualization-2.jpg')} alt="" aria-hidden="true"/>
-      <img className="hero-frame" src={img('homepage-visualization-2.jpg')} alt="Цепочная карусель ГоркиLand на фоне вечернего неба"/>
+      <picture><source media="(max-width: 760px)" srcSet={img('homepage-visualization-2.jpg')}/><img className="hero-frame" src={img('homepage-visualization-2-wide.jpg')} alt="Цепочная карусель ГоркиLand на фоне вечернего неба"/></picture>
     </div>
     <div className="hero-wash"/>
     <div className="hero-layout"><h1 id="hero-title" className="hero-title"><span className="hero-title-line">Создаём аттракционы, которые становятся центром парка</span></h1></div>
