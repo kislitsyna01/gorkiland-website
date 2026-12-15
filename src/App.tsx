@@ -107,7 +107,7 @@ function Hero() {
       <picture><source media="(max-width: 760px)" srcSet={img('homepage-visualization-2.jpg')}/><img className="hero-frame" src={img('homepage-visualization-2-wide.jpg')} alt="Цепочная карусель ГоркиLand на фоне вечернего неба"/></picture>
     </div>
     <div className="hero-wash"/>
-    <div className="hero-layout"><h1 id="hero-title" className="hero-title"><span className="hero-title-line">Создаём аттракционы, которые становятся центром парка</span></h1></div>
+    <div className="hero-layout"><h1 id="hero-title" className="hero-title"><span className="hero-title-line">Создаём аттракционы, которые становятся центром парка</span></h1><a className="button button-orange hero-cta" href="#contacts">Обсудить проект <Icon name="arrow"/></a></div>
   </section>;
 }
 

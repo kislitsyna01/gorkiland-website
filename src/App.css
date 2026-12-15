@@ -1755,6 +1755,7 @@
 .hero-layout{padding-top:20vh}
 .hero-title{display:block;width:min(58%,620px);text-align:left}
 .hero-title .hero-title-line{width:auto;text-align:left;font-size:clamp(28px,3.2vw,48px);line-height:1.04}
+.hero-cta{margin-top:clamp(20px,3vh,36px);width:max-content;gap:20px}
 @media(max-width:760px){
  .hero-image{--hero-header-clearance:clamp(180px,32vh,360px)}
  .hero-frame{top:var(--hero-header-clearance);right:auto;bottom:auto;left:0;width:100%;height:calc(100% - var(--hero-header-clearance));max-height:none;object-fit:cover;object-position:66% bottom;mask-image:linear-gradient(to bottom,transparent 0%,#000 2%,#000 100%);mask-composite:add}
