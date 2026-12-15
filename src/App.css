@@ -1767,3 +1767,11 @@
  .hero-title .hero-title-line{font-size:clamp(26px,7.8vw,42px)}
  .hero-cta{min-height:46px;padding-inline:16px;gap:12px;font-size:12px}
 }
+
+@media(max-width:760px){
+ .production-section{padding:0 22px 40px;align-items:stretch}
+ .production-content{display:flex;flex-direction:column;height:100%;padding-top:min(15vh,11vw)}
+ .production-content h2{margin-bottom:auto}
+ .production-content>p{margin:26px 0 22px}
+ .production-content .button{align-self:flex-start;margin-top:0}
+}
