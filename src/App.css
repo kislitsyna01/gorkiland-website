@@ -1760,9 +1760,9 @@
  .hero-frame{object-position:75% bottom}
 }
 @media(max-width:760px){
- .hero-image{--hero-header-clearance:clamp(180px,32vh,360px)}
+ .hero-image{--hero-header-clearance:clamp(210px,38svh,400px)}
  .hero-frame{top:var(--hero-header-clearance);right:auto;bottom:auto;left:0;width:100%;height:calc(100% - var(--hero-header-clearance));max-height:none;object-fit:cover;object-position:66% bottom;mask-image:linear-gradient(to bottom,transparent 0%,#000 2%,#000 100%);mask-composite:add}
- .hero-layout{padding-top:max(110px,13svh)}
+ .hero-layout{padding-top:max(118px,14.5svh)}
  .hero-title{width:95%}
  .hero-title .hero-title-line{font-size:clamp(26px,7.8vw,42px)}
  .hero-cta{min-height:46px;padding-inline:16px;gap:12px;font-size:12px}
