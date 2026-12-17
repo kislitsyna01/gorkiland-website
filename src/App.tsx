@@ -499,7 +499,25 @@ function CompanyPage() {
   </div>;
 }
 
-function News() { return <section className="section news-section" id="news"><div className="section-wrap"><SectionHeading eyebrow="События и проекты" title={<>Новости производства<br/>и парков</>} description="Что происходит на площадках и в парках, где работают аттракционы ГоркиLand."/><div className="news-grid">{news.map((item, i) => <article className={`news-card news-${i + 1}`} key={item.title}><a href={item.url} target="_blank" rel="noreferrer" className="news-image" aria-label={`Открыть новость: ${item.title}`}><img src={img(item.image)} alt="" loading="lazy"/><span className="card-open"><Icon name="arrow"/></span></a><time>{item.date}</time><h3>{item.title}</h3><p>{item.text}</p><a className="text-link" href={item.url} target="_blank" rel="noreferrer">Читать новость <Icon name="arrow"/></a></article>)}</div><a className="text-link news-all-link" href={newsHref}>Читать все новости <Icon name="arrow"/></a></div></section>; }
+function News() {
+  return <section className="section news-section" id="news">
+    <div className="section-wrap">
+      <div className="news-section-header">
+        <h2>События и проекты</h2>
+        <a className="button news-all-link" href={newsHref}>Все новости <Icon name="arrow"/></a>
+      </div>
+      <div className="news-grid">{news.map(item => <article className="news-card" key={item.title}>
+        <a className="news-card-link" href={item.url} target="_blank" rel="noreferrer" aria-label={`Открыть новость: ${item.title}`}>
+          <div className="news-image"><img src={img(item.image)} alt="" loading="lazy"/></div>
+          <div className="news-card-content">
+            <h3>{item.title}</h3>
+            <div className="news-card-bottom"><time>{item.date}</time><span className="news-card-arrow" aria-hidden="true"><Icon name="arrow"/></span></div>
+          </div>
+        </a>
+      </article>)}</div>
+    </div>
+  </section>;
+}
 
 function NewsArchivePage() {
   return <div className="news-archive-page"><section className="news-archive-hero"><div className="news-archive-wrap"><div className="news-archive-top"><nav className="news-archive-breadcrumb" aria-label="Хлебные крошки"><a href={`${homeHref}#top`}>Главная</a><span aria-hidden="true">/</span><span>Новости</span></nav><a className="text-link" href={`${homeHref}#contacts`}>Обсудить проект <Icon name="arrow"/></a></div><h1>Новости</h1><p>Новости производства и парков ГоркиLand.</p></div></section><section className="news-archive-library" aria-label="Все новости"><div className="news-archive-wrap"><div className="news-archive-grid">{news.map(item => <article className="news-archive-card" key={item.title}><a className="news-archive-image" href={item.url} target="_blank" rel="noreferrer" aria-label={`Открыть новость: ${item.title}`}><img src={img(item.image)} alt="" loading="lazy"/><span className="card-open"><Icon name="arrow"/></span></a><time>{item.date}</time><h2>{item.title}</h2><p>{item.text}</p><a className="text-link" href={item.url} target="_blank" rel="noreferrer">Читать новость <Icon name="arrow"/></a></article>)}</div><a className="text-link news-archive-home" href={`${homeHref}#news`}>Вернуться к новостям на главной <Icon name="arrow"/></a></div></section></div>;

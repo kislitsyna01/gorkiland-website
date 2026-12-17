@@ -1786,3 +1786,26 @@
 .partners-section{background:#f4f4f4;color:#1f1f1f}
 .partners-section .partner-grid{border:0}
 .partners-section .partner-tile,.partners-section .partner-tile:hover{border:0;background:transparent}
+
+.news-section{background:#f8f8f8;color:#1f1f1f}
+.news-section .news-section-header{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:clamp(28px,4vw,60px)}
+.news-section .news-section-header h2{margin:0;text-align:left;font-size:clamp(38px,5vw,74px);font-weight:900;line-height:1.04;letter-spacing:.015em}
+.news-section .news-all-link{margin:0;flex-shrink:0;width:auto;background:#e7441a;color:#fff;font-size:15px;min-height:48px;padding:0 23px;gap:16px}
+.news-section .news-all-link:hover{background:#c93612;color:#fff}
+.news-section .news-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,30px);align-items:stretch}
+.news-section .news-card{min-width:0;overflow:hidden;border:1px solid #d5d5d5;border-radius:20px;background:#fff}
+.news-section .news-card-link{display:flex;flex-direction:column;height:100%;color:inherit;text-decoration:none}
+.news-section .news-image{aspect-ratio:2.1/1;flex-shrink:0}
+.news-section .news-card-content{display:flex;flex:1;flex-direction:column;padding:clamp(16px,1.5vw,24px)}
+.news-section .news-card h3{margin:0 0 18px;font-size:clamp(17px,1.55vw,24px);font-weight:400;line-height:1.25;letter-spacing:0}
+.news-section .news-card-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto}
+.news-section .news-card time{margin:0;font-size:clamp(14px,1.3vw,19px);color:#727272}
+.news-section .news-card-arrow{display:grid;place-items:center;flex:none;width:40px;height:40px;border:1px solid #dedede;border-radius:50%;color:#e7441a}
+.news-section .news-card-link:hover .news-card-arrow,.news-section .news-card-link:focus-visible .news-card-arrow{background:#e7441a;border-color:#e7441a;color:#fff}
+.news-section .news-card-link:focus-visible{outline:2px solid #e7441a;outline-offset:-3px;border-radius:19px}
+@media(max-width:760px){
+ .news-section .news-section-header{align-items:flex-start;flex-direction:column;gap:18px}
+ .news-section .news-grid{grid-template-columns:1fr;gap:16px}
+ .news-section .news-card h3{font-size:18px}
+ .news-section .news-image{aspect-ratio:1.8/1}
+}
