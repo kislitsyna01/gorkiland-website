@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { geoNaturalEarth1, geoPath } from 'd3-geo';
+import { geoContains, geoNaturalEarth1, geoPath } from 'd3-geo';
 import { feature } from 'topojson-client';
 import world from 'world-atlas/countries-110m.json';
 import type { Feature, Geometry } from 'geojson';
@@ -560,7 +560,11 @@ function Geography() {
     const topo = world as unknown as Topology;
     return feature(topo as never, topo.objects.countries as never) as unknown as { type: 'FeatureCollection'; features: Feature<Geometry>[] };
   }, []);
-  const projection = useMemo(() => geoNaturalEarth1().fitExtent([[12, 18], [988, 502]], worldMap), [worldMap]);
+  const projectCountries = useMemo(() => ({
+    type: 'FeatureCollection' as const,
+    features: worldMap.features.filter(country => projectMapPoints.some(point => geoContains(country, point.coords))),
+  }), [worldMap]);
+  const projection = useMemo(() => geoNaturalEarth1().rotate([-80, 0]).fitExtent([[12, 18], [988, 502]], projectCountries), [projectCountries]);
   const path = useMemo(() => geoPath(projection), [projection]);
   const projectPointIds = [71, 70, 72, 47, 73, 3];
   const activePoint = projectMapPoints.find(point => point.id === activePointId);
@@ -662,9 +666,9 @@ function Geography() {
               <button type="button" aria-label="Сбросить масштаб карты" onClick={() => { setActivePointId(null); resetMap(); }}>Сброс</button>
             </div>
           </div>
-          <svg ref={mapRef} className="russia-map" viewBox="0 0 1000 520" role="group" tabIndex={0} aria-label="Интерактивная карта мира. Нажмите на точку, чтобы открыть информацию об аттракционе. Колёсико мыши и кнопки приближают карту; клавиши плюс и минус меняют масштаб, ноль сбрасывает." aria-describedby="map-help">
+          <svg ref={mapRef} className="russia-map" viewBox="0 0 1000 520" role="group" tabIndex={0} aria-label="Карта стран с проектами ГоркиLand. Нажмите на точку, чтобы открыть информацию об аттракционе. Колёсико мыши и кнопки приближают карту; клавиши плюс и минус меняют масштаб, ноль сбрасывает." aria-describedby="map-help">
             <defs><pattern id="mapdots" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#d4d4d4"/></pattern></defs>
-            {worldMap && <path d={path(worldMap) || ''} fill="url(#mapdots)" stroke="#b8b8b8" strokeWidth="1.4" aria-hidden="true"/>}
+            <path d={path(projectCountries) || ''} fill="url(#mapdots)" stroke="#b8b8b8" strokeWidth="1.4" aria-hidden="true"/>
             {projectMapPoints.map(point => {
               const xy = projection(point.coords);
               if (!xy) return null;

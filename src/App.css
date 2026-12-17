@@ -1782,3 +1782,6 @@
 }
 
 .nav-pill{border-color:transparent}
+
+.geography-section{background:#fff}
+.geography-section .russia-map defs circle{fill:#c8c8c8}
