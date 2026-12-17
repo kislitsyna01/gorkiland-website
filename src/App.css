@@ -1780,3 +1780,5 @@
  .fiberglass-promo-content{min-width:0}
  .fiberglass-promo-content h2{font-size:clamp(27px,8.7vw,60px);overflow-wrap:anywhere}
 }
+
+.nav-pill{border-color:transparent}
