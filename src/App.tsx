@@ -16,7 +16,7 @@ const sections = [
   ['geography', 'География проектов'], ['production', 'Производство'],
   ['partners', 'Партнёры'], ['parks', 'Парковые проекты'], ['contacts', 'Контакты'],
 ] as const;
-const headerSections = [sections[0], sections[1], sections[4], sections[7]] as const;
+const headerSections = [sections[0], sections[1], sections[4]] as const;
 const homeHref = import.meta.env.BASE_URL;
 const usefulHref = `${homeHref}?page=poleznoe`;
 const fiberglassHref = `${homeHref}?page=stekloplastik`;
@@ -86,7 +86,7 @@ function Header({ page = 'home' }: { page?: 'home' | 'useful' | 'fiberglass' | '
   return <header className="site-header"><a className="skip-link" href="#main">Перейти к содержанию</a><nav className="nav-pill" aria-label="Основная навигация">
     <a className="nav-logo" href={page !== 'home' ? `${homeHref}#top` : '#top'} aria-label="ГоркиLand — на главную"><img src={img('gorkiland-logo.svg')} alt="ГоркиLand" /></a>
     <div className="nav-tools"><button className="icon-button search-button" aria-label="Поиск по сайту" aria-expanded={search} onClick={() => setSearch(current => { if (!current) setOpen(false); return !current; })}><Icon name="search" /></button><button className="icon-button mobile-menu" aria-label={open ? 'Закрыть меню' : 'Открыть меню'} aria-expanded={open} onClick={() => setOpen(current => { if (!current) setSearch(false); return !current; })}><Icon name={open ? 'close' : 'menu'} /></button><span className="nav-divider"/><a className="nav-phone" href="tel:+78005059980" aria-label="Позвонить по номеру 8 800 505-99-80">8 800 505-99-80</a></div>
-    <div className={`nav-links ${open ? 'is-open' : ''}`} aria-hidden={!open}>{headerSections.map(([id, label]) => <a key={id} href={id === 'about' ? companyHref : page !== 'home' ? `${homeHref}#${id}` : `#${id}`} onClick={() => setOpen(false)} tabIndex={open ? 0 : -1}>{label}</a>)}<a className="useful-nav-link" href={usefulHref} aria-current={page === 'useful' ? 'page' : undefined} onClick={() => setOpen(false)} tabIndex={open ? 0 : -1}>Полезное</a><a className="fiberglass-nav-link" href={fiberglassHref} aria-current={page === 'fiberglass' ? 'page' : undefined} onClick={() => setOpen(false)} tabIndex={open ? 0 : -1}>Производство из стеклопластика</a></div>
+    <div className={`nav-links ${open ? 'is-open' : ''}`} aria-hidden={!open}>{headerSections.map(([id, label]) => <a key={id} href={id === 'about' ? companyHref : page !== 'home' ? `${homeHref}#${id}` : `#${id}`} onClick={() => setOpen(false)} tabIndex={open ? 0 : -1}>{label}</a>)}<a className="fiberglass-nav-link" href={fiberglassHref} aria-current={page === 'fiberglass' ? 'page' : undefined} onClick={() => setOpen(false)} tabIndex={open ? 0 : -1}>МАФы из стеклопластика</a><a className="useful-nav-link" href={usefulHref} aria-current={page === 'useful' ? 'page' : undefined} onClick={() => setOpen(false)} tabIndex={open ? 0 : -1}>Полезное</a><a href={page === 'home' ? '#contacts' : `${homeHref}#contacts`} onClick={() => setOpen(false)} tabIndex={open ? 0 : -1}>Контакты</a></div>
   </nav>{search && <form className="search-popover" onSubmit={submitSearch}><label htmlFor="site-search">Найти раздел</label><div><input id="site-search" value={query} onChange={e => setQuery(e.target.value)} placeholder="Например, производство" autoFocus/><button aria-label="Искать"><Icon name="search"/></button></div><small>Поиск по разделам страницы</small></form>}</header>;
 }
 
