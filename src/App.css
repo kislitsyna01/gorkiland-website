@@ -871,8 +871,6 @@
  .partner-tile{min-height:clamp(140px,17vh,220px);padding:12px 20px}
  .partner-tile img{height:clamp(90px,13vh,144px);max-width:94%}
 }
-.partner-11{background:#1f1f1f}
-.partner-11:hover{background:#303030}
 
 /* Responsive fixes found during cross-viewport QA */
 .park-copy{max-width:none;min-width:0}
